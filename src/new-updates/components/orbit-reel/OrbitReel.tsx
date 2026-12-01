@@ -199,7 +199,10 @@ export const OrbitReel = forwardRef<OrbitReelHandle, OrbitReelProps>(function Or
     const handleWheel = (event: globalThis.WheelEvent) => {
       if (paused) return; event.preventDefault(); const delta = Math.max(-120, Math.min(120, event.deltaY)); targetRotationRef.current = null;
       if (viewRef.current === "ring") { velocityRef.current += delta * .28; ensureAnimationRef.current() }
-      else if (Math.abs(delta) >= 4) delta > 0 ? next() : previous();
+      else if (Math.abs(delta) >= 4) {
+        if (delta > 0) next();
+        else previous();
+      }
     };
     element.addEventListener("wheel", handleWheel, { passive: false }); return () => element.removeEventListener("wheel", handleWheel);
   }, [next, paused, previous, wheel]);

@@ -10,10 +10,10 @@ export function MorphToggle() {
   const onMorphPage = pathname.endsWith('/morph')
 
   return (
-    <div ref={boundsRef} className="morph-drag-boundary">
+    <div ref={boundsRef} className="pointer-events-none fixed inset-0 z-[1000]">
       <motion.button
         type="button"
-        className="morph-toggle"
+        className="pointer-events-auto absolute right-[max(12px,env(safe-area-inset-right))] top-[max(12px,env(safe-area-inset-top))] flex size-[68px] touch-none select-none flex-col items-center justify-center gap-0.5 rounded-full border border-white/25 bg-[#c6ff3d] p-0 text-[9px] font-semibold uppercase tracking-[.08em] text-[#10110f] shadow-[0_12px_38px_#0007] [cursor:grab] sm:right-[max(18px,env(safe-area-inset-right))] sm:top-[max(18px,env(safe-area-inset-top))] sm:size-[88px] sm:text-[11px] [&_i]:text-lg [&_i]:not-italic"
         drag
         dragConstraints={boundsRef}
         dragElastic={0.08}

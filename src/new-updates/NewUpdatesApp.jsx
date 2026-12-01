@@ -33,13 +33,13 @@ function Metadata() {
 
 export default function NewUpdatesApp() {
   return (
-    <div className="new-updates-shell">
+    <div className="new-updates-shell min-h-dvh min-w-[320px] overflow-x-hidden bg-[#0b0c0b] font-sans text-[#f1efe8] [color-scheme:dark] [font-synthesis:none] [text-rendering:optimizeLegibility] [&_*]:box-border [&_a]:cursor-pointer [&_a]:text-inherit [&_a]:no-underline [&_button]:cursor-pointer [&_button]:text-inherit [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:stroke-[1.4] [&_svg]:w-[1.1em] [&_::selection]:bg-[#c6ff3d] [&_::selection]:text-[#10110f] [&_:focus-visible]:outline [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-[#ff654d] [&_:focus-visible]:outline-offset-1">
       <Metadata />
-      <Suspense fallback={<main className="showcase-loading">Loading experience…</main>}>
+      <Suspense fallback={<main className="grid h-dvh w-full place-items-center bg-[#0b0c0b] text-sm text-white/55">Loading experience…</main>}>
         <Routes>
           <Route index element={<VerticalShowcase />} />
           <Route path="projects" element={<ProjectsReelPage />} />
-          <Route path="morph" element={<main className="morph-page"><ScrollMorphDemo /></main>} />
+          <Route path="morph" element={<main className="min-h-dvh w-full overflow-x-hidden bg-[#0b0c0b]"><ScrollMorphDemo /></main>} />
           <Route path="*" element={<Navigate to="/new-updates" replace />} />
         </Routes>
       </Suspense>

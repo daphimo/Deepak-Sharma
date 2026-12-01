@@ -18,18 +18,18 @@ export default function ImageStreamDemo() {
   const [paused, setPaused] = useState(false);
 
   return (
-    <section className="image-stream-showcase" aria-labelledby="image-stream-title">
+    <section className="relative h-full w-full bg-[#0b0c0b] text-[#f1efe8] [&>div]:!m-0 [&>div]:!h-full [&>div]:!min-h-full [&>div]:!w-full [&>div]:!max-w-none [&>div]:!rounded-none [&>div]:!border-0" aria-labelledby="image-stream-title">
       <ImageStreamHero images={images} paused={paused} speed={20}>
-        <div className="image-stream-content">
+        <div className="pointer-events-none relative z-10 flex h-full flex-col justify-between p-5 sm:p-[4.5rem_4vw]">
           <div>
-            <p className="section-label">Selected work</p>
-            <h2 id="image-stream-title">Your next idea, front and centre.</h2>
+            <p className="mb-6 text-[11px] uppercase tracking-[.16em] text-[#a6a7a0] md:mb-12">Selected work</p>
+            <h2 id="image-stream-title" className="m-0 max-w-[850px] text-[clamp(3.2rem,15vw,5rem)] font-medium leading-[.84] tracking-[-.07em] md:text-[clamp(3.5rem,7vw,8rem)]">Your next idea, front and centre.</h2>
           </div>
-          <div className="image-stream-footer">
-            <p>Storefronts, systems, and interactions designed to move products—and people—forward.</p>
-            <div>
-              <button type="button" onClick={() => setPaused((value) => !value)} aria-pressed={paused}>
-                {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-12">
+            <p className="mb-0 max-w-[480px] text-sm leading-relaxed text-[#a6a7a0] sm:text-base">Storefronts, systems, and interactions designed to move products—and people—forward.</p>
+            <div className="pointer-events-auto flex">
+              <button className="inline-flex min-h-12 items-center gap-3 border border-[#f1efe8] bg-[#0b0c0b] px-5 text-[11px] uppercase tracking-[.08em] transition-colors hover:bg-[#c6ff3d] hover:text-[#10110f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ff654d]" type="button" onClick={() => setPaused((value) => !value)} aria-pressed={paused}>
+                {paused ? <Play aria-hidden="true" className="!size-4" /> : <Pause aria-hidden="true" className="!size-4" />}
                 {paused ? "Resume motion" : "Pause motion"}
               </button>
             </div>

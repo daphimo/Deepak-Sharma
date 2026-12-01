@@ -148,7 +148,7 @@ export default function LunarGravityCard({
   const reducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
   return (
-    <article className={cn("relative flex min-h-[650px] w-full max-w-[1000px] flex-col overflow-hidden rounded-[2.5rem] border border-white/[0.08] bg-black shadow-[0_30px_100px_rgba(0,0,0,0.35)] md:h-[540px] md:min-h-0 md:flex-row", className)}>
+    <article className={cn("relative flex h-full min-h-0 w-full max-w-none flex-col overflow-hidden rounded-none border-0 bg-black shadow-none md:h-full md:min-h-0 md:flex-row", className)}>
       <div className="pointer-events-none absolute left-0 top-0 z-10 h-[62%] w-full bg-gradient-to-b from-black via-black/90 to-transparent md:h-full md:w-[62%] md:bg-gradient-to-r" />
       <div className="pointer-events-none relative z-20 flex w-full flex-col justify-center px-8 py-12 md:w-[47%] md:pl-16 md:pr-0">
         <p className="mb-5 text-[10px] uppercase tracking-[0.2em] text-zinc-500">Orbital study / WebGL</p>
@@ -159,7 +159,7 @@ export default function LunarGravityCard({
         </p>
       </div>
 
-      <div className="relative z-0 flex h-[420px] w-full items-center justify-center md:absolute md:right-0 md:top-0 md:h-full md:w-[67%]">
+      <div className="absolute inset-0 z-0 flex h-full w-full items-center justify-center md:inset-y-0 md:right-0 md:left-auto md:h-full md:w-[67%]">
         <Canvas shadows camera={{ position: [0, 4, 10], fov: 45 }} dpr={[1, 1.5]} frameloop={reducedMotion ? "demand" : "always"}>
           <ambientLight intensity={0.03} />
           <directionalLight position={[8, 5, 5]} intensity={1.5} castShadow />

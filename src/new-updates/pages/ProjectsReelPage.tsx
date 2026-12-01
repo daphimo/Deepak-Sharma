@@ -26,11 +26,11 @@ const reelConfig: OrbitReelProps = {
 };
 
 export default function ProjectsReelPage() {
-  return <main className="projects-reel-page">
-    <Link className="projects-reel-back" to="/new-updates"><ArrowLeft aria-hidden="true" /> Back to experiments</Link>
-    <div className="projects-reel-mark" aria-hidden="true">Selected work · 2026</div>
+  return <main className="relative h-dvh min-h-[560px] w-full overflow-hidden bg-[#080908]">
+    <Link to="/new-updates" className="fixed left-[max(14px,env(safe-area-inset-left))] top-[max(14px,env(safe-area-inset-top))] z-[1000] inline-flex items-center gap-2 text-[9px] uppercase tracking-[.13em] text-[#aaa] transition-colors hover:text-white sm:left-[max(22px,env(safe-area-inset-left))] sm:top-[max(20px,env(safe-area-inset-top))]"><ArrowLeft aria-hidden="true" className="!size-[15px]" /> Back to experiments</Link>
+    <div className="fixed right-[max(26px,env(safe-area-inset-right))] top-[max(23px,env(safe-area-inset-top))] z-[900] hidden text-[9px] uppercase tracking-[.15em] text-[#666] sm:block" aria-hidden="true">Selected work · 2026</div>
     <OrbitReel items={projects} {...reelConfig} ariaLabel="Deepak Sharma project showcase">
-      <div className="projects-reel-center-copy"><span>Selected</span><strong>Projects</strong><small>Drag · scroll · select</small></div>
+      <div className="flex flex-col items-center"><span className="text-[9px] uppercase tracking-[.2em] text-[#c6ff3d]">Selected</span><strong className="mt-1 text-[clamp(22px,3vw,38px)] font-medium tracking-[-.05em]">Projects</strong><small className="mt-2 text-[8px] uppercase tracking-[.14em] text-[#777]">Drag · scroll · select</small></div>
     </OrbitReel>
   </main>;
 }
