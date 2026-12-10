@@ -1,0 +1,52 @@
+{
+  "features": [
+    {
+      "id": "custom",
+      "title": "Custom",
+      "subtitle": "Tailored Design",
+      "position": "left",
+      "verticalPosition": "top",
+      "connector": { "direction": "left-to-device", "tone": "neutral" }
+    },
+    {
+      "id": "responsive",
+      "title": "Responsive",
+      "subtitle": "Across Every Screen",
+      "position": "right",
+      "verticalPosition": "top",
+      "connector": { "direction": "device-to-right", "tone": "olive" }
+    },
+    {
+      "id": "optimized",
+      "title": "Optimized",
+      "subtitle": "Performance & Usability",
+      "position": "left",
+      "verticalPosition": "middle",
+      "connector": { "direction": "left-to-device", "tone": "neutral" }
+    },
+    {
+      "id": "scalable",
+      "title": "Scalable",
+      "subtitle": "Built for Growth",
+      "position": "right",
+      "verticalPosition": "middle",
+      "connector": { "direction": "device-to-right", "tone": "olive" }
+    },
+    {
+      "id": "accessible",
+      "title": "Accessible",
+      "subtitle": "User-First Experience",
+      "position": "left",
+      "verticalPosition": "bottom",
+      "connector": { "direction": "left-to-device", "tone": "neutral" }
+    },
+    {
+      "id": "integrated",
+      "title": "Integrated",
+      "subtitle": "Seamless Functionality",
+      "position": "right",
+      "verticalPosition": "bottom",
+      "connector": { "direction": "device-to-right", "tone": "olive" }
+    }
+  ]
+}

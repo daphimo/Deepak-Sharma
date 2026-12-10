@@ -21,7 +21,10 @@
 
     <!-- Favicon for all platforms -->
     <link rel="icon" href="/files/favicon.ico" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="/files/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
@@ -60,7 +63,6 @@
     <link rel="manifest" href="/manifest.webmanifest" />
 
     <meta name="mobile-web-app-capable" content="yes" />
-    <link rel="apple-touch-icon" href="/files/favicon.ico" />
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://codenirmata.com/" />
@@ -112,6 +114,7 @@
     </style>
   </head>
   <body>
+    <div id="portfolio-preloader-root"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

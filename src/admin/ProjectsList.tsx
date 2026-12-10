@@ -1,5 +1,6 @@
 import { type ChangeEvent, useEffect, useRef, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
+import { safeImageUrl } from "../lib/portfolio-urls";
 import {
   Trash2,
   PlusCircle,
@@ -10,11 +11,15 @@ import {
   Copy,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import type { Tables } from "../types/database.types";
+import { projectMetricsSchema } from "../lib/project-metrics";
 
 export default function ProjectsList() {
   const navigate = useNavigate();
-  const [projects, setProjects] = useState<any[]>([]);
-  const [selectedProjects, setSelectedProjects] = useState<number[]>([]);
+  const [projects, setProjects] = useState<Tables<"project">[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [selectedProjects, setSelectedProjects] = useState<string[]>([]);
   const [search, setSearch] = useState("");
   const [popup, setPopup] = useState<{ type: "success" | "error"; message: string } | null>(null);
   const importInputRef = useRef<HTMLInputElement | null>(null);
@@ -25,13 +30,24 @@ export default function ProjectsList() {
   };
 
   const fetchProjects = async () => {
-    const { data, error } = await supabase
-      .from("project")
-      .select("*")
-      .order("created_at", { ascending: false });
+    setLoading(true);
+    setLoadError(false);
+    try {
+      const { data, error } = await supabase
+        .from("project")
+        .select("*")
+        .order("created_at", { ascending: false });
 
-    if (error) console.error(error);
-    else setProjects(data);
+      if (error) {
+        console.error(error);
+        setLoadError(true);
+      } else setProjects(data ?? []);
+    } catch (error) {
+      console.error(error);
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -53,7 +69,7 @@ export default function ProjectsList() {
     }
   };
 
-  const toggleSelectProject = (id: number) => {
+  const toggleSelectProject = (id: string) => {
     setSelectedProjects((prev) =>
       prev.includes(id) ? prev.filter((p) => p !== id) : [...prev, id]
     );
@@ -75,7 +91,7 @@ export default function ProjectsList() {
     }
   };
 
-  const toCsvValue = (value: any) => {
+  const toCsvValue = (value: unknown) => {
     if (value === null || value === undefined) return '""';
     const normalized = Array.isArray(value) ? value.join("|") : value;
     const escaped = String(normalized).replace(/"/g, '""');
@@ -108,12 +124,13 @@ export default function ProjectsList() {
       "problems",
       "solutions",
       "results",
-    ];
+      "metrics",
+    ] as const satisfies readonly (keyof Tables<"project">)[];
 
     const header = columns.join(",");
     const rows = projects.map((project) =>
       columns
-        .map((key) => toCsvValue((project as any)[key] ?? ""))
+        .map((key) => toCsvValue(key === "metrics" ? (project.metrics == null ? "" : JSON.stringify(project.metrics)) : project[key] ?? ""))
         .join(",")
     );
 
@@ -182,13 +199,14 @@ export default function ProjectsList() {
       return idx >= 0 ? row[idx]?.trim() ?? "" : "";
     };
 
+    let invalidMetrics = false;
     const payload = rows
       .map((row, index) => {
         const name = getValue(row, "name");
         const slugFromFile = getValue(row, "slug");
         const tagValue = getValue(row, "tags");
         const tagsArray = tagValue
-          ? tagValue.split(/[\|;]/).map((t) => t.trim()).filter(Boolean)
+          ? tagValue.split(/[|;]/).map((t) => t.trim()).filter(Boolean)
           : null;
 
         const derivedSlug = slugFromFile || (name ? slugify(name) : "");
@@ -199,6 +217,20 @@ export default function ProjectsList() {
         const fallbackSeoTitle = getValue(row, "seo_title") || fallbackName;
         const fallbackSeoDescription =
           getValue(row, "seo_description") || fallbackSeoTitle;
+        const metricsValue = getValue(row, "metrics");
+        let parsedMetrics: ReturnType<typeof projectMetricsSchema.parse> | null = null;
+        if (headers.includes("metrics") && metricsValue) {
+          try {
+            const candidate: unknown = JSON.parse(metricsValue);
+            if (candidate !== null) {
+              const result = projectMetricsSchema.safeParse(candidate);
+              if (!result.success) invalidMetrics = true;
+              else parsedMetrics = result.data;
+            }
+          } catch {
+            invalidMetrics = true;
+          }
+        }
 
         return {
           name: fallbackName,
@@ -220,18 +252,24 @@ export default function ProjectsList() {
           problems: getValue(row, "problems") || "",
           solutions: getValue(row, "solutions") || "",
           results: getValue(row, "results") || "",
+          ...(headers.includes("metrics") ? { metrics: parsedMetrics } : {}),
         };
       })
       .filter(Boolean);
+
+    if (invalidMetrics) {
+      showPopup("error", "Import cancelled: metrics must be valid JSON with exactly six valid entries.");
+      return;
+    }
 
     if (!payload.length) {
       showPopup("error", "No valid rows found to import.");
       return;
     }
 
-    const payloadWithSlug = payload.filter((item) => item && item.slug) as Array<{
-      slug: string;
-    }>;
+    const payloadWithSlug = payload.filter(
+      (item): item is NonNullable<typeof item> => Boolean(item?.slug),
+    );
     const slugs = payloadWithSlug.map((item) => item.slug);
 
     const { data: existingRows, error: existingError } = await supabase
@@ -253,7 +291,7 @@ export default function ProjectsList() {
       return;
     }
 
-    const { error } = await supabase.from("project").insert(newPayload as any[]);
+    const { error } = await supabase.from("project").insert(newPayload);
 
     if (error) {
       console.error(error);
@@ -309,6 +347,7 @@ export default function ProjectsList() {
         problems: project.problems || null,
         solutions: project.solutions || null,
         results: project.results || null,
+        metrics: project.metrics,
       };
     });
 
@@ -403,7 +442,17 @@ export default function ProjectsList() {
         </button>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {loading && <p role="status" className="text-sm text-gray-600">Loading projects...</p>}
+      {!loading && loadError && (
+        <div role="alert" className="flex items-center gap-3 text-sm text-red-700">
+          <span>Unable to load projects.</span>
+          <button type="button" onClick={() => void fetchProjects()} className="underline">Retry</button>
+        </div>
+      )}
+      {!loading && !loadError && filteredProjects.length === 0 && (
+        <p className="text-sm text-gray-600">{search.trim() ? "No projects match your search." : "No projects available."}</p>
+      )}
+      {!loading && !loadError && filteredProjects.length > 0 && <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredProjects.map((project) => {
           const isSelected = selectedProjects.includes(project.id);
           return (
@@ -416,7 +465,7 @@ export default function ProjectsList() {
             >
               {project.image && (
                 <img
-                  src={project.image}
+                  src={safeImageUrl(project.image) ?? "/files/fallback_desktop.png"}
                   alt={project.name}
                   className="h-40 w-full object-cover"
                 />
@@ -442,7 +491,7 @@ export default function ProjectsList() {
             </div>
           );
         })}
-      </div>
+      </div>}
     </div>
   );
 }

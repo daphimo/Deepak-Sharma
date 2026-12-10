@@ -9,13 +9,13 @@
 
     /* Bundler mode */
     "moduleResolution": "bundler",
+    "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
-      "@new/*": ["./src/new-updates/*"]
+      "@/*": ["./src/*"]
     },
     
     "noEmit": true,

@@ -1,5 +1,5 @@
-import { type ChangeEvent, useEffect, useState } from "react";
-import type { Json } from "../types/database.types";
+import { type ChangeEvent, useCallback, useEffect, useRef, useState } from "react";
+import type { Json, Tables } from "../types/database.types";
 import { supabase } from "../lib/supabaseClient";
 import { useRequireAuth } from "./useRequireAuth";
 import {
@@ -13,62 +13,117 @@ import {
 } from "lucide-react";
 import { useUploadFile } from "../hooks/use-upload-file";
 import { SupabaseImageUpload } from "../components/SupabaseImageUpload";
+import { safeEmailHref, safeImageUrl, safePhoneHref, safeWebUrl } from "../lib/portfolio-urls";
 
 type PopupState = { type: "success" | "error"; message: string } | null;
 const STORAGE_BUCKET = import.meta.env.VITE_SUPABASE_STORAGE_BUCKET || "public";
+type ContentRow = Partial<Tables<"Contents">> & Pick<Tables<"Contents">, "Email" | "Phone" | "Downloads">;
 
 export default function ContentEditor() {
   const checkingAuth = useRequireAuth();
-  const [row, setRow] = useState<Record<string, any> | null>(null);
-  const [id, setId] = useState<string | number | null>(null);
+  const [row, setRow] = useState<ContentRow | null>(null);
+  const [id, setId] = useState<number | null>(null);
   const [popup, setPopup] = useState<PopupState>(null);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const originalDownloads = useRef<Json | undefined>(undefined);
 
   const showPopup = (type: "success" | "error", message: string) => {
     setPopup({ type, message });
     setTimeout(() => setPopup(null), 2500);
   };
 
-  useEffect(() => {
-    const fetchContent = async () => {
-      setLoading(true);
+  const fetchContent = useCallback(async () => {
+    setLoading(true);
+    setLoadError(false);
+    try {
       const { data, error } = await supabase
         .from("Contents")
         .select("*")
         .limit(1)
         .maybeSingle();
-      setLoading(false);
       if (error) {
         if (error.message.includes("coerce")) {
-          setRow({});
+          const emptyRow = { Email: "", Phone: "", Downloads: [] };
+          setRow(emptyRow);
+          originalDownloads.current = emptyRow.Downloads;
           setId(null);
           return;
         }
-        showPopup("error", error.message);
+        setLoadError(true);
+        showPopup("error", "Unable to load site content. Please retry.");
         return;
       }
-      setRow(data || { Email: "", Phone: "", Downloads: [] });
-      setId((data as any)?.id ?? null);
-    };
-    if (!checkingAuth) fetchContent();
-  }, [checkingAuth]);
+      const nextRow = data || { Email: "", Phone: "", Downloads: [] };
+      setRow(nextRow);
+      originalDownloads.current = nextRow.Downloads;
+      setId(data?.id ?? null);
+    } catch {
+      setLoadError(true);
+      showPopup("error", "Unable to load site content. Please retry.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-  const handleChange = (key: string, value: string | Json) => {
-    setRow((prev) => ({ ...(prev || {}), [key]: value }));
+  useEffect(() => {
+    if (!checkingAuth) void fetchContent();
+  }, [checkingAuth, fetchContent]);
+
+  const handleChange = (key: "image" | "Email" | "Phone" | "Downloads", value: string | Json) => {
+    setRow((prev) => (prev ? { ...prev, [key]: value } : prev));
   };
 
   const handleSave = async () => {
-    if (!row) return;
+    if (!row || loading) return;
+    if (row.Email && !safeEmailHref(row.Email)) {
+      showPopup("error", "Enter a valid email address.");
+      return;
+    }
+    if (row.Phone && !safePhoneHref(row.Phone)) {
+      showPopup("error", "Enter a valid phone number.");
+      return;
+    }
+    if (row.image && !safeImageUrl(row.image)) {
+      showPopup("error", "The site image must use a valid HTTP, HTTPS, or same-site URL.");
+      return;
+    }
+    if (!isJsonSerializable(row.Downloads)) {
+      showPopup("error", "Downloads contain data that cannot be safely saved. Resolve the warning before saving.");
+      return;
+    }
+    let changedItems: Json[] = [];
+    if (Array.isArray(row.Downloads)) {
+      const oldItems = Array.isArray(originalDownloads.current) ? originalDownloads.current : [];
+      changedItems = row.Downloads.filter((item) =>
+        item && typeof item === "object" && !Array.isArray(item) && !oldItems.includes(item),
+      );
+      if (changedItems.some((item) => !isDownloadItem(item))) {
+        showPopup("error", "A newly edited download entry is incomplete. Review it before saving.");
+        return;
+      }
+    }
+    if (changedItems.some((item) => isDownloadItem(item) && item.file.trim().length > 0 && !safeWebUrl(item.file))) {
+      showPopup("error", "Each edited download or profile must use a valid HTTP, HTTPS, or same-site URL.");
+      return;
+    }
     setLoading(true);
-    const payload = { ...row, id: id ?? 1 };
-    const { error } = await supabase
-      .from("Contents")
-      .upsert(payload, { onConflict: "id" });
-    setLoading(false);
-    if (error) showPopup("error", error.message);
-    else {
-      showPopup("success", "Content saved");
-      setId(payload.id);
+    try {
+      const payload = { ...row, id: id ?? 1 };
+      const { error } = await supabase
+        .from("Contents")
+        .upsert(payload, { onConflict: "id" });
+      if (error) {
+        showPopup("error", "Unable to save site content. Your changes are still here; please retry.");
+      } else {
+        showPopup("success", "Content saved");
+        setId(payload.id);
+        originalDownloads.current = row.Downloads;
+      }
+    } catch {
+      showPopup("error", "Unable to save site content. Your changes are still here; please retry.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -108,14 +163,19 @@ export default function ContentEditor() {
 
         {!row && (
           <div className="flex items-center gap-2 text-gray-600">
-            <RefreshCw className="w-4 h-4 animate-spin" /> Loading content...
+            {loadError ? (
+              <div role="alert" className="flex items-center gap-3 text-red-700">
+                <span>Unable to load site content.</span>
+                <button type="button" onClick={() => void fetchContent()} className="underline">Retry</button>
+              </div>
+            ) : <><RefreshCw className="w-4 h-4 animate-spin" /> Loading content...</>}
           </div>
         )}
 
         {row && (
           <SupabaseImageUpload
             label="Cover Image"
-            value={(row as any).image || ""}
+            value={row.image || ""}
             onChange={(url) => handleChange("image", url)}
             helperText="Uploads to Supabase and saves the public URL."
             className="mb-4"
@@ -130,7 +190,7 @@ export default function ContentEditor() {
               </label>
               <input
                 type="email"
-                value={(row as any).Email || ""}
+                value={row.Email || ""}
                 onChange={(e) => handleChange("Email", e.target.value)}
                 className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-800"
               />
@@ -142,15 +202,15 @@ export default function ContentEditor() {
               </label>
               <input
                 type="text"
-                value={(row as any).Phone || ""}
+                value={row.Phone || ""}
                 onChange={(e) => handleChange("Phone", e.target.value)}
                 className="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-800"
               />
             </div>
 
             <DownloadsField
-              value={(row as any).Downloads || []}
-              onChange={(val) => handleChange("Downloads", val as Json)}
+              value={row.Downloads ?? []}
+              onChange={(val) => handleChange("Downloads", val)}
               onNotify={showPopup}
             />
           </div>
@@ -165,37 +225,64 @@ type DownloadItem = {
   description: string;
   file: string;
   storagePath?: string;
+  kind?: "profile";
 };
+
+function isDownloadItem(value: Json): value is DownloadItem {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  return typeof value.name === "string" && typeof value.description === "string" && typeof value.file === "string";
+}
+
+function isJsonSerializable(value: unknown) {
+  if (value === undefined) return true;
+  try {
+    return JSON.stringify(value) !== undefined;
+  } catch {
+    return false;
+  }
+}
 
 function DownloadsField({
   value,
   onChange,
   onNotify,
 }: {
-  value: DownloadItem[];
-  onChange: (val: DownloadItem[]) => void;
+  value: Json;
+  onChange: (val: Json) => void;
   onNotify?: (type: "success" | "error", message: string) => void;
 }) {
-  const downloads = Array.isArray(value) ? value : [];
-  const { uploadFile, isUploading, progress, uploadingFile } = useUploadFile({
+  const rawEntries = Array.isArray(value) ? value as Json[] : null;
+  const visibleEntries = rawEntries?.flatMap((entry, index) =>
+    isDownloadItem(entry) ? [{ entry, index }] : [],
+  ) ?? [];
+  const malformedEntries = rawEntries ? rawEntries.length - visibleEntries.length : 0;
+  const { uploadFile, isUploading, progress, uploadingFile, uploadError } = useUploadFile({
     pathPrefix: "downloads",
+    purpose: "download",
   });
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
+  const [uploadErrorIndex, setUploadErrorIndex] = useState<number | null>(null);
   const [removingIndex, setRemovingIndex] = useState<number | null>(null);
 
   const updateItem = (index: number, key: keyof DownloadItem, val: string) => {
-    const next = downloads.map((item, i) =>
-      i === index ? { ...item, [key]: val } : item
+    if (!rawEntries) return;
+    const next = rawEntries.map((item, itemIndex) =>
+      itemIndex === index && isDownloadItem(item) ? { ...item, [key]: val } : item,
     );
     onChange(next);
   };
 
   const addItem = () => {
-    onChange([...downloads, { name: "", description: "", file: "" }]);
+    if (rawEntries) onChange([...rawEntries, { name: "", description: "", file: "" }]);
+  };
+
+  const addProfile = () => {
+    if (rawEntries) onChange([...rawEntries, { name: "LinkedIn", description: "", file: "", kind: "profile" }]);
   };
 
   const removeItem = (index: number) => {
-    onChange(downloads.filter((_, i) => i !== index));
+    if (!rawEntries) return;
+    onChange(rawEntries.filter((_, itemIndex) => itemIndex !== index));
   };
 
   const extractPathFromUrl = (url?: string) => {
@@ -211,11 +298,12 @@ function DownloadsField({
 
   const handleFileUpload = async (index: number, file: File) => {
     setUploadingIndex(index);
+    setUploadErrorIndex(null);
     try {
       const uploaded = await uploadFile(file);
       if (uploaded?.url) {
-        const next = downloads.map((item, i) =>
-          i === index
+        const next = (rawEntries ?? []).map((item, i) =>
+          i === index && isDownloadItem(item)
             ? {
                 ...item,
                 name: item.name || uploaded.name,
@@ -225,12 +313,14 @@ function DownloadsField({
             : item
         );
         onChange(next);
+        setUploadErrorIndex(null);
         onNotify?.("success", "File uploaded");
       } else {
         onNotify?.("error", "Upload failed");
       }
-    } catch {
-      onNotify?.("error", "Upload failed");
+    } catch (error) {
+      setUploadErrorIndex(index);
+      onNotify?.("error", error instanceof Error ? error.message : "Upload failed");
     } finally {
       setUploadingIndex(null);
     }
@@ -246,12 +336,13 @@ function DownloadsField({
   };
 
   const handleRemoveFile = async (index: number) => {
-    const item = downloads[index];
+    const item = rawEntries?.[index];
+    if (!item || !isDownloadItem(item)) return;
     setRemovingIndex(index);
     try {
       await removeFromStorage(item.storagePath, item.file);
-      const next = downloads.map((it, i) =>
-        i === index ? { ...it, file: "", storagePath: "" } : it
+      const next = (rawEntries ?? []).map((it, i) =>
+        i === index && isDownloadItem(it) ? { ...it, file: "", storagePath: "" } : it
       );
       onChange(next);
       onNotify?.("success", "File removed");
@@ -276,25 +367,25 @@ function DownloadsField({
 
   return (
     <div className="space-y-3">
+      {malformedEntries > 0 && <p role="alert" className="text-xs text-amber-700">{malformedEntries} stored download entr{malformedEntries === 1 ? "y is" : "ies are"} malformed and will be preserved unchanged.</p>}
+      {!rawEntries && value !== null && <p role="alert" className="text-xs text-amber-700">Stored Downloads data is not a list. It will be preserved unchanged.</p>}
+      {!isJsonSerializable(value) && <p role="alert" className="text-xs text-red-700">Stored Downloads data cannot be serialized safely; saving is blocked.</p>}
       <div className="flex items-center justify-between">
         <label className="block text-sm font-medium text-gray-700">
           Downloads
         </label>
-        <button
-          type="button"
-          onClick={addItem}
-          className="text-sm px-3 py-1 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200"
-        >
-          Add
-        </button>
+        <div className="flex gap-2">
+          <button type="button" onClick={addItem} disabled={!rawEntries} className="text-sm px-3 py-1 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200 disabled:opacity-50">Add download</button>
+          <button type="button" onClick={addProfile} disabled={!rawEntries} className="text-sm px-3 py-1 rounded-lg bg-violet-100 text-violet-700 hover:bg-violet-200 disabled:opacity-50">Add social profile</button>
+        </div>
       </div>
-      {downloads.length === 0 && (
+      {visibleEntries.length === 0 && rawEntries?.length === 0 && (
         <p className="text-xs text-gray-500">
           No downloads yet. Click add to create one.
         </p>
       )}
       <div className="space-y-4">
-        {downloads.map((item, idx) => (
+        {visibleEntries.map(({ entry: item, index: idx }) => (
           <div
             key={idx}
             className="rounded-lg border border-gray-200 p-3 space-y-2"
@@ -307,6 +398,19 @@ function DownloadsField({
                 value={item.name}
                 onChange={(e) => updateItem(idx, "name", e.target.value)}
               />
+              <select
+                aria-label={`Entry type ${idx + 1}`}
+                className="border border-gray-300 rounded-lg px-3 py-2 text-gray-800"
+                value={item.kind === "profile" ? "profile" : "download"}
+                onChange={(e) => {
+                  const kind: DownloadItem["kind"] = e.target.value === "profile" ? "profile" : undefined;
+                  const next = rawEntries?.map((entry, i) => i === idx && isDownloadItem(entry) ? { ...entry, kind } : entry);
+                  if (next) onChange(next);
+                }}
+              >
+                <option value="download">Download</option>
+                <option value="profile">Social profile</option>
+              </select>
               <textarea
                 placeholder="Description"
                 className="border border-gray-300 rounded-lg px-3 py-2 text-gray-800 min-h-[60px]"
@@ -318,12 +422,12 @@ function DownloadsField({
               <div className="grid md:grid-cols-[1fr_auto] gap-3 items-center">
                 <input
                   type="text"
-                  placeholder="File URL (optional if uploading)"
+                  placeholder={item.kind === "profile" ? "Profile URL" : "File URL (optional if uploading)"}
                   className="border border-gray-300 rounded-lg px-3 py-2 text-gray-800"
                   value={item.file}
                   onChange={(e) => updateItem(idx, "file", e.target.value)}
                 />
-                <div className="flex flex-wrap items-center gap-2 justify-end">
+                {item.kind !== "profile" && <div className="flex flex-wrap items-center gap-2 justify-end">
                   <label
                     htmlFor={`download-file-${idx}`}
                     className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow hover:bg-blue-700"
@@ -340,15 +444,16 @@ function DownloadsField({
                   <input
                     id={`download-file-${idx}`}
                     type="file"
+                    accept="application/pdf,.pdf"
                     className="hidden"
                     onChange={(event) => handleFileInputChange(idx, event)}
                   />
                   {item.file && (
                     <>
                       <a
-                        href={item.file}
+                        href={safeWebUrl(item.file) ?? "#"}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="text-sm font-medium text-blue-700 underline"
                       >
                         View
@@ -368,7 +473,7 @@ function DownloadsField({
                       </button>
                     </>
                   )}
-                </div>
+                </div>}
               </div>
               {uploadingIndex === idx && isUploading && (
                 <div className="rounded-lg border border-blue-100 bg-blue-50 px-3 py-2 text-xs text-blue-700">
@@ -391,6 +496,9 @@ function DownloadsField({
                     />
                   </div>
                 </div>
+              )}
+              {uploadErrorIndex === idx && uploadError && (
+                <p role="alert" className="text-xs text-red-700">{uploadError}</p>
               )}
             </div>
             <div className="flex justify-end">

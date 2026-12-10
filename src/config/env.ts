@@ -9,7 +9,6 @@ const env = import.meta.env as EnvShape;
 
 required.forEach((key) => {
   if (!env[key]) {
-    // eslint-disable-next-line no-console
     console.warn(`[env] Missing environment variable: ${key}`);
   }
 });

@@ -1,6 +1,7 @@
-import { useEffect, useRef, type ChangeEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import Quill from "quill";
 import "quill/dist/quill.snow.css";
+import { validateUploadFile } from "../lib/upload-validation";
 
 const safeRegisterAttributor = (path: string) => {
   try {
@@ -16,7 +17,18 @@ const safeRegisterAttributor = (path: string) => {
 safeRegisterAttributor("attributors/style/width");
 safeRegisterAttributor("attributors/style/height");
 
-const BaseImageBlot = Quill.import("formats/image") as any;
+type ImageBlotInstance = {
+  domNode: HTMLElement;
+  format(name: string, value: unknown): void;
+};
+type ImageBlotConstructor = {
+  new (...args: never[]): ImageBlotInstance;
+  formats(domNode: HTMLElement): Record<string, unknown>;
+};
+type ResizeableBlot = { format(name: string, value: string): void };
+type ToolbarModule = { addHandler?: (name: string, handler: () => void) => void };
+
+const BaseImageBlot = Quill.import("formats/image") as ImageBlotConstructor;
 class ResizableImage extends BaseImageBlot {
   static formats(domNode: HTMLElement) {
     const base = BaseImageBlot.formats(domNode) || {};
@@ -108,6 +120,7 @@ export function QuillEditor({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const resizeOverlayRef = useRef<HTMLDivElement | null>(null);
   const selectedImageRef = useRef<HTMLImageElement | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
 
   const insertImage = (src: string) => {
     const editor = editorRef.current;
@@ -121,25 +134,33 @@ export function QuillEditor({
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
+    const validationError = validateUploadFile(file, "image");
+    if (validationError) {
+      setFileError(validationError);
+      event.target.value = "";
+      return;
+    }
+    setFileError(null);
     const reader = new FileReader();
     reader.onload = () => {
       const result = reader.result;
       if (typeof result === "string") insertImage(result);
     };
+    reader.onerror = () => setFileError("The selected image could not be read.");
     reader.readAsDataURL(file);
     event.target.value = "";
   };
 
-  const detachResizeOverlay = () => {
+  const detachResizeOverlay = useCallback(() => {
     const overlay = resizeOverlayRef.current;
     if (overlay?.parentElement) {
       overlay.parentElement.removeChild(overlay);
     }
     resizeOverlayRef.current = null;
     selectedImageRef.current = null;
-  };
+  }, []);
 
-  const ensureResizeOverlay = () => {
+  const ensureResizeOverlay = useCallback(() => {
     if (resizeOverlayRef.current) return resizeOverlayRef.current;
     const overlay = document.createElement("div");
     overlay.style.position = "absolute";
@@ -164,9 +185,32 @@ export function QuillEditor({
     resizeOverlayRef.current = overlay;
     document.body.appendChild(overlay);
     return overlay;
-  };
+  }, []);
 
-  const startResize = (event: MouseEvent) => {
+  const positionOverlay = useCallback(() => {
+    const img = selectedImageRef.current;
+    const overlay = resizeOverlayRef.current;
+    if (!img || !overlay) return;
+    const rect = img.getBoundingClientRect();
+    overlay.style.width = `${rect.width}px`;
+    overlay.style.height = `${rect.height}px`;
+    overlay.style.left = `${rect.left + window.scrollX}px`;
+    overlay.style.top = `${rect.top + window.scrollY}px`;
+  }, []);
+
+  const applySizeToImage = useCallback((img: HTMLImageElement, width: number, height: number) => {
+    img.style.width = `${width}px`;
+    img.style.height = `${height}px`;
+    const editor = editorRef.current;
+    if (!editor) return;
+    const blot = Quill.find(img) as ResizeableBlot | null;
+    if (blot?.format) {
+      blot.format("width", `${width}px`);
+      blot.format("height", `${height}px`);
+    }
+  }, []);
+
+  const startResize = useCallback((event: MouseEvent) => {
     event.preventDefault();
     const img = selectedImageRef.current;
     if (!img) return;
@@ -193,32 +237,9 @@ export function QuillEditor({
 
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseup", onUp);
-  };
+  }, [applySizeToImage, positionOverlay]);
 
-  const positionOverlay = () => {
-    const img = selectedImageRef.current;
-    const overlay = resizeOverlayRef.current;
-    if (!img || !overlay) return;
-    const rect = img.getBoundingClientRect();
-    overlay.style.width = `${rect.width}px`;
-    overlay.style.height = `${rect.height}px`;
-    overlay.style.left = `${rect.left + window.scrollX}px`;
-    overlay.style.top = `${rect.top + window.scrollY}px`;
-  };
-
-  const applySizeToImage = (img: HTMLImageElement, width: number, height: number) => {
-    img.style.width = `${width}px`;
-    img.style.height = `${height}px`;
-    const editor = editorRef.current;
-    if (!editor) return;
-    const blot = Quill.find(img) as any;
-    if (blot?.format) {
-      blot.format("width", `${width}px`);
-      blot.format("height", `${height}px`);
-    }
-  };
-
-  const attachResizeOverlay = (img: HTMLImageElement) => {
+  const attachResizeOverlay = useCallback((img: HTMLImageElement) => {
     detachResizeOverlay();
     selectedImageRef.current = img;
 
@@ -229,28 +250,27 @@ export function QuillEditor({
     if (handle) {
       handle.onmousedown = startResize;
     }
-  };
+  }, [detachResizeOverlay, ensureResizeOverlay, positionOverlay, startResize]);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    const container = containerRef.current;
+    if (!container) return;
     // Clean up any stray toolbar that Quill may have injected on a prior mount
-    const existingToolbar = containerRef.current.previousElementSibling;
+    const existingToolbar = container.previousElementSibling;
     if (existingToolbar?.classList.contains("ql-toolbar")) {
       existingToolbar.remove();
     }
 
-    const editor = new Quill(containerRef.current, {
+    const editor = new Quill(container, {
       theme: "snow",
       modules: quillModules,
       formats: quillFormats,
       placeholder,
     });
     editorRef.current = editor;
-    editor.clipboard.dangerouslyPasteHTML(value || "", "silent");
-
     // Track toolbar Quill adds so we can remove it on cleanup
-    const toolbarEl = containerRef.current.previousElementSibling;
-    const toolbarModule = editor.getModule("toolbar") as any;
+    const toolbarEl = container.previousElementSibling;
+    const toolbarModule = editor.getModule("toolbar") as ToolbarModule;
     toolbarModule?.addHandler?.("image", () => fileInputRef.current?.click());
     const imageButton = toolbarEl?.querySelector(".ql-image") as HTMLButtonElement | null;
     if (imageButton) {
@@ -266,12 +286,10 @@ export function QuillEditor({
       if (toolbarEl?.classList.contains("ql-toolbar")) {
         toolbarEl.remove();
       }
-      if (containerRef.current) {
-        containerRef.current.innerHTML = "";
-      }
+      container.innerHTML = "";
       detachResizeOverlay();
     };
-  }, [onChange, placeholder]);
+  }, [onChange, placeholder, detachResizeOverlay]);
 
   useEffect(() => {
     const editor = editorRef.current;
@@ -310,7 +328,7 @@ export function QuillEditor({
       window.removeEventListener("resize", handleResize);
       detachResizeOverlay();
     };
-  }, [placeholder]);
+  }, [placeholder, attachResizeOverlay, detachResizeOverlay, positionOverlay]);
 
   return (
     <div className={`space-y-2 ${className}`}>
@@ -323,10 +341,11 @@ export function QuillEditor({
       <div className="overflow-hidden rounded-2xl border border-gray-200 shadow-sm bg-white ring-1 ring-black/5 premium-quill text-gray-800">
         <div ref={containerRef} />
       </div>
+      {fileError && <p role="alert" className="text-sm text-red-700">{fileError}</p>}
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/*"
+        accept="image/png,image/jpeg,image/webp,image/avif,image/gif,.png,.jpg,.jpeg,.webp,.avif,.gif"
         className="hidden"
         onChange={handleFileChange}
       />

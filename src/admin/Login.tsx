@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
 import { LogIn, Lock } from "lucide-react";
-import "./admin.css";
 
 export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
-  const from = (location.state as { from?: string } | undefined)?.from || "/admin";
+  const loginState = location.state as { from?: string; adminRequired?: boolean } | undefined;
+  const from = loginState?.from || "/admin";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -16,25 +16,45 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) navigate(from, { replace: true });
+    let active = true;
+    void supabase.auth.getSession().then(({ data, error: sessionError }) => {
+      if (!active) return;
+      if (sessionError) {
+        setError("Unable to verify your session. Please try again.");
+      } else if (data.session?.user.app_metadata?.role === "admin") {
+        navigate(from, { replace: true });
+      } else if (data.session || loginState?.adminRequired) {
+        setError("Use an authorized administrator account to continue.");
+      }
+    }).catch(() => {
+      if (active) setError("Unable to verify your session. Please try again.");
     });
-  }, [from, navigate]);
+    return () => { active = false; };
+  }, [from, navigate, loginState?.adminRequired]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setLoading(true);
-    const { error: signInError } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-    setLoading(false);
-    if (signInError) {
-      setError(signInError.message);
-      return;
+    try {
+      const { data, error: signInError } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+      if (signInError) {
+        setError(signInError.message || "Unable to sign in. Please check your details and try again.");
+        return;
+      }
+      if (data.user?.app_metadata?.role !== "admin") {
+        setError("This account does not have administrator access.");
+        return;
+      }
+      navigate(from, { replace: true });
+    } catch {
+      setError("Unable to sign in. Please check your details and try again.");
+    } finally {
+      setLoading(false);
     }
-    navigate(from, { replace: true });
   };
 
   return (

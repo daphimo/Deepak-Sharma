@@ -1,0 +1,70 @@
+.vante-root {
+  --bg: #0a0a0b;
+  --ink: #f4f1ea;
+  --mid: #8d8b86;
+  --line: rgba(244, 241, 234, .14);
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+}
+.vante-root, .vante-root * { box-sizing: border-box; margin: 0; padding: 0; }
+.vante-root .vante-intro { position: relative; background: var(--bg); }
+.vante-root #track { height: 900vh; }
+.vante-root .stage { position: sticky; z-index: 3; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
+.vante-root .hl { position: absolute; left: 0; right: 0; font-weight: 400; font-size: clamp(40px, 6.7vw, 130px); line-height: 1; letter-spacing: -.055em; white-space: nowrap; text-align: center; will-change: transform; }
+.vante-root #l1 { top: calc(50% - .98em); }
+.vante-root #l2 { top: calc(50% + .03em); }
+.vante-root #l1 span, .vante-root #l2 span { display: inline-block; }
+.vante-root #l1 span { margin-right: 15vw; }
+.vante-root #l2 span { margin-left: 15vw; }
+.vante-root #cap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 15em; text-align: center; font-size: clamp(9px, .74vw, 13px); font-weight: 500; line-height: 1.3; letter-spacing: .03em; text-transform: uppercase; color: var(--ink); }
+.vante-root #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vante-root #glow { position: absolute; left: 0; right: 0; top: 0; height: 42%; background: linear-gradient(rgba(244, 241, 234, .1), rgba(244, 241, 234, 0)); }
+.vante-root #cross { position: absolute; left: 32px; right: 32px; top: 37.5%; height: 1px; background: var(--line); }
+.vante-root #cross i { position: absolute; left: 50%; top: -.62em; margin-left: -.3em; font: 400 13px 'IBM Plex Mono', monospace; color: var(--mid); background: var(--bg); padding: 0 .3em; line-height: 1.2; }
+.vante-root #rule { position: absolute; left: 3.5vw; right: 3.5vw; top: 50%; height: 1px; background: var(--line); transform-origin: left; transform: scaleX(0); transition: opacity .25s ease; }
+.vante-root #name { position: absolute; left: 0; top: 0; padding: 6px 11px; background: var(--ink); color: var(--bg); border-radius: 99px; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; pointer-events: none; opacity: 0; transition: opacity .16s; white-space: nowrap; }
+.vante-root .vante-load-status { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); color: var(--mid); font: 400 11px 'IBM Plex Mono', monospace; letter-spacing: .08em; }
+
+.vante-root .vante-quote {
+  position: relative;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 0;
+  color: var(--ink);
+  border-bottom: 1px solid rgba(244, 241, 234, .45);
+  font: 500 10px 'IBM Plex Mono', monospace;
+  letter-spacing: .12em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .2s ease, border-color .2s ease, opacity .35s ease, transform .35s ease;
+}
+.vante-root .vante-quote:hover { color: #c6ff3d; border-color: #c6ff3d; }
+.vante-root .vante-quote:focus-visible { outline: 1px solid var(--ink); outline-offset: 5px; }
+.vante-root .vante-quote--intro { position: absolute; top: 25px; left: 50%; transform: translateX(-50%); }
+.vante-root .vante-quote--intro.is-scrolling { opacity: 0; pointer-events: none; transform: translate(-50%, -150%); }
+.vante-root .vante-projects { position: relative; z-index: 2; padding: 23vh clamp(24px, 6vw, 90px) 12vh; background: transparent; }
+.vante-root .vante-project-card { min-width: 0; overflow: hidden; border: 1px solid rgba(244, 241, 234, .13); border-radius: 2px; background: #080808; color: var(--ink); text-decoration: none; opacity: 0; transform: translateY(16px); animation: vante-card-arrive .5s ease forwards; animation-delay: calc(min(var(--card-index), 8) * 35ms); }
+.vante-root .vante-project-card:hover { border-color: rgba(244, 241, 234, .44); }
+.vante-root .vante-project-label { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; color: rgba(244, 241, 234, .7); font: 10px 'IBM Plex Mono', monospace; letter-spacing: .05em; text-transform: uppercase; }
+.vante-root .vante-project-label span:first-child { color: var(--ink); }
+.vante-root .vante-gallery-status { min-height: 45vh; display: grid; place-items: center; color: var(--mid); font: 400 11px 'IBM Plex Mono', monospace; letter-spacing: .08em; }
+.vante-root .vante-quote--footer { left: 50%; margin-top: clamp(70px, 12vh, 140px); opacity: 0; transform: translate(-50%, 12px); }
+.vante-root .vante-quote--footer.is-visible { opacity: 1; transform: translate(-50%, 0); }
+@keyframes vante-card-arrive { to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) {
+  .vante-root .vante-projects { padding-top: 13vh; }
+  .vante-root .vante-project-label { padding: 10px; flex-direction: column; gap: 4px; }
+}
+@media (max-width: 520px) {
+  .vante-root .vante-quote--intro { top: 18px; }
+  .vante-root .vante-projects { padding-right: 22px; padding-left: 22px; }
+}

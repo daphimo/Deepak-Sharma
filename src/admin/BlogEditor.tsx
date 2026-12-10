@@ -25,6 +25,7 @@ export default function BlogEditor() {
   const [category, setCategory] = useState("");
   const [subcategory, setSubcategory] = useState("");
   const [status, setStatus] = useState("");
+  const [isPublished, setIsPublished] = useState(true);
   const [date, setDate] = useState("");
   const [readingTime, setReadingTime] = useState("");
   const [seoTitle, setSeoTitle] = useState("");
@@ -66,22 +67,23 @@ export default function BlogEditor() {
         .single();
 
       if (!error && data) {
-        setTitle((data as any).title || "");
-        setSlug((data as any).slug || "");
-        setAuthor((data as any).author || "");
-        setCategory((data as any).category || "");
-        setSubcategory((data as any).subcategory || "");
-        setStatus((data as any).status || "");
-        setDate((data as any).date || "");
-        setReadingTime((data as any).reading_time || "");
-        setSeoTitle((data as any).seo_title || "");
-        setSeoDescription((data as any).seo_description || "");
-        setImage((data as any).image || "");
-        setVideo((data as any).video || "");
-        const incomingTags = ((data as any).tags || []) as string[];
+        setTitle(data.title || "");
+        setSlug(data.slug || "");
+        setAuthor(data.author || "");
+        setCategory(data.category || "");
+        setSubcategory(data.subcategory || "");
+        setStatus(data.status || "");
+        setIsPublished(data.is_published ?? true);
+        setDate(data.date || "");
+        setReadingTime(data.reading_time || "");
+        setSeoTitle(data.seo_title || "");
+        setSeoDescription(data.seo_description || "");
+        setImage(data.image || "");
+        setVideo(data.video || "");
+        const incomingTags = (data.tags || []) as string[];
         setTags(incomingTags);
         setTagsInput(incomingTags.join(", "));
-        setContent((data as any).content || "");
+        setContent(data.content || "");
       }
     };
     if (!checkingAuth) fetchBlog();
@@ -101,6 +103,7 @@ export default function BlogEditor() {
       category,
       subcategory,
       status,
+      is_published: isPublished,
       date,
       reading_time: readingTime,
       seo_title: seoTitle,
@@ -117,12 +120,12 @@ export default function BlogEditor() {
         .eq("id", blogId);
 
       if (error) showPopup("error", error.message);
-      else showPopup("success", "Blog updated successfully!");
+      else showPopup("success", isPublished ? "Published blog updated successfully!" : "Unpublished draft updated successfully.");
     } else {
       const { error } = await supabase.from("blog").insert([payload]);
 
       if (error) showPopup("error", error.message);
-      else showPopup("success", "Blog published successfully!");
+      else showPopup("success", isPublished ? "Blog published successfully!" : "Blog saved as an unpublished draft.");
     }
   };
 
@@ -137,7 +140,7 @@ export default function BlogEditor() {
   }
 
   return (
-    <div className="content-editor max-w-7xl mx-auto p-4 relative min-h-screen">
+    <div className="max-w-7xl mx-auto p-4 relative min-h-screen bg-gray-100 [&_*::selection]:bg-black [&_*::selection]:text-white">
       {popup && <Popup type={popup.type} message={popup.message} />}
 
       <div className="bg-gray-50 shadow-lg rounded-2xl p-6 sm:p-10 border border-gray-100">
@@ -232,6 +235,19 @@ export default function BlogEditor() {
             />
           </div>
         </div>
+
+        <label className="mb-6 flex items-start gap-3 rounded-lg border border-gray-200 bg-white p-4 text-gray-800">
+          <input
+            type="checkbox"
+            checked={isPublished}
+            onChange={(event) => setIsPublished(event.target.checked)}
+            className="mt-1 h-4 w-4 accent-[#c6ff3d]"
+          />
+          <span>
+            <span className="block font-medium">Published to public</span>
+            <span className="mt-1 block text-sm text-gray-500">Uncheck to keep this article private while you edit it.</span>
+          </span>
+        </label>
 
         <div className="grid md:grid-cols-3 gap-4">
           <div>

@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
@@ -7,7 +7,6 @@ import path from "path";
 export default defineConfig({
   resolve: {
     alias: {
-      "@new": path.resolve(__dirname, "src/new-updates"),
       "@": path.resolve(__dirname, "src"),
     },
   },
@@ -16,7 +15,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["favicon.ico", "robots.txt", "apple-touch-icon.png"],
+      includeAssets: ["files/favicon.ico", "robots.txt"],
       manifest: {
         name: "Deepak Sharma Portfolio",
         short_name: "DeepakSharma",
@@ -42,7 +41,12 @@ export default defineConfig({
       workbox: {
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         // Keep desktop-only WebGL code lazy; precaching it would download it on mobile.
-        globIgnores: ["**/GlobeBackgroundDesktop-*.js", "**/three-*.js"],
+        globIgnores: [
+          "**/GlobeBackgroundDesktop-*.js",
+          "**/three-*.js",
+          "**/three.module-*.js",
+          "**/Environment-*.js",
+        ],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/api\.codenirmata\.com\/.*$/,
@@ -84,15 +88,19 @@ export default defineConfig({
       },
     }),
   ],
+  test: {
+    environment: "jsdom",
+    include: ["tests/**/*.test.{ts,tsx}"],
+    clearMocks: true,
+    restoreMocks: true,
+  },
   build: {
     rollupOptions: {
       output: {
         manualChunks: {
           react: ["react", "react-dom", "react-router-dom"],
           supabase: ["@supabase/supabase-js"],
-          editor: ["quill", "prismjs"],
-          three: ["three", "@react-three/fiber", "@react-three/drei"],
-          motion: ["framer-motion", "motion", "gsap", "@gsap/react"],
+          editor: ["quill"],
         },
       },
     },

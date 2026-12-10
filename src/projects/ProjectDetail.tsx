@@ -1,413 +1,151 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
+import { FiArrowUpRight, FiExternalLink } from "react-icons/fi";
 import { supabase } from "../lib/supabaseClient";
-import { FiExternalLink, FiTag } from "react-icons/fi";
-import "../styles/richtext.css";
-import { ProjectMiniCard } from "../components/ProjectMiniCard";
+import type { Tables } from "../types/database.types";
+import { sanitizeProjectRichContent } from "../lib/rich-content";
+import { safeExternalWebUrl, safeImageUrl } from "../lib/portfolio-urls";
+import { EditorialBackLink, EditorialCta, EditorialDetailFrame, EditorialEyebrow } from "../components/EditorialDetailFrame";
+import ProjectMobileShowcase from "./ProjectMobileShowcase";
+import { readProjectMetrics } from "../lib/project-metrics";
 
-type Project = {
-  id: string;
-  name: string;
-  slug: string;
-  image?: string | null;
-  desktop_image?: string | null;
-  mobile_image?: string | null;
-  project_url?: string;
-  problems?: string | null;
-  results?: string | null;
-  solutions?: string | null;
-  seo_title?: string | null;
-  seo_description?: string | null;
-  category?: string;
-  subcategory?: string;
-  tags?: string[] | null;
-  date?: string;
-  designer?: string;
-  type?: string;
-  location?: string;
-  status?: string;
+type Project = Tables<"project">;
+type RelatedProject = Pick<Project, "id" | "name" | "slug" | "image" | "desktop_image" | "mobile_image" | "date" | "category">;
+
+const dateLabel = (value?: string | null, options: Intl.DateTimeFormatOptions = { month: "long", day: "2-digit", year: "numeric" }) => {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("en-US", options);
 };
 
-const chipColors = [
-  "text-pink-600 border-pink-500/60",
-  "text-amber-600 border-amber-500/60",
-  "text-emerald-600 border-emerald-500/60",
-  "text-sky-600 border-sky-500/60",
-  "text-purple-600 border-purple-500/60",
-  "text-orange-600 border-orange-500/60",
-  "text-red-600 border-red-500/60",
-];
-
-function updateMeta(title?: string | null, description?: string | null) {
-  if (title) document.title = title;
-  if (description) {
-    let meta = document.querySelector('meta[name="description"]');
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.setAttribute("name", "description");
-      document.head.appendChild(meta);
-    }
-    meta.setAttribute("content", description);
-  }
+function SectionReveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const reduceMotion = useReducedMotion();
+  return <motion.section initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.14 }} transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }} className={className}>{children}</motion.section>;
 }
 
-function escapeHtml(input: string) {
-  return input.replace(/[&<>"']/g, (char) => {
-    const map: Record<string, string> = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;",
-    };
-    return map[char] || char;
-  });
-}
-
-function serializeRichContent(value?: string | null): string {
-  if (!value) return "";
-  const trimmed = value.trim();
-
-  const extractJson = () => {
-    if (!trimmed.includes("[")) return trimmed;
-    const start = trimmed.indexOf("[");
-    const end = trimmed.lastIndexOf("]");
-    if (start === -1 || end === -1) return trimmed;
-    return trimmed.slice(start, end + 1);
-  };
-
-  const maybeJson = extractJson();
-  try {
-    const parsed = JSON.parse(maybeJson);
-    if (!Array.isArray(parsed)) return value;
-
-    const renderText = (child: any) => {
-      let text = escapeHtml(child.text ?? "");
-      if (child.code) text = `<code>${text}</code>`;
-      if (child.bold) text = `<strong>${text}</strong>`;
-      if (child.italic) text = `<em>${text}</em>`;
-      if (child.underline) text = `<u>${text}</u>`;
-      return text;
-    };
-
-    const renderChildren = (children: any[] = []) =>
-      children.map(renderText).join("");
-
-    const renderNode = (node: any): string => {
-      const children = renderChildren(node.children || []);
-      switch (node.type) {
-        case "h1":
-          return `<h1>${children}</h1>`;
-        case "h2":
-          return `<h2>${children}</h2>`;
-        case "h3":
-          return `<h3>${children}</h3>`;
-        case "blockquote":
-          return `<blockquote>${children}</blockquote>`;
-        case "p":
-        default:
-          return `<p>${children}</p>`;
-      }
-    };
-
-    return parsed.map(renderNode).join("");
-  } catch {
-    return value;
-  }
+function ProjectContent({ number, title, html }: { number: string; title: string; html: string }) {
+  return (
+    <SectionReveal className="grid gap-5 border-t border-white/10 py-8 md:grid-cols-[100px_1fr] md:gap-10 md:py-12">
+      <span className="font-mono text-sm tracking-widest text-[#c6ff3d]">{number}</span>
+      <div className="grid gap-5 md:grid-cols-[minmax(180px,.65fr)_minmax(0,1.35fr)] md:gap-12">
+        <h2 className="text-2xl font-medium tracking-[-.035em] sm:text-3xl">{title}</h2>
+        <div className="editorial-richtext max-w-3xl text-[15px] leading-8 text-white/70" dangerouslySetInnerHTML={{ __html: html }} />
+      </div>
+    </SectionReveal>
+  );
 }
 
 export default function SupabaseProjectDetail() {
   const { slug } = useParams();
+  const reduceMotion = useReducedMotion();
   const [project, setProject] = useState<Project | null>(null);
-  const [related, setRelated] = useState<Project[]>([]);
+  const [related, setRelated] = useState<RelatedProject[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const heroImage = useMemo(() => {
-    if (!project) return null;
-    return (
-      project.image ||
-      project.desktop_image ||
-      project.mobile_image ||
-      "/files/fallback_desktop.png"
-    );
-  }, [project]);
-
   useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError(null);
+    setProject(null);
+    setRelated([]);
     const fetchProject = async () => {
       try {
         if (!slug) throw new Error("Project slug missing");
-        const { data, error } = await supabase
-          .from("project")
-          .select("*")
-          .eq("slug", slug)
-          .single();
-        if (error) throw error;
-        setProject(data as Project);
-
-        const { data: relatedData } = await supabase
-          .from("project")
-          .select("id, name, slug, image, desktop_image, mobile_image, date")
+        const { data, error: projectError } = await supabase.from("project").select("*").eq("slug", slug).single();
+        if (projectError) throw projectError;
+        if (!active) return;
+        setProject(data);
+        const { data: relatedData } = await supabase.from("project")
+          .select("id, name, slug, image, desktop_image, mobile_image, date, category")
+          .neq("slug", slug)
           .order("created_at", { ascending: false })
-          .limit(4);
-
-        setRelated((relatedData || []) as Project[]);
+          .limit(3);
+        if (active) setRelated((relatedData ?? []) as RelatedProject[]);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to load project");
+        if (active) setError(err instanceof Error ? err.message : "Failed to load project");
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
-    fetchProject();
+    void fetchProject();
+    return () => { active = false; };
   }, [slug]);
 
   useEffect(() => {
-    if (project) {
-      updateMeta(
-        project.seo_title || project.name,
-        project.seo_description || undefined,
-      );
-    }
+    if (!project) return;
+    document.title = project.seo_title || project.name;
+    let meta = document.querySelector('meta[name="description"]');
+    if (!meta) { meta = document.createElement("meta"); meta.setAttribute("name", "description"); document.head.appendChild(meta); }
+    meta.setAttribute("content", project.seo_description || "");
   }, [project]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-[var(--foreground)]">
-        Loading project...
-      </div>
-    );
-  }
+  const heroImage = useMemo(() => safeImageUrl(project?.desktop_image) || safeImageUrl(project?.image) || safeImageUrl(project?.mobile_image) || "/files/fallback_desktop.png", [project]);
+  const images = useMemo(() => {
+    if (!project) return [];
+    return [project.image, project.desktop_image]
+      .map((value) => safeImageUrl(value))
+      .filter((value): value is string => Boolean(value) && value !== heroImage)
+      .filter((value, index, all) => all.indexOf(value) === index);
+  }, [project, heroImage]);
+  const projectUrl = safeExternalWebUrl(project?.project_url);
+  // `mobile_image` is this project's replaceable full-page phone screenshot.
+  const mobilePreviewImage = safeImageUrl(project?.mobile_image);
+  const projectMetrics = useMemo(() => readProjectMetrics(project?.metrics), [project?.metrics]);
+  const challenge = useMemo(() => sanitizeProjectRichContent(project?.problems), [project?.problems]);
+  const approach = useMemo(() => sanitizeProjectRichContent(project?.solutions), [project?.solutions]);
+  const outcome = useMemo(() => sanitizeProjectRichContent(project?.results), [project?.results]);
 
-  if (error || !project) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center text-[var(--foreground)] gap-4 px-4 text-center">
-        <p>{error || "Project not found."}</p>
-        <Link
-          to="/projects"
-          className="flex cursor-pointer font-bold items-center gap-2 text-sm text-[var(--background)] bg-[#d4af37] px-4 py-2 rounded-xl transition-all shadow-md hover:shadow-lg active:scale-[0.98]"
-        >
-          Back to projects
-        </Link>
-      </div>
-    );
-  }
+  if (loading) return <EditorialDetailFrame syncScrollTrigger><div className="grid min-h-dvh place-items-center px-6 text-sm text-white/55">Loading project…</div></EditorialDetailFrame>;
+  if (error || !project) return <EditorialDetailFrame syncScrollTrigger><div className="grid min-h-dvh place-items-center px-6 text-center"><div><p className="text-white/65">{error || "Project not found."}</p><Link to="/projects" className="mt-5 inline-flex rounded-full border border-white/15 px-4 py-2 text-sm text-white transition-colors hover:border-[#c6ff3d]/50 hover:text-[#c6ff3d]">Back to projects</Link></div></div></EditorialDetailFrame>;
+
+  const metadata = [
+    ["Category", project.category], ["Subcategory", project.subcategory], ["Status", project.status],
+    ["Date", dateLabel(project.date, { month: "short", day: "2-digit", year: "numeric" })],
+    ["Designer", project.designer], ["Project type", project.type], ["Location", project.location],
+  ];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 pt-28 pb-16 text-[var(--foreground)] min-h-screen">
-      <div className="flex items-center justify-between gap-3">
-        <Link
-          to="/projects"
-          className="inline-flex cursor-pointer font-bold items-center gap-2 text-sm text-[var(--background)] bg-[#d4af37] px-4 py-2 rounded-xl transition-all shadow-md hover:shadow-lg active:scale-[0.98]"
-        >
-          Back
-        </Link>
-        {project.project_url && (
-          <a
-            href={project.project_url}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex cursor-pointer font-bold items-center gap-2 text-sm bg-[var(--primary)] text-[var(--primary-foreground)] px-4 py-2 rounded-xl transition-all shadow-md hover:shadow-lg active:scale-[0.98]"
-          >
-            View Live <FiExternalLink />
-          </a>
-        )}
-      </div>
+    <EditorialDetailFrame syncScrollTrigger>
+      <main className="mx-auto w-full max-w-7xl px-5 pb-4 pt-7 sm:px-8 sm:pt-10 lg:px-10">
+        <header>
+        <div className="flex items-center justify-between gap-4"><EditorialBackLink to="/projects">All projects</EditorialBackLink>{projectUrl && <a href={projectUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-2 text-xs text-white/75 transition-colors hover:border-[#c6ff3d]/60 hover:text-[#c6ff3d]">View live <FiExternalLink aria-hidden="true" /></a>}</div>
+          <motion.div initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }} className="pb-8 pt-14 sm:pb-11 sm:pt-20 lg:pt-24">
+            <EditorialEyebrow>{project.category || "Selected work"}{project.subcategory ? ` / ${project.subcategory}` : ""}</EditorialEyebrow>
+            <h1 className="mt-5 max-w-5xl text-5xl font-medium leading-[.98] tracking-[-.06em] sm:text-6xl md:text-7xl lg:text-[clamp(4.5rem,9vw,8.5rem)]">{project.name}</h1>
+            {project.seo_description && <p className="mt-6 max-w-2xl text-base leading-7 text-white/60 sm:text-lg sm:leading-8">{project.seo_description}</p>}
+            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-xs text-white/50">{project.date && <span>{dateLabel(project.date)}</span>}{project.type && <span>{project.type}</span>}{project.location && <span>{project.location}</span>}</div>
+            {!!project.tags?.length && <div className="mt-6 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="rounded-full border border-white/12 px-3 py-1.5 text-[11px] text-white/60">{tag}</span>)}</div>}
+          </motion.div>
+        </header>
 
-      <div className="mt-8 space-y-6 p-6 relative bg-[var(--card)] backdrop-blur-md shadow-md rounded-2xl">
-        {heroImage && (
-          <img
-            src={heroImage}
-            alt={project.name}
-            className="w-full rounded-2xl object-contain"
-          />
-        )}
+        <motion.figure initial={reduceMotion ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.8, delay: reduceMotion ? 0 : 0.12, ease: [0.22, 1, 0.36, 1] }} className="relative overflow-hidden rounded-xl border border-white/10 bg-[#111311] p-3 sm:rounded-2xl sm:p-5 lg:p-8">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,#ffffff0b,transparent_60%)]" />
+          <img src={heroImage} alt={`${project.name} project preview`} className="relative mx-auto max-h-[min(76vh,900px)] w-full object-contain" />
+        </motion.figure>
 
-        <div className="space-y-3">
-          <div className="flex flex-wrap gap-2 text-xs uppercase tracking-wide text-[var(--foreground)]">
-            {project.category && <span>{project.category}</span>}
-            {project.subcategory && <span>{project.subcategory}</span>}
-            {project.status && <span>{project.status}</span>}
+        <div className="grid gap-14 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16 lg:py-28">
+          <div className="min-w-0">
+            <div className="mb-6"><EditorialEyebrow>Behind the work</EditorialEyebrow><h2 className="mt-4 text-3xl font-medium tracking-[-.045em] sm:text-4xl">From first challenge to final experience.</h2></div>
+            {challenge && <ProjectContent number="01" title="The Challenge" html={challenge} />}
+            {approach && <ProjectContent number="02" title="The Approach" html={approach} />}
+            {outcome && <ProjectContent number="03" title="The Outcome" html={outcome} />}
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold">{project.name}</h1>
-          <div className="text-sm flex flex-wrap gap-3 text-[var(--foreground)]">
-            {project.date && (
-              <span>
-                Delivered:{" "}
-                {new Date(project.date).toLocaleDateString("en-US", {
-                  month: "long",
-                  day: "2-digit",
-                  year: "numeric",
-                })}
-              </span>
-            )}
-
-            {project.location && <span>Location: {project.location}</span>}
-            {project.designer && <span>Designer: {project.designer}</span>}
-            {project.type && <span>Project Type: {project.type}</span>}
-          </div>
+          <aside className="h-fit border-t border-white/10 pt-5 lg:sticky lg:top-8 lg:border-t-0 lg:pt-0">
+            <EditorialEyebrow>Project details</EditorialEyebrow>
+            <dl className="mt-5 divide-y divide-white/10 border-y border-white/10">{metadata.map(([label, value]) => <div key={label} className="flex items-start justify-between gap-4 py-3.5 text-xs"><dt className="text-white/45">{label}</dt><dd className="max-w-[58%] text-right text-white/80">{value || "—"}</dd></div>)}</dl>
+            {projectUrl && <a href={projectUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-between rounded-lg bg-[#c6ff3d] px-4 py-3 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5 motion-reduce:transition-none">Open project <FiArrowUpRight /></a>}
+          </aside>
         </div>
 
-        <div className="flex flex-col gap-10">
-          {project.tags && project.tags.length > 0 && (
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sm text-[var(--foreground)] flex items-center gap-2 uppercase tracking-wide">
-                <FiTag /> Tags
-              </span>
-              {project.tags.map((tag, index) => {
-                const color = chipColors[index % chipColors.length];
-                return (
-                  <span
-                    key={tag + index}
-                    className={`px-3 py-1 rounded-full border ${color} text-xs font-semibold`}
-                  >
-                    #{tag}
-                  </span>
-                );
-              })}
-            </div>
-          )}
+        {images.length > 0 && <section className="pb-16 sm:pb-20"><div className="mb-6 flex items-end justify-between gap-4"><div><EditorialEyebrow>More views</EditorialEyebrow><h2 className="mt-3 text-2xl font-medium tracking-tight sm:text-3xl">A closer look</h2></div><span className="font-mono text-[10px] text-white/35">{String(images.length).padStart(2, "0")} IMAGES</span></div><div className="grid items-start gap-4 sm:grid-cols-2">{images.map((src, index) => <figure key={src} className={`overflow-hidden rounded-xl border border-white/10 bg-[#111311] p-3 sm:p-4 ${index === 0 && images.length > 1 ? "sm:row-span-2" : ""}`}><img src={src} alt={`${project.name} additional view ${index + 1}`} loading="lazy" className="mx-auto max-h-[780px] w-full object-contain transition-transform duration-500 hover:scale-[1.015] motion-reduce:transition-none" /></figure>)}</div></section>}
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 space-y-8">
-              {project.problems && (
-                <section className="bg-[var(--card)] border border-[color:var(--border)] rounded-2xl p-6 shadow-sm">
-                  <h3 className="text-xl font-semibold mb-3">Problems</h3>
-                  <div className="richtext prose prose-lg max-w-none leading-relaxed dark:prose-invert prose-a:underline prose-ul:list-disc prose-ol:list-decimal text-[var(--foreground)]">
-                    <div
-                      className="ql-editor"
-                      dangerouslySetInnerHTML={{
-                        __html: serializeRichContent(project.problems),
-                      }}
-                    />
-                  </div>
-                </section>
-              )}
+        <ProjectMobileShowcase key={project.slug} projectName={project.name} mobilePreviewImage={mobilePreviewImage} metrics={projectMetrics} />
 
-              {project.solutions && (
-                <section className="bg-[var(--card)] border border-[color:var(--border)] rounded-2xl p-6 shadow-sm">
-                  <h3 className="text-xl font-semibold mb-3">Solutions</h3>
-                  <div className="richtext prose prose-lg max-w-none leading-relaxed dark:prose-invert prose-a:underline prose-ul:list-disc prose-ol:list-decimal text-[var(--foreground)]">
-                    <div
-                      className="ql-editor"
-                      dangerouslySetInnerHTML={{
-                        __html: serializeRichContent(project.solutions),
-                      }}
-                    />
-                  </div>
-                </section>
-              )}
-
-              {project.results && (
-                <section className="bg-[var(--card)] border border-[color:var(--border)] rounded-2xl p-6 shadow-sm">
-                  <h3 className="text-xl font-semibold mb-3">Results</h3>
-                  <div className="richtext prose prose-lg max-w-none leading-relaxed dark:prose-invert prose-a:underline prose-ul:list-disc prose-ol:list-decimal text-[var(--foreground)]">
-                    <div
-                      className="ql-editor"
-                      dangerouslySetInnerHTML={{
-                        __html: serializeRichContent(project.results),
-                      }}
-                    />
-                  </div>
-                </section>
-              )}
-            </div>
-
-            <aside className="space-y-4 lg:sticky lg:top-28 self-start">
-              <div className="bg-[var(--card)] border border-[color:var(--border)] rounded-2xl p-5 flex flex-col gap-3 text-sm shadow-sm">
-                <div className="flex justify-between">
-                  <span className="text-[var(--foreground)] font-semibold">Category:</span>
-                  <span>
-                    {project.category || "N/A"}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[var(--foreground)] font-semibold">Subcategory:</span>
-                  <span>
-                    {project.subcategory || "N/A"}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[var(--foreground)] font-semibold">Status:</span>
-                  <span>
-                    {project.status || "N/A"}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[var(--foreground)] font-semibold">Date:</span>
-                  <span>
-                    {project.date && (
-                      <span>
-                        {new Date(project.date).toLocaleDateString("en-US", {
-                          month: "short",
-                          day: "2-digit",
-                          year: "numeric",
-                        })}
-                      </span>
-                    )}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[var(--foreground)] font-semibold">Designer:</span>
-                  <span>
-                    {project.designer || "N/A"}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[var(--foreground)] font-semibold">Project Type:</span>
-                  <span>
-                    {project.type || "N/A"}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-[var(--foreground)] font-semibold">Location:</span>
-                  <span>
-                    {project.location || "N/A"}
-                  </span>
-                </div>
-                {project.project_url && (
-                  <a
-                    href={project.project_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-2 inline-flex items-center justify-center gap-2 font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] px-4 py-2 rounded-xl transition-all shadow-md hover:shadow-lg active:scale-[0.98]"
-                  >
-                    Open Project <FiExternalLink />
-                  </a>
-                )}
-              </div>
-
-              {project.mobile_image && (
-                <img
-                  src={project.mobile_image || "/files/fallback_mobile.png"}
-                  alt={`${project.name} mobile preview`}
-                  className="w-auto h-76"
-                />
-              )}
-            </aside>
-          </div>
-        </div>
-      </div>
-
-      {related.length > 0 && (
-        <div className="mt-8">
-          <div className="bg-[var(--card)] border border-[color:var(--border)] rounded-3xl shadow-lg p-5">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">You may also like</h3>
-              <Link
-                to="/projects"
-                className="text-sm font-semibold text-[#d4af37] hover:underline"
-              >
-                View all
-              </Link>
-            </div>
-            <div className="grid gap-3 grid-cols-1 lg:grid-cols-2">
-              {related.slice(0, 4).map((proj) => (
-                <ProjectMiniCard key={proj.id} project={proj} />
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+        {related.length > 0 && <section className="border-t border-white/10 py-14 sm:py-20"><div className="mb-7 flex items-end justify-between gap-4"><div><EditorialEyebrow>Keep exploring</EditorialEyebrow><h2 className="mt-3 text-2xl font-medium tracking-tight sm:text-3xl">More selected work</h2></div><Link to="/projects" className="text-xs text-white/50 transition-colors hover:text-[#c6ff3d]">All projects ↗</Link></div><div className="grid gap-4 md:grid-cols-3">{related.map((item, index) => { const image = safeImageUrl(item.image) || safeImageUrl(item.desktop_image) || safeImageUrl(item.mobile_image) || "/files/fallback_desktop.png"; return <Link key={item.id} to={`/projects/${item.slug}`} className="group overflow-hidden rounded-xl border border-white/10 bg-[#111311] transition-colors hover:border-[#c6ff3d]/40"><div className="aspect-[1.45] overflow-hidden bg-[#0e100e] p-3"><img src={image} alt={item.name} loading="lazy" className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transition-none" /></div><div className="flex items-center justify-between gap-4 p-4"><div><p className="text-sm font-medium">{item.name}</p><p className="mt-1 text-[11px] text-white/45">{item.category || dateLabel(item.date, { month: "short", year: "numeric" }) || "Selected work"}</p></div><span className="text-white/40 transition-colors group-hover:text-[#c6ff3d]" aria-hidden="true">↗</span></div><span className="sr-only">Related project {index + 1}</span></Link>; })}</div></section>}
+      </main>
+      <EditorialCta />
+    </EditorialDetailFrame>
   );
 }

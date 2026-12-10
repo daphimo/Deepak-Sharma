@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 export default function PageLoader() {
   const location = useLocation();
   const [loading, setLoading] = useState(false);
-  const [isFirstLoad, setIsFirstLoad] = useState(true);
+  const isFirstLoadRef = useRef(true);
 
   useEffect(() => {
-    if (isFirstLoad) {
-      setIsFirstLoad(false);
+    if (isFirstLoadRef.current) {
+      isFirstLoadRef.current = false;
       return;
     }
 

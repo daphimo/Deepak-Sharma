@@ -2,15 +2,14 @@
 import { Suspense, lazy } from "react";
 import { Routes, Route } from "react-router-dom";
 import PageLoader from "../assets/components/PageLoader";
+import NotFoundPage from "./NotFoundPage";
+import { InitialPageReady } from "../components/PortfolioPreloader";
 
 // Route-level code splitting
-const Home = lazy(() => import("../Home"));
-const ViewAllProjects = lazy(() => import("../ViewProjects.tsx"));
-const Download = lazy(() => import("../Download.tsx"));
-const Blogs = lazy(() => import("../BlogsPage.tsx"));
-const BlogDetail = lazy(() => import("../blogs/BlogDetail.tsx"));
+const HomePage = lazy(() => import("../components/home/HomePage"));
+const ProjectsListingPage = lazy(() => import("../components/projects/ProjectsListingPage"));
+const ContactPage = lazy(() => import("../components/contact/ContactPage"));
 const SupabaseProjectDetail = lazy(() => import("../projects/ProjectDetail.tsx"));
-const NewUpdatesApp = lazy(() => import("../new-updates/NewUpdatesApp.jsx"));
 // Admin routes are handled separately in AdminRoutes
 
 const AppRouter = () => {
@@ -18,19 +17,14 @@ const AppRouter = () => {
     <Suspense fallback={<PageLoader />}>
       <Routes>
         {/* Main routes */}
-        <Route path="/" element={<Home />} />
-        <Route path="/projects" element={<ViewAllProjects />} />
-        <Route path="/downloads" element={<Download />} />
-
-        {/* Blog routes */}
-        <Route path="/blogs" element={<Blogs />} />
-        <Route path="/blogs/:slug" element={<BlogDetail />} />
+        <Route path="/" element={<InitialPageReady><HomePage /></InitialPageReady>} />
+        <Route path="/projects" element={<InitialPageReady><ProjectsListingPage /></InitialPageReady>} />
+        <Route path="/contact" element={<InitialPageReady><ContactPage /></InitialPageReady>} />
 
         {/* Project detail */}
-        <Route path="/projects/:slug" element={<SupabaseProjectDetail />} />
+        <Route path="/projects/:slug" element={<InitialPageReady><SupabaseProjectDetail /></InitialPageReady>} />
 
-        {/* Isolated updated portfolio */}
-        <Route path="/new-updates/*" element={<NewUpdatesApp />} />
+        <Route path="*" element={<InitialPageReady><NotFoundPage /></InitialPageReady>} />
       </Routes>
     </Suspense>
   );

@@ -13,6 +13,8 @@ import { supabase } from "../lib/supabaseClient";
 import { useRequireAuth } from "./useRequireAuth";
 import { QuillEditor } from "../components/QuillEditor";
 import { SupabaseImageUpload } from "../components/SupabaseImageUpload";
+import { safeExternalWebUrl, safeImageUrl } from "../lib/portfolio-urls";
+import { createDefaultProjectMetrics, projectMetricsSchema, readProjectMetrics, type ProjectMetric } from "../lib/project-metrics";
 
 export default function ProjectEditor() {
   const navigate = useNavigate();
@@ -39,6 +41,7 @@ export default function ProjectEditor() {
   const [problems, setProblems] = useState("");
   const [results, setResults] = useState("");
   const [solutions, setSolutions] = useState("");
+  const [metrics, setMetrics] = useState<ProjectMetric[]>(createDefaultProjectMetrics);
 
   const checkingAuth = useRequireAuth();
 
@@ -71,28 +74,29 @@ export default function ProjectEditor() {
         .single();
 
       if (!error && data) {
-        const fetchedTags = ((data as any).tags || []) as string[];
+        const fetchedTags = (data.tags || []) as string[];
 
-        setName((data as any).name || "");
-        setSlug((data as any).slug || "");
-        setProjectUrl((data as any).project_url || "");
-        setImage((data as any).image || "");
-        setMobileImage((data as any).mobile_image || "");
-        setDesktopImage((data as any).desktop_image || "");
-        setCategory((data as any).category || "");
-        setSubcategory((data as any).subcategory || "");
-        setStatus((data as any).status || "");
-        setType((data as any).type || "");
-        setDate((data as any).date || "");
-        setDesigner((data as any).designer || "");
-        setLocation((data as any).location || "");
-        setSeoTitle((data as any).seo_title || "");
-        setSeoDescription((data as any).seo_description || "");
+        setName(data.name || "");
+        setSlug(data.slug || "");
+        setProjectUrl(data.project_url || "");
+        setImage(data.image || "");
+        setMobileImage(data.mobile_image || "");
+        setDesktopImage(data.desktop_image || "");
+        setCategory(data.category || "");
+        setSubcategory(data.subcategory || "");
+        setStatus(data.status || "");
+        setType(data.type || "");
+        setDate(data.date || "");
+        setDesigner(data.designer || "");
+        setLocation(data.location || "");
+        setSeoTitle(data.seo_title || "");
+        setSeoDescription(data.seo_description || "");
         setTags(fetchedTags);
         setTagsInput(fetchedTags.join(", "));
-        setProblems((data as any).problems || "");
-        setResults((data as any).results || "");
-        setSolutions((data as any).solutions || "");
+        setProblems(data.problems || "");
+        setResults(data.results || "");
+        setSolutions(data.solutions || "");
+        setMetrics(readProjectMetrics(data.metrics));
       }
     };
     if (!checkingAuth) fetchProject();
@@ -101,6 +105,20 @@ export default function ProjectEditor() {
   const handleSave = async () => {
     if (!name || !slug || !projectUrl) {
       showPopup("error", "Name, slug, and URL are required!");
+      return;
+    }
+    if (!safeExternalWebUrl(projectUrl)) {
+      showPopup("error", "Enter a valid HTTP or HTTPS project URL.");
+      return;
+    }
+    if ([image, desktopImage, mobileImage].some((url) => url.trim() && !safeImageUrl(url))) {
+      showPopup("error", "Project images must use a valid HTTP, HTTPS, or same-site URL.");
+      return;
+    }
+
+    const parsedMetrics = projectMetricsSchema.safeParse(metrics);
+    if (!parsedMetrics.success) {
+      showPopup("error", "Enter six metrics with titles up to 32 characters and descriptions up to 60 characters.");
       return;
     }
 
@@ -124,18 +142,22 @@ export default function ProjectEditor() {
       problems: problems || null,
       results: results || null,
       solutions: solutions || null,
+      metrics: parsedMetrics.data,
     };
 
     if (projectId) {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("project")
         .update(projectData)
-        .eq("id", projectId);
+        .eq("id", projectId)
+        .select("id")
+        .maybeSingle();
 
       if (error) showPopup("error", error.message);
+      else if (!data) showPopup("error", "Project was not found or your account cannot update it.");
       else showPopup("success", "Project updated successfully!");
     } else {
-      const { error } = await supabase.from("project").insert([projectData]);
+      const { error } = await supabase.from("project").insert([projectData]).select("id").single();
       if (error) showPopup("error", error.message);
       else showPopup("success", "Project added successfully!");
     }
@@ -152,7 +174,7 @@ export default function ProjectEditor() {
   }
 
   return (
-    <div className="content-editor max-w-7xl mx-auto p-4 relative min-h-screen">
+    <div className="max-w-7xl mx-auto p-4 relative min-h-screen bg-gray-100 [&_*::selection]:bg-black [&_*::selection]:text-white">
       {popup && <Popup type={popup.type} message={popup.message} />}
 
       <div className="bg-gray-50 shadow-lg rounded-2xl p-6 sm:p-10 border border-gray-200 text-black">
@@ -209,10 +231,10 @@ export default function ProjectEditor() {
         />
         <div className="grid md:grid-cols-2 gap-4 mb-4">
           <SupabaseImageUpload
-            label="Mobile Image"
+            label="Full-Page Mobile Preview"
             value={mobileImage}
             onChange={setMobileImage}
-            helperText="Used for narrow/mobile layouts."
+            helperText="Upload or paste this project's long homepage screenshot (PNG, JPG, or WebP). It appears inside the project detail phone showcase."
           />
           <SupabaseImageUpload
             label="Desktop Image"
@@ -364,6 +386,46 @@ export default function ProjectEditor() {
             onChange={setResults}
           />
         </div>
+
+        <section aria-labelledby="project-metrics-heading" className="mb-10 rounded-xl border border-gray-200 bg-white p-5 sm:p-6">
+          <div className="mb-5">
+            <h2 id="project-metrics-heading" className="text-xl font-semibold text-gray-800">Project Metrics</h2>
+            <p className="mt-1 text-sm text-gray-500">Optional. Empty metric slots are hidden on the project page.</p>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-2">
+            {metrics.map((metric, index) => (
+              <fieldset key={index} className="grid gap-3 rounded-lg border border-gray-200 p-4 sm:grid-cols-2">
+                <legend className="px-1 text-sm font-medium text-gray-600">Metric {index + 1}</legend>
+                <div>
+                  <label htmlFor={`project-metric-${index}-title`} className="mb-1 block text-sm font-medium text-gray-700">Title</label>
+                  <input
+                    id={`project-metric-${index}-title`}
+                    type="text"
+                    maxLength={32}
+                    placeholder="e.g. 90+"
+                    className="w-full rounded-lg border border-gray-300 p-3 text-gray-800"
+                    value={metric.title}
+                    onChange={(event) => setMetrics((current) => current.map((item, itemIndex) => itemIndex === index ? { ...item, title: event.target.value } : item))}
+                  />
+                  <p className="mt-1 text-right text-xs text-gray-400">{metric.title.length}/32</p>
+                </div>
+                <div>
+                  <label htmlFor={`project-metric-${index}-description`} className="mb-1 block text-sm font-medium text-gray-700">Description</label>
+                  <input
+                    id={`project-metric-${index}-description`}
+                    type="text"
+                    maxLength={60}
+                    placeholder="e.g. Mobile Performance"
+                    className="w-full rounded-lg border border-gray-300 p-3 text-gray-800"
+                    value={metric.description}
+                    onChange={(event) => setMetrics((current) => current.map((item, itemIndex) => itemIndex === index ? { ...item, description: event.target.value } : item))}
+                  />
+                  <p className="mt-1 text-right text-xs text-gray-400">{metric.description.length}/60</p>
+                </div>
+              </fieldset>
+            ))}
+          </div>
+        </section>
 
         <div className="flex items-center justify-between bg-white p-4 rounded-lg shadow-md w-max gap-4 fixed bottom-0 right-10 mx-4 mb-4">
           <button

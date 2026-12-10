@@ -10,10 +10,13 @@ import {
   Copy,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import type { Tables, TablesInsert } from "../types/database.types";
 
 export default function BlogsList() {
   const navigate = useNavigate();
-  const [blogs, setBlogs] = useState<any[]>([]);
+  const [blogs, setBlogs] = useState<Tables<"blog">[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [selectedBlogs, setSelectedBlogs] = useState<string[]>([]);
   const [search, setSearch] = useState("");
   const [popup, setPopup] = useState<{ type: "success" | "error"; message: string } | null>(null);
@@ -25,13 +28,24 @@ export default function BlogsList() {
   };
 
   const fetchBlogs = async () => {
-    const { data, error } = await supabase
-      .from("blog")
-      .select("*")
-      .order("created_at", { ascending: false });
+    setLoading(true);
+    setLoadError(false);
+    try {
+      const { data, error } = await supabase
+        .from("blog")
+        .select("*")
+        .order("created_at", { ascending: false });
 
-    if (error) console.error(error);
-    else setBlogs(data);
+      if (error) {
+        console.error(error);
+        setLoadError(true);
+      } else setBlogs(data ?? []);
+    } catch (error) {
+      console.error(error);
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -75,7 +89,7 @@ export default function BlogsList() {
     }
   };
 
-  const toCsvValue = (value: any) => {
+  const toCsvValue = (value: unknown) => {
     if (value === null || value === undefined) return '""';
     const normalized = Array.isArray(value) ? value.join("|") : value;
     const escaped = String(normalized).replace(/"/g, '""');
@@ -95,6 +109,7 @@ export default function BlogsList() {
       "category",
       "subcategory",
       "status",
+      "is_published",
       "date",
       "reading_time",
       "seo_title",
@@ -103,12 +118,12 @@ export default function BlogsList() {
       "video",
       "tags",
       "content",
-    ];
+    ] as const satisfies readonly (keyof Tables<"blog">)[];
 
     const header = columns.join(",");
     const rows = blogs.map((blog) =>
       columns
-        .map((key) => toCsvValue((blog as any)[key] ?? ""))
+        .map((key) => toCsvValue(blog[key] ?? ""))
         .join(",")
     );
 
@@ -177,44 +192,47 @@ export default function BlogsList() {
       return idx >= 0 ? row[idx]?.trim() ?? "" : "";
     };
 
-    const payload = rows
-      .map((row, index) => {
+    const payload: TablesInsert<"blog">[] = rows
+      .flatMap((row, index) => {
         const title = getValue(row, "title");
         const slugFromFile = getValue(row, "slug");
         const tagValue = getValue(row, "tags");
         const tagsArray = tagValue
-          ? tagValue.split(/[\|;]/).map((t) => t.trim()).filter(Boolean)
+          ? tagValue.split(/[|;]/).map((t) => t.trim()).filter(Boolean)
           : null;
 
         const derivedSlug = slugFromFile || (title ? slugify(title) : "");
 
-        if (!title && !derivedSlug) return null;
+        if (!title && !derivedSlug) return [];
 
-        return {
+        return [{
           title: title || `Blog ${index + 1}`,
           slug: derivedSlug || `blog-${Date.now()}-${index}`,
-          author: getValue(row, "author") || null,
-          category: getValue(row, "category") || null,
-          subcategory: getValue(row, "subcategory") || null,
-          status: getValue(row, "status") || null,
-          date: getValue(row, "date") || null,
-          reading_time: getValue(row, "reading_time") || null,
-          seo_title: getValue(row, "seo_title") || null,
-          seo_description: getValue(row, "seo_description") || null,
+          author: getValue(row, "author"),
+          category: getValue(row, "category"),
+          subcategory: getValue(row, "subcategory"),
+          status: getValue(row, "status"),
+          is_published: (() => {
+            const value = getValue(row, "is_published").toLowerCase();
+            return value ? ["true", "1", "yes", "published"].includes(value) : true;
+          })(),
+          date: getValue(row, "date"),
+          reading_time: getValue(row, "reading_time"),
+          seo_title: getValue(row, "seo_title"),
+          seo_description: getValue(row, "seo_description"),
           image: getValue(row, "image") || null,
           video: getValue(row, "video") || null,
           tags: tagsArray && tagsArray.length ? tagsArray : null,
           content: getValue(row, "content") || null,
-        };
-      })
-      .filter(Boolean);
+        }];
+      });
 
     if (!payload.length) {
       showPopup("error", "No valid rows found to import.");
       return;
     }
 
-    const { error } = await supabase.from("blog").insert(payload as any[]);
+    const { error } = await supabase.from("blog").insert(payload);
 
     if (error) {
       console.error(error);
@@ -256,6 +274,7 @@ export default function BlogsList() {
         category: blog.category || null,
         subcategory: blog.subcategory || null,
         status: blog.status || null,
+        is_published: false,
         date: blog.date || null,
         reading_time: blog.reading_time || null,
         seo_title: blog.seo_title || null,
@@ -358,7 +377,17 @@ export default function BlogsList() {
         </button>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {loading && <p role="status" className="text-sm text-gray-600">Loading blogs...</p>}
+      {!loading && loadError && (
+        <div role="alert" className="flex items-center gap-3 text-sm text-red-700">
+          <span>Unable to load blogs.</span>
+          <button type="button" onClick={() => void fetchBlogs()} className="underline">Retry</button>
+        </div>
+      )}
+      {!loading && !loadError && filteredBlogs.length === 0 && (
+        <p className="text-sm text-gray-600">{search.trim() ? "No blogs match your search." : "No blogs available."}</p>
+      )}
+      {!loading && !loadError && filteredBlogs.length > 0 && <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredBlogs.map((blog) => {
           const isSelected = selectedBlogs.includes(blog.id);
           return (
@@ -374,9 +403,9 @@ export default function BlogsList() {
               )}
               <div className="p-4 space-y-1">
                 <h3 className="text-lg font-semibold text-gray-900">{blog.title}</h3>
-                <p className="text-xs text-gray-500">
+                {blog.created_at && <p className="text-xs text-gray-500">
                   {new Date(blog.created_at).toLocaleDateString()}
-                </p>
+                </p>}
               </div>
 
               <button
@@ -393,7 +422,7 @@ export default function BlogsList() {
             </div>
           );
         })}
-      </div>
+      </div>}
     </div>
   );
 }
