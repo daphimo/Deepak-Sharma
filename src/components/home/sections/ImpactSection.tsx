@@ -15,7 +15,6 @@ const impacts = [
   {
     id: "conversion",
     label: "Conversion",
-    eyebrow: "Conversion-focused design",
     lead: "Turn visits into",
     highlight: "momentum.",
     description: "Every interaction has a job. I shape clear journeys, remove friction, and make the next step feel effortless.",
@@ -25,7 +24,6 @@ const impacts = [
   {
     id: "performance",
     label: "Performance",
-    eyebrow: "Performance & optimization",
     lead: "Make every second",
     highlight: "count.",
     description: "Fast, focused experiences keep people in flow. I turn performance into a foundation, not a last-minute fix.",
@@ -35,7 +33,6 @@ const impacts = [
   {
     id: "experience",
     label: "Experience",
-    eyebrow: "Digital experience design",
     lead: "Make complex feel",
     highlight: "simple.",
     description: "Thoughtful interfaces guide people without getting in their way, across every screen and every step.",
@@ -45,7 +42,6 @@ const impacts = [
   {
     id: "growth",
     label: "Growth",
-    eyebrow: "Scalable digital growth",
     lead: "Build for",
     highlight: "what comes next.",
     description: "Flexible systems and purposeful decisions give ambitious brands room to evolve without starting over.",
@@ -55,7 +51,6 @@ const impacts = [
   {
     id: "engineering",
     label: "Engineering",
-    eyebrow: "Frontend & engineering",
     lead: "Turn bold ideas into",
     highlight: "reality.",
     description: "From custom storefronts to headless builds, I connect design and technology into dependable digital products.",
@@ -64,7 +59,6 @@ const impacts = [
   },
 ] as const;
 
-const formatIndex = (index: number) => String(index + 1).padStart(2, "0");
 const AUTOPLAY_DURATION = 5000;
 
 type ImpactSectionProps = {
@@ -152,7 +146,7 @@ export default function ImpactSection({ isActive = true }: ImpactSectionProps) {
 
       <header className="impact-header relative z-20 mx-auto flex w-full max-w-[540px] flex-col items-center gap-2.5 sm:gap-3">
         <nav className="impact-navigation flex min-w-0 items-center justify-center gap-2 sm:gap-4" aria-label="Impact categories">
-          {impacts.map(({ id, label, eyebrow, Icon }, index) => {
+          {impacts.map(({ id, label, Icon }, index) => {
             const selected = index === activeIndex;
             return (
               <button
@@ -160,8 +154,8 @@ export default function ImpactSection({ isActive = true }: ImpactSectionProps) {
                 type="button"
                 className={`impact-nav-button relative grid size-9 shrink-0 place-items-center rounded-full border transition-colors duration-300 sm:size-12 ${selected ? "border-[#C6FF3D]/60 bg-[#C6FF3D]/[.08] text-[#C6FF3D]" : "border-transparent bg-transparent text-white/65 hover:border-white/20 hover:text-white"}`}
                 onClick={() => selectImpact(index)}
-                onPointerEnter={(event) => moveTooltip(event, eyebrow)}
-                onPointerMove={(event) => tooltip?.text === eyebrow && moveTooltip(event, eyebrow)}
+                onPointerEnter={(event) => moveTooltip(event, label)}
+                onPointerMove={(event) => tooltip?.text === label && moveTooltip(event, label)}
                 onPointerLeave={() => setTooltip(null)}
                 aria-label={label}
                 aria-current={selected ? "true" : undefined}
@@ -211,9 +205,6 @@ export default function ImpactSection({ isActive = true }: ImpactSectionProps) {
               exit={reduceMotion ? undefined : { opacity: 0, y: -8, filter: "blur(3px)" }}
               transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 0.75, 0.2, 1] }}
             >
-              <p className="impact-category mb-5 text-[9px] font-semibold uppercase tracking-[.2em] text-[#a6a7a0] sm:mb-7 sm:text-[10px]">
-                {formatIndex(activeIndex)} <span className="px-2 text-white/25" aria-hidden="true">/</span> {activeImpact.label}
-              </p>
               <h1 className="m-0 max-w-[11ch] text-[clamp(2.65rem,7vw,6.4rem)] font-medium leading-[.92] tracking-[-.065em] sm:max-w-[10ch]">
                 <span className="text-[#a6a7a0]">{activeImpact.lead}{" "}</span>
                 <span className="impact-highlight text-white">{activeImpact.highlight}</span>

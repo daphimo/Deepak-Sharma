@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-const buttonBase = "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d] disabled:pointer-events-none disabled:opacity-50";
+const buttonBase = "inline-flex shrink-0 items-center justify-center gap-2 rounded-sm font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d] disabled:pointer-events-none disabled:opacity-50";
 
 const buttonVariants = {
   primary: "bg-[#c6ff3d] text-[#10110f] hover:bg-[#d3ff70] active:bg-[#b5ed2e]",

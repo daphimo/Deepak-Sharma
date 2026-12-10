@@ -654,7 +654,7 @@ export default function Formations({
       <style>{STYLES}</style>
 
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[radial-gradient(ellipse_at_50%_48%,rgba(213,239,118,0.045),transparent_42%),radial-gradient(ellipse_at_50%_55%,#1b1e1b_0%,#151715_68%,#111310_100%)]" aria-hidden="true" />
-      <Link ref={ctaRef} data-fm-ui to="/projects" style={{ transform: "translateX(120vw)" }} className="absolute left-[clamp(24px,7vw,110px)] bottom-[clamp(28px,9vh,86px)] z-[120] inline-flex min-h-12 items-center gap-3 rounded-full bg-[#c6ff3d] px-6 py-3 text-sm font-semibold tracking-[-.02em] text-[#10110f] shadow-[0_8px_32px_#c6ff3d24] transition-[background,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#d3ff70] hover:shadow-[0_12px_38px_#c6ff3d38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Explore Projects <ArrowRight aria-hidden="true" className="size-4" /></Link>
+      <Link ref={ctaRef} data-fm-ui to="/projects" style={{ transform: "translateX(120vw)" }} className="absolute left-[clamp(24px,7vw,110px)] bottom-[clamp(28px,9vh,86px)] z-[120] inline-flex min-h-12 items-center gap-3 rounded-sm bg-[#c6ff3d] px-6 py-3 text-sm font-semibold tracking-[-.02em] text-[#10110f] shadow-[0_8px_32px_#c6ff3d24] transition-[background,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#d3ff70] hover:shadow-[0_12px_38px_#c6ff3d38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Explore Projects <ArrowRight aria-hidden="true" className="size-4" /></Link>
 
       {projectStatus !== "ready" && <p role="status" className="sr-only">{projectStatus === "loading" ? "Loading selected work…" : projectStatus === "error" ? "Project details are unavailable right now." : "No image ready projects are available yet."}</p>}
 
@@ -666,7 +666,7 @@ export default function Formations({
         <img ref={lbImgRef} alt="" className="absolute inset-0 w-full h-full object-cover object-center block" />
         <button
           ref={lbCloseRef}
-          className="absolute top-5 right-5 z-[10001] w-11 h-11 rounded-full bg-black/50 border border-white/15 text-white text-xl flex items-center justify-center cursor-pointer backdrop-blur-md"
+          className="absolute top-5 right-5 z-[10001] w-11 h-11 rounded-sm bg-black/50 border border-white/15 text-white text-xl flex items-center justify-center cursor-pointer backdrop-blur-md"
         >&#x2715;</button>
         <div className="relative z-[10001] w-full px-14 py-12 max-sm:px-6 max-sm:py-8 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
           <div ref={lbCategoryRef} className="fm-lb-category text-[11px] tracking-[0.12em] uppercase text-white/50 flex items-center gap-2.5 mb-2.5" />
@@ -702,14 +702,14 @@ export default function Formations({
         ref={dockRef}
         data-fm-ui
         style={{ transform: "translateY(100vh)" }}
-        className="absolute bottom-6 max-sm:bottom-4 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-1.5 rounded-full border border-white/15 bg-[#f1efe8]/10 p-1.5 shadow-[0_12px_40px_#0008] backdrop-blur-2xl"
+        className="absolute bottom-6 max-sm:bottom-4 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-1.5 rounded-sm border border-white/15 bg-[#f1efe8]/10 p-1.5 shadow-[0_12px_40px_#0008] backdrop-blur-2xl"
       >
         {[...MODES].reverse().map(m => (
           <button
             key={m}
             onClick={() => setMode(m)}
             className={cn(
-              "capitalize text-xs max-sm:text-[11px] font-medium tracking-[0.04em] px-4 py-1.5 max-sm:px-3 max-sm:py-[5px] rounded-full border border-transparent cursor-pointer transition-all duration-200",
+              "capitalize text-xs max-sm:text-[11px] font-medium tracking-[0.04em] px-4 py-1.5 max-sm:px-3 max-sm:py-[5px] rounded-sm border border-transparent cursor-pointer transition-all duration-200",
               mode === m
                 ? "bg-[#c6ff3d] text-[#10110f] shadow-[0_2px_12px_#c6ff3d55]"
                 : "bg-transparent text-[#f1efe8]/65 hover:bg-white/10 hover:text-[#f1efe8]"

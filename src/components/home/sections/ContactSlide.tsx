@@ -87,7 +87,7 @@ function ContactSlide() {
     }
   };
 
-  const fieldClass = "w-full rounded-xl border border-white/12 bg-black/45 px-4 py-3.5 text-sm text-white outline-none placeholder:text-zinc-500 transition focus:border-[#c4ff32]/70 focus:ring-2 focus:ring-[#c4ff32]/15";
+  const fieldClass = "w-full rounded-sm border border-white/12 bg-black/45 px-4 py-3.5 text-sm text-white outline-none placeholder:text-zinc-500 transition focus:border-[#c4ff32]/70 focus:ring-2 focus:ring-[#c4ff32]/15";
 
   return (
     <section className="relative h-full w-full overflow-hidden bg-[#080908] text-[#f4f3ee]">
@@ -109,12 +109,12 @@ function ContactSlide() {
           </div>
           <div className="relative z-10 mt-4 flex min-h-8 items-center gap-4">
             {resume && resumeUrl && <a href={resumeUrl} onClick={handleResume} className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#c4ff32] transition hover:text-white"><ArrowDownToLine size={14} />Resume</a>}
-            <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white bg-white text-[#0a66c2] transition-opacity hover:opacity-85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d]"><FaLinkedin aria-hidden="true" size={17} /></a>
-            <a href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white transition-colors hover:border-white/50 hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d]"><FaGithub aria-hidden="true" size={17} /></a>
+            <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-white/30 bg-black/75 text-white transition-colors hover:border-[#c6ff3d] hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d]"><FaLinkedin aria-hidden="true" size={17} /></a>
+            <a href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-white/20 bg-black/75 text-white transition-colors hover:border-[#c6ff3d] hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d]"><FaGithub aria-hidden="true" size={17} /></a>
           </div>
         </div>
 
-        <form ref={formRef} onSubmit={sendEmail} className="rounded-2xl border border-white/12 bg-[#111310]/80 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-5 md:p-6">
+        <form ref={formRef} onSubmit={sendEmail} className="rounded-sm border border-white/12 bg-[#111310]/80 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-5 md:p-6">
           <div className="mb-3 sm:mb-4"><p className="text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500">Send a message</p><h3 className="mt-1 text-lg font-medium tracking-tight sm:text-xl">I&apos;ll get back to you.</h3></div>
           <div className="space-y-2.5 sm:space-y-3">
             <label className="block"><span className="mb-1 block text-[10px] text-zinc-400 sm:text-xs">Name</span><input name="name" type="text" autoComplete="name" placeholder="Your name" required className={`${fieldClass} px-3 py-2.5 text-xs sm:px-4 sm:py-3 sm:text-sm`} /></label>

@@ -47,9 +47,6 @@ export default function StackFeatureSection({ isActive = true }: StackFeatureSec
       aria-labelledby="stack-feature-title"
     >
       <div className="relative z-[5] py-8 md:py-20">
-        <p className="mb-6 text-[11px] uppercase tracking-[.16em] text-[#a6a7a0] md:mb-12">
-          Tools of the trade
-        </p>
         <h2
           id="stack-feature-title"
           className="m-0 max-w-[650px] text-[clamp(3.3rem,15vw,5rem)] font-medium leading-[.84] tracking-[-.065em] md:text-[clamp(3.5rem,6vw,7rem)]"
@@ -66,7 +63,7 @@ export default function StackFeatureSection({ isActive = true }: StackFeatureSec
         <div className={`technology-orbit-stage${isActive ? " is-active" : ""}`}>
           <button
             type="button"
-            className={portfolioButtonClass("primary", `technology-orbit-center absolute left-1/2 top-1/2 z-[5] grid size-[clamp(3.6rem,12vw,6.5rem)] -translate-x-1/2 -translate-y-1/2 p-0${showCoreMessage ? " is-message-visible" : ""}`)}
+            className={portfolioButtonClass("primary", `technology-orbit-center rounded-full absolute left-1/2 top-1/2 z-[5] grid size-[clamp(3.6rem,12vw,6.5rem)] -translate-x-1/2 -translate-y-1/2 p-0${showCoreMessage ? " is-message-visible" : ""}`)}
             aria-label="Code and development: Yeah I Know all this"
             aria-pressed={showCoreMessage}
             onClick={() => setShowCoreMessage((visible) => !visible)}

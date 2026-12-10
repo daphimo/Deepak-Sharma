@@ -26,6 +26,16 @@ class HeartCurve extends THREE.Curve<THREE.Vector3> {
 
 const sharedHeartCurve = new HeartCurve();
 
+function SceneReady({ onReady }: { onReady?: () => void }) {
+  const notified = useRef(false);
+  useFrame(() => {
+    if (notified.current) return;
+    notified.current = true;
+    onReady?.();
+  });
+  return null;
+}
+
 function ResponsiveGroup({
   children,
   scale = 1,
@@ -718,6 +728,8 @@ export interface RobotHeroProps {
   pantallaBrillo?: number;
   blinkCycle?: number;
   metalness?: number;
+  onSceneReady?: () => void;
+  showSceneFallback?: boolean;
 }
 
 function AntennaNavbar({
@@ -833,6 +845,8 @@ export function RobotHero({
   pantallaBrillo = 1.2,
   blinkCycle = 3.0,
   metalness = 0.0,
+  onSceneReady,
+  showSceneFallback = false,
 }: RobotHeroProps = {}) {
   const containerRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
@@ -858,6 +872,12 @@ export function RobotHero({
         background: `linear-gradient(to bottom, ${entorno.fondoArriba} 0%, ${entorno.fondoArriba} 55%, ${entorno.fondoMedio} 65%, ${entorno.fondoAbajo} 100%)`,
       }}
     >
+      {showSceneFallback && (
+        <div className="robot-scene-fallback" aria-hidden="true">
+          <div className="robot-scene-fallback__head"><span /><span /></div>
+          <div className="robot-scene-fallback__body" />
+        </div>
+      )}
       <div
         className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden"
         style={{ zIndex: 0 }}
@@ -884,6 +904,7 @@ export function RobotHero({
           dpr={[1, reduceMotion ? 1 : 1.75]}
           camera={{ position: [0, 0.2, 6], fov: 40 }}
         >
+          <SceneReady onReady={onSceneReady} />
           <ambientLight intensity={entorno.luzAmbiente} color="#ffffff" />
 
           <directionalLight

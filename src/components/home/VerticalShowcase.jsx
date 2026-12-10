@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { BookOpen, BriefcaseBusiness, Code2, House, Mail } from 'lucide-react'
 import { useReducedMotion } from 'framer-motion'
 import RouteErrorBoundary from '../RouteErrorBoundary'
+import { subscribeToPortfolioPreloaderComplete } from '../../lib/portfolio-preloader-lifecycle'
 import { Keyboard, Mousewheel } from 'swiper/modules'
 import { Swiper, SwiperSlide, useSwiperSlide } from 'swiper/react'
 import 'swiper/css'
@@ -24,7 +25,7 @@ function ShowcaseSlide({ Slide, keepMounted = false }) {
   const { isActive, isPrev, isNext } = useSwiperSlide()
   if (!keepMounted && !isActive && !isPrev && !isNext) return null
   return <RouteErrorBoundary resetKey={Slide}>
-    <Suspense fallback={<div className="h-full min-h-full w-full bg-[#0b0c0b]" role="status">Loading section…</div>}>
+    <Suspense fallback={<div className="h-full min-h-full w-full bg-[#0b0c0b]" aria-hidden="true" />}>
       <Slide embedded isActive={isActive} />
     </Suspense>
   </RouteErrorBoundary>
@@ -33,7 +34,10 @@ function ShowcaseSlide({ Slide, keepMounted = false }) {
 export default function VerticalShowcase() {
   const swiperRef = useRef(null)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [preloaderComplete, setPreloaderComplete] = useState(false)
   const reduceMotion = useReducedMotion()
+
+  useEffect(() => subscribeToPortfolioPreloaderComplete(() => setPreloaderComplete(true)), [])
 
   useEffect(() => {
     const previous = document.body.style.overflow
@@ -42,7 +46,7 @@ export default function VerticalShowcase() {
   }, [])
 
   return (
-    <main className="relative isolate h-dvh min-h-svh w-full overflow-hidden bg-[#0b0c0b]">
+    <main className={`relative isolate h-dvh min-h-svh w-full overflow-hidden bg-[#0b0c0b]${preloaderComplete ? ' is-opening-complete' : ''}`}>
       <Swiper
         role="region"
         onSwiper={(swiper) => { swiperRef.current = swiper }}
@@ -71,7 +75,7 @@ export default function VerticalShowcase() {
             <button
               key={label}
               type="button"
-              className={`group flex h-[42px] min-w-[42px] items-center justify-end rounded-full border px-[11px] text-right shadow-[0_4px_18px_#0004] transition-[opacity,background-color,border-color,color] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d] max-[760px]:h-10 max-[760px]:min-w-10 max-[760px]:px-2.5${active ? ' border-[#c6ff3d] bg-[#c6ff3d] text-[#10110f] opacity-100' : ' border-white/20 bg-[#111b] text-white opacity-55 hover:border-[#c6ff3d]/45 hover:bg-[#1a1c17] hover:opacity-95'}`}
+              className={`group flex h-[42px] min-w-[42px] items-center justify-end rounded-sm border px-[11px] text-right shadow-[0_4px_18px_#0004] transition-[opacity,background-color,border-color,color] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d] max-[760px]:h-10 max-[760px]:min-w-10 max-[760px]:px-2.5${active ? ' border-[#c6ff3d] bg-[#c6ff3d] text-[#10110f] opacity-100' : ' border-white/20 bg-[#111b] text-white opacity-55 hover:border-[#c6ff3d]/45 hover:bg-[#1a1c17] hover:opacity-95'}`}
               aria-label={`${String(index + 1).padStart(2, '0')} ${label}`}
               aria-current={active ? 'step' : undefined}
               onClick={() => swiperRef.current?.slideTo(index)}

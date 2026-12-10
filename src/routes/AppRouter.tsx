@@ -17,7 +17,7 @@ const AppRouter = () => {
     <Suspense fallback={<PageLoader />}>
       <Routes>
         {/* Main routes */}
-        <Route path="/" element={<InitialPageReady><HomePage /></InitialPageReady>} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/projects" element={<InitialPageReady><ProjectsListingPage /></InitialPageReady>} />
         <Route path="/contact" element={<InitialPageReady><ContactPage /></InitialPageReady>} />
 

@@ -88,7 +88,7 @@ export function EditorialCta() {
         <EditorialEyebrow>Let’s work together</EditorialEyebrow>
         <div className="mt-5 flex flex-col items-start justify-between gap-7 md:flex-row md:items-end">
           <div><h2 className="max-w-2xl text-3xl font-medium tracking-[-.045em] sm:text-4xl">Have a project in mind?</h2><p className="mt-3 max-w-xl text-sm leading-7 text-white/60 sm:text-base">Let’s create something meaningful together.</p></div>
-          <Link to="/contact" className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-[#c6ff3d] px-5 py-3 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d] motion-reduce:transition-none">Let’s Talk <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">↗</span></Link>
+          <Link to="/contact" className="group inline-flex shrink-0 items-center gap-3 rounded-sm bg-[#c6ff3d] px-5 py-3 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d] motion-reduce:transition-none">Let’s Talk <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">↗</span></Link>
         </div>
       </div>
     </section>
