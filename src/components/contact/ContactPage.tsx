@@ -10,6 +10,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "@/lib/supabaseClient";
 import type { Tables } from "@/types/database.types";
 import { useContactForm } from "@/hooks/use-contact-form";
+import { usePageSeo } from "@/lib/seo";
 import { safeEmailHref, safePhoneHref } from "@/lib/portfolio-urls";
 
 const smoothEase = [0.25, 0.1, 0.25, 1] as const;
@@ -704,6 +705,11 @@ const CONTACT_LINKS = (info: ContactInfo | null) => {
 };
 
 export default function ContactWithGlobe() {
+  usePageSeo({
+    title: "Hire Deepak Sharma | Get in Touch",
+    description: "Ready to discuss a website or Shopify project? Contact Deepak Sharma to share your goals, timeline, and what you need built.",
+    path: "/contact",
+  });
   const { formRef, loading, status, sendEmail } = useContactForm();
   const [contactInfo, setContactInfo] = useState<ContactInfo | null>(null);
 
@@ -751,12 +757,12 @@ export default function ContactWithGlobe() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, delay: 0.18, ease: smoothEase }} className="flex min-w-0 flex-col gap-3 rounded-sm border border-white/12 bg-[#111311]/95 p-4 shadow-[0_24px_70px_#0008] backdrop-blur sm:gap-3.5 sm:p-5 lg:p-6">
-            <div><h2 className="text-lg font-semibold text-white">Send a message</h2><p className="mt-0.5 text-sm text-white/70">Tell me a little about what you're planning.</p></div>
+            <div><h2 className="text-lg font-semibold text-white">Send a message</h2><p className="mt-0.5 text-sm text-white/70">Share your goals, project scope, timeline, and a budget range if you have one. The form confirms when your message is sent.</p></div>
             <div role="presentation" className="h-3 w-full bg-repeat" style={{ backgroundImage: "radial-gradient(circle, #C6FF3D66 0.7px, transparent 0.7px)", backgroundSize: "6px 100%", maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)" }} />
             <form ref={formRef} onSubmit={sendEmail} className="flex flex-col gap-2.5 sm:gap-3">
               <label className="flex flex-col gap-1.5 text-[11px] font-semibold uppercase tracking-[.14em] text-white">Full name<input type="text" name="name" autoComplete="name" required placeholder="Your name" className="h-10 w-full rounded-sm border border-white/15 bg-[#0b0c0b] px-3.5 text-sm font-normal normal-case tracking-normal text-white placeholder:text-white/40 outline-none transition focus:border-[#C6FF3D] focus:ring-2 focus:ring-[#C6FF3D]/20" /></label>
               <label className="flex flex-col gap-1.5 text-[11px] font-semibold uppercase tracking-[.14em] text-white">Email address<input type="email" name="email" autoComplete="email" required placeholder="you@example.com" className="h-10 w-full rounded-sm border border-white/15 bg-[#0b0c0b] px-3.5 text-sm font-normal normal-case tracking-normal text-white placeholder:text-white/40 outline-none transition focus:border-[#C6FF3D] focus:ring-2 focus:ring-[#C6FF3D]/20" /></label>
-              <label className="flex flex-col gap-1.5 text-[11px] font-semibold uppercase tracking-[.14em] text-white">Message<textarea name="message" rows={3} required placeholder="Tell me a little about what you're planning" className="min-h-[92px] w-full resize-y rounded-sm border border-white/15 bg-[#0b0c0b] px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-white placeholder:text-white/40 outline-none transition focus:border-[#C6FF3D] focus:ring-2 focus:ring-[#C6FF3D]/20" /></label>
+              <label className="flex flex-col gap-1.5 text-[11px] font-semibold uppercase tracking-[.14em] text-white">Message<textarea name="message" rows={3} required placeholder="Tell me about your goals, scope, and timeline" className="min-h-[92px] w-full resize-y rounded-sm border border-white/15 bg-[#0b0c0b] px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-white placeholder:text-white/40 outline-none transition focus:border-[#C6FF3D] focus:ring-2 focus:ring-[#C6FF3D]/20" /></label>
           <button type="submit" disabled={loading} className="group inline-flex h-10 w-fit items-center gap-2 rounded-sm border border-[#C6FF3D] bg-[#C6FF3D] px-5 text-sm font-semibold text-black shadow-[0_0_22px_#C6FF3D26] transition hover:brightness-110 active:scale-[0.98] disabled:cursor-wait disabled:opacity-60">{loading ? "Sending..." : "Send message"}<ArrowRight className="size-4 text-black transition-transform group-hover:translate-x-1" aria-hidden="true" /></button>
               {(loading || status) && <p role={status.startsWith("Failed to send") ? "alert" : "status"} aria-live={status.startsWith("Failed to send") ? "assertive" : "polite"} className="text-sm text-white">{loading ? "Sending your message..." : status}</p>}
             </form>

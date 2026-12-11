@@ -40,14 +40,28 @@ export default defineConfig({
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        // Keep desktop-only WebGL code lazy; precaching it would download it on mobile.
+        // HTML must come from the network on every navigation. Hashed bundles
+        // remain precached, while runtime caching provides an offline fallback.
         globIgnores: [
+          "**/index.html",
           "**/GlobeBackgroundDesktop-*.js",
           "**/three-*.js",
           "**/three.module-*.js",
           "**/Environment-*.js",
         ],
+        navigateFallback: null,
         runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === "navigate",
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "document-cache-v1",
+              expiration: {
+                maxEntries: 30,
+                maxAgeSeconds: 7 * 24 * 60 * 60,
+              },
+            },
+          },
           {
             urlPattern: /^https:\/\/api\.codenirmata\.com\/.*$/,
             handler: "NetworkFirst",
@@ -63,13 +77,14 @@ export default defineConfig({
           // Image caching
           {
             urlPattern: /\.(?:png|jpg|jpeg|svg|gif)$/,
-            handler: "CacheFirst",
+            handler: "NetworkFirst",
             options: {
-              cacheName: "image-cache",
+              cacheName: "image-cache-v2",
               expiration: {
                 maxEntries: 60,
                 maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
               },
+              networkTimeoutSeconds: 3,
             },
           },
           // Optional: Google Fonts caching

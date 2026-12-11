@@ -104,6 +104,7 @@ export default function RobotHeroDemo() {
       </div>
 
       <div className="intro-content absolute z-30">
+        <h1 className="sr-only">Deepak Sharma — Shopify and web developer</h1>
         <div id="intro-panel" className="intro-panel-window" role="tabpanel" aria-labelledby={`intro-tab-${activeTab}`} tabIndex={0}>
           <div className={`intro-panel-track is-${activeTab} ${reducedMotion ? "motion-reduced" : ""}`}>
             <div className={`intro-content-inner intro-panel-slide ${activeTab === "why-me" ? "is-active" : ""}`} aria-hidden={activeTab !== "why-me"}>
@@ -115,12 +116,15 @@ export default function RobotHeroDemo() {
                   <li><strong>Custom</strong><span>Built for growth</span></li>
                 </ul> */}
                 <p className="intro-why-me-support">Let&apos;s build something that grows your business.</p>
-                <Link to="/projects" className="intro-why-me-link">See How</Link>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Link to="/projects" className="intro-why-me-link">Explore My Work</Link>
+                  <Link to="/contact" className="text-xs font-medium text-white/75 transition-colors hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Start a Project</Link>
+                </div>
               </div>
             </div>
             <div className={`intro-content-inner intro-panel-slide ${activeTab === "introduction" ? "is-active" : ""}`} aria-hidden={activeTab !== "introduction"}>
               <p className="intro-description max-w-[54ch]">
-                I&apos;m a fullstack developer with 5+ years of experience, graduated with a B.Tech in Information Technology. I specialize in crafting digital experiences and turning ideas into functional products.
+                I&apos;m a Shopify and web developer with 6+ years of experience, building practical digital experiences that help businesses serve customers and grow.
               </p>
               <div className="mt-4 flex flex-wrap gap-2" aria-label="Areas of interest">
                 {["FULLSTACK DEVELOPMENT", "WEB", "SOFTWARE", "INTERFACES"].map((item) => (

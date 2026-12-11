@@ -23,6 +23,9 @@ const mix = (a, b, t) => a + (b - a) * t;
 const ease = t => t * t * (3 - 2 * t);
 const out = t => 1 - (1 - t) ** 3;
 const span = (p, a, b) => clamp((p - a) / (b - a));
+const INTRO_START_PROGRESS = .251;
+const INTRO_TITLE_CENTER_PROGRESS = .332;
+const INTRO_RIBBON_START_PROGRESS = .14;
 
 /* ---------- renderer ---------- */
 const canvas = $<HTMLCanvasElement>('gl');
@@ -97,7 +100,7 @@ function resize() {
   H = stage.clientHeight || window.innerHeight; W = root.clientWidth; asp = W / H;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false);
   camera.aspect = asp; camera.fov = asp < 16 / 9 ? Math.atan(.561 / asp) * 360 / Math.PI : FOV; camera.updateProjectionMatrix();
-  $('stage').style.height = `${H}px`;
+
   const introHeight = H * (1 + 8 * .86);
   $('track').style.height = `${introHeight}px`;
   root.querySelector<HTMLElement>('.vante-intro')!.style.height = `${introHeight}px`;
@@ -106,10 +109,8 @@ function resize() {
 window.addEventListener('resize', resize, {signal: controller.signal}); resize(); buildPath();
 
 /* ---------- cinematic scroll ---------- */
-let target = 0, p = 0;
-const readScroll = () => { target = clamp(window.scrollY / Math.max(1, H * 8)); };
-window.addEventListener('scroll', readScroll, {passive:true, signal: controller.signal});
-window.addEventListener('resize', readScroll, {signal: controller.signal}); readScroll();
+let p = INTRO_START_PROGRESS;
+let ribbonProgress = 0;
 
 /* ---------- pose ---------- */
 const op = new THREE.Vector3(), ot = new THREE.Vector3(), up = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), vp = new THREE.Vector3();
@@ -128,14 +129,14 @@ function poseRibbon(c, head) {
 
 
 const RIB_A = .14, RIB_B = .63;
-function render() {
+function render(titleProgress: number) {
   const pp = p;
   const handoff = pp >= RIB_B - .015;
   stage.style.background = handoff ? 'transparent' : 'var(--bg)';
   stage.style.pointerEvents = handoff ? 'none' : 'auto';
-  // headline runs right across the page in opposite directions
+  // Preserve the original title motion through the existing progress curve.
   const rise = 1 - out(span(pp, 0, .12));
-  const run = mix(-60, 76, span(pp, .12, .58));
+  const run = mix(-60, 76, span(titleProgress, .12, .58));
   $('l1').style.transform = `translate3d(${run}vw,${rise * 34}vh,0)`;
   $('l2').style.transform = `translate3d(${-run}vw,${rise * 34}vh,0)`;
   const capA = 1 - span(pp, .52, .57);
@@ -149,11 +150,12 @@ function render() {
   $('rule').style.top = '50%';
   $('rule').style.opacity = pp >= .86 ? '0' : '1';
   // The existing ribbon runs through its fly-in and flies off the same path.
-  const pr = span(pp, RIB_A, RIB_B), head = mix(0, PATH_L + STRIP_COUNT * STEP, pr);
+  const ribbonP = ribbonProgress;
+  const pr = span(ribbonP, RIB_A, RIB_B), head = mix(0, PATH_L + STRIP_COUNT * STEP, pr);
   for (const c of cards) {
     if (c.i >= STRIP_COUNT) { c.mesh.visible = false; c.rect = null; continue; }
     const centre = head - c.i * STEP;
-    c.mesh.visible = pp >= RIB_A && centre < PATH_L + CARD_W && centre > -CARD_W;
+    c.mesh.visible = ribbonP >= RIB_A && centre < PATH_L + CARD_W && centre > -CARD_W;
     c.rect = null;
     if (c.mesh.visible) poseRibbon(c, head);
   }
@@ -175,9 +177,15 @@ stage.addEventListener('pointermove', onPointerMove);
 
 /* ---------- loop ---------- */
 function loop() {
-  p += (target - p) * .09;
-  if (Math.abs(target - p) < .00005) p = target;
-  render();
+  // Lenis already smooths the document scroll. Sample it once for both tracks.
+  const travel = Math.max(0, window.scrollY) / (H * 8);
+  const convergence = INTRO_TITLE_CENTER_PROGRESS - INTRO_START_PROGRESS;
+  const flight = Math.max(0, travel - convergence);
+  ribbonProgress = travel <= convergence ? 0 : INTRO_RIBBON_START_PROGRESS + flight;
+  p = clamp(Math.min(INTRO_START_PROGRESS + travel, INTRO_TITLE_CENTER_PROGRESS)
+    + Math.max(0, ribbonProgress - INTRO_TITLE_CENTER_PROGRESS));
+  canvas.style.opacity = String(span(flight, 0, .025));
+  render(INTRO_START_PROGRESS + travel);
   rafId = requestAnimationFrame(loop);
 }
 rafId = requestAnimationFrame(loop);

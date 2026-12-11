@@ -23,7 +23,6 @@ export default function VanteHero() {
   const [projects, setProjects] = useState<VanteProject[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'empty' | 'error'>('loading');
   const [quoteVisible, setQuoteVisible] = useState(false);
-
   useEffect(() => {
     const shell = rootRef.current?.closest('.portfolio-shell') as HTMLElement | null;
     const oldOverflowX = shell?.style.overflowX ?? '';
@@ -102,7 +101,7 @@ export default function VanteHero() {
   return (
     <div ref={rootRef} className="vante-root">
       <section className="vante-intro" aria-label="Cinematic introduction">
-        <Link className="vante-quote vante-quote--intro" to="/contact">GET A QUOTE <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" strokeWidth="1.2" /></svg></Link>
+        {/* <Link className="vante-quote vante-quote--intro" to="/contact">GET A QUOTE <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none"><path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" strokeWidth="1.2" /></svg></Link> */}
         <div id="track">
           <main className="stage" id="stage">
             <h1 aria-label="Craft in motion">
@@ -113,7 +112,7 @@ export default function VanteHero() {
             <div id="glow" />
             <div id="cross"><i>+</i></div>
             <div id="rule" />
-            <canvas id="gl" />
+            <canvas id="gl" aria-hidden="true" />
             <div id="name" />
             {status === 'loading' && <div className="vante-load-status" role="status">LOADING PROJECTS</div>}
             {status === 'empty' && <div className="vante-load-status" role="status">NO PROJECT IMAGES AVAILABLE</div>}

@@ -1,6 +1,14 @@
 import { Link } from "react-router-dom";
+import { usePageSeo } from "../lib/seo";
 
 export default function NotFoundPage() {
+  usePageSeo({
+    title: "Page Not Found | Deepak Sharma",
+    description: "This page could not be found. Return to Deepak Sharma’s portfolio, explore selected projects, or get in touch.",
+    path: window.location.pathname,
+    robots: "noindex, follow",
+  });
+
   return (
     <main className="grid min-h-dvh place-items-center bg-[#0b0c0b] px-6 py-16 text-[#f1efe8]">
       <section className="w-full max-w-xl rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center sm:p-12">

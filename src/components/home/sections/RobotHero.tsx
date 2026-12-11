@@ -882,7 +882,8 @@ export function RobotHero({
         className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden"
         style={{ zIndex: 0 }}
       >
-        <h1
+        <p
+          aria-hidden="true"
           className="font-sans font-black select-none whitespace-nowrap"
           style={{
             color: "#f1efe8",
@@ -894,7 +895,7 @@ export function RobotHero({
           }}
         >
           {backgroundText}
-        </h1>
+        </p>
       </div>
 
       <div className="absolute inset-0 z-10">

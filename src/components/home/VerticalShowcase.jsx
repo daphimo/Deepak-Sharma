@@ -50,7 +50,10 @@ export default function VerticalShowcase() {
       <Swiper
         role="region"
         onSwiper={(swiper) => { swiperRef.current = swiper }}
-        onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
+        onSlideChange={(swiper) => {
+          setActiveIndex(swiper.activeIndex)
+          window.dispatchEvent(new CustomEvent('portfolio:sectionchange', { detail: { index: swiper.activeIndex } }))
+        }}
         className="relative z-10 h-full w-full overflow-hidden bg-transparent"
         direction="vertical"
         slidesPerView={1}

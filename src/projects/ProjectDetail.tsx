@@ -9,6 +9,7 @@ import { safeExternalWebUrl, safeImageUrl } from "../lib/portfolio-urls";
 import { EditorialBackLink, EditorialCta, EditorialDetailFrame, EditorialEyebrow } from "../components/EditorialDetailFrame";
 import ProjectMobileShowcase from "./ProjectMobileShowcase";
 import { readProjectMetrics } from "../lib/project-metrics";
+import { PROFILE_IMAGE_URL, SITE_URL, usePageSeo } from "../lib/seo";
 
 type Project = Tables<"project">;
 type RelatedProject = Pick<Project, "id" | "name" | "slug" | "image" | "desktop_image" | "mobile_image" | "date" | "category">;
@@ -73,14 +74,6 @@ export default function SupabaseProjectDetail() {
     return () => { active = false; };
   }, [slug]);
 
-  useEffect(() => {
-    if (!project) return;
-    document.title = project.seo_title || project.name;
-    let meta = document.querySelector('meta[name="description"]');
-    if (!meta) { meta = document.createElement("meta"); meta.setAttribute("name", "description"); document.head.appendChild(meta); }
-    meta.setAttribute("content", project.seo_description || "");
-  }, [project]);
-
   const heroImage = useMemo(() => safeImageUrl(project?.desktop_image) || safeImageUrl(project?.image) || safeImageUrl(project?.mobile_image) || "/files/fallback_desktop.png", [project]);
   const images = useMemo(() => {
     if (!project) return [];
@@ -96,6 +89,44 @@ export default function SupabaseProjectDetail() {
   const challenge = useMemo(() => sanitizeProjectRichContent(project?.problems), [project?.problems]);
   const approach = useMemo(() => sanitizeProjectRichContent(project?.solutions), [project?.solutions]);
   const outcome = useMemo(() => sanitizeProjectRichContent(project?.results), [project?.results]);
+  const canonicalPath = slug ? `/projects/${encodeURIComponent(slug)}` : "/projects";
+  const pageTitle = project?.seo_title || (project ? `${project.name} | Project by Deepak Sharma` : `${slug?.replace(/-/g, " ") || "Selected project"} | Deepak Sharma`);
+  const pageDescription = project?.seo_description || `Explore ${project?.name || slug?.replace(/-/g, " ") || "this project"}: the project brief, approach, and work delivered by Deepak Sharma across website and ecommerce development.`;
+  const projectStructuredData = useMemo(() => project ? ({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "name": project.name,
+        "url": new URL(canonicalPath, SITE_URL).href,
+        "description": pageDescription,
+        "image": heroImage.startsWith("http") ? heroImage : new URL(heroImage, SITE_URL).href,
+        "author": {
+          "@type": "Person",
+          "name": "Deepak Sharma",
+          "url": SITE_URL,
+          "image": PROFILE_IMAGE_URL,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
+          { "@type": "ListItem", "position": 2, "name": "Projects", "item": `${SITE_URL}/projects` },
+          { "@type": "ListItem", "position": 3, "name": project.name, "item": new URL(canonicalPath, SITE_URL).href },
+        ],
+      },
+    ],
+  }) : undefined, [canonicalPath, heroImage, pageDescription, project]);
+
+  usePageSeo({
+    title: pageTitle,
+    description: pageDescription,
+    path: canonicalPath,
+    image: project ? (heroImage.startsWith("http") ? heroImage : new URL(heroImage, SITE_URL).href) : undefined,
+    type: project ? "article" : "website",
+    structuredData: projectStructuredData,
+  });
 
   if (loading) return <EditorialDetailFrame syncScrollTrigger><div className="grid min-h-dvh place-items-center px-6 text-sm text-white/55">Loading project…</div></EditorialDetailFrame>;
   if (error || !project) return <EditorialDetailFrame syncScrollTrigger><div className="grid min-h-dvh place-items-center px-6 text-center"><div><p className="text-white/65">{error || "Project not found."}</p><Link to="/projects" className="mt-5 inline-flex rounded-sm border border-white/15 px-4 py-2 text-sm text-white transition-colors hover:border-[#c6ff3d]/50 hover:text-[#c6ff3d]">Back to projects</Link></div></div></EditorialDetailFrame>;
