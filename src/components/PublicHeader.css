@@ -1,3 +1,14 @@
+.public-header {
+  background-color: transparent;
+  transition: background-color 320ms ease, backdrop-filter 320ms ease;
+}
+
+.public-header--compact {
+  background-color: rgb(8 9 8 / 78%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
 .public-header-link {
   position: relative;
   display: inline-flex;
@@ -87,6 +98,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .public-header {
+    transition-duration: 0.01ms;
+  }
+
   .public-header-link,
   .public-header-link::after {
     transition-duration: 0.01ms;

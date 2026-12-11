@@ -128,7 +128,7 @@ export default function SupabaseProjectDetail() {
     structuredData: projectStructuredData,
   });
 
-  if (loading) return <EditorialDetailFrame syncScrollTrigger><div className="grid min-h-dvh place-items-center px-6 text-sm text-white/55">Loading project…</div></EditorialDetailFrame>;
+  if (loading) return <EditorialDetailFrame syncScrollTrigger><div className="grid min-h-dvh place-items-center px-6 text-sm text-white/55">Loading project&#8230;</div></EditorialDetailFrame>;
   if (error || !project) return <EditorialDetailFrame syncScrollTrigger><div className="grid min-h-dvh place-items-center px-6 text-center"><div><p className="text-white/65">{error || "Project not found."}</p><Link to="/projects" className="mt-5 inline-flex rounded-sm border border-white/15 px-4 py-2 text-sm text-white transition-colors hover:border-[#c6ff3d]/50 hover:text-[#c6ff3d]">Back to projects</Link></div></div></EditorialDetailFrame>;
 
   const metadata = [
@@ -165,7 +165,7 @@ export default function SupabaseProjectDetail() {
           </div>
           <aside className="h-fit border-t border-white/10 pt-5 lg:sticky lg:top-8 lg:border-t-0 lg:pt-0">
             <EditorialEyebrow>Project details</EditorialEyebrow>
-            <dl className="mt-5 divide-y divide-white/10 border-y border-white/10">{metadata.map(([label, value]) => <div key={label} className="flex items-start justify-between gap-4 py-3.5 text-xs"><dt className="text-white/45">{label}</dt><dd className="max-w-[58%] text-right text-white/80">{value || "—"}</dd></div>)}</dl>
+            <dl className="mt-5 divide-y divide-white/10 border-y border-white/10">{metadata.map(([label, value]) => <div key={label} className="flex items-start justify-between gap-4 py-3.5 text-xs"><dt className="text-white/45">{label}</dt><dd className="max-w-[58%] text-right text-white/80">{value || "Not provided"}</dd></div>)}</dl>
             {projectUrl && <a href={projectUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-between rounded-sm bg-[#c6ff3d] px-4 py-3 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5 motion-reduce:transition-none">Open project <FiArrowUpRight /></a>}
           </aside>
         </div>

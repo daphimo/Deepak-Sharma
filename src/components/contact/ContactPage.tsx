@@ -706,8 +706,8 @@ const CONTACT_LINKS = (info: ContactInfo | null) => {
 
 export default function ContactWithGlobe() {
   usePageSeo({
-    title: "Hire Deepak Sharma | Get in Touch",
-    description: "Ready to discuss a website or Shopify project? Contact Deepak Sharma to share your goals, timeline, and what you need built.",
+    title: "Contact Deepak Sharma",
+    description: "Contact Deepak Sharma about Shopify theme work, headless storefronts, or frontend development.",
     path: "/contact",
   });
   const { formRef, loading, status, sendEmail } = useContactForm();
@@ -740,8 +740,8 @@ export default function ContactWithGlobe() {
             </div>
 
             <div className="contact-globe-copy relative z-10">
-              <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: smoothEase }} className="max-w-[11ch] text-[clamp(2rem,3.8vw,3.25rem)] font-medium leading-[1.02] tracking-[-0.055em] lg:max-w-none">Let's make something great.</motion.h1>
-              <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.12, ease: smoothEase }} className="mt-3 max-w-[38ch] text-sm leading-relaxed text-white/80 sm:text-base">Have an idea, a project, or just a question? I'd love to hear about it.</motion.p>
+              <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: smoothEase }} className="max-w-[11ch] text-[clamp(2rem,3.8vw,3.25rem)] font-medium leading-[1.02] tracking-[-0.055em] lg:max-w-none">Shopify and frontend development</motion.h1>
+              <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.12, ease: smoothEase }} className="mt-3 max-w-[38ch] text-sm leading-relaxed text-white/80 sm:text-base">Tell me what you&apos;re building, where you&apos;re stuck, and what you need help with.</motion.p>
             </div>
 
             <div className="contact-globe-copy relative z-10 flex flex-col gap-3">

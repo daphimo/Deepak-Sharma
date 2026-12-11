@@ -9,7 +9,7 @@ const scrollOnThreshold = 88;
 const scrollOffThreshold = 54;
 
 const navigation = [
-  { to: "/", label: "Home", Icon: House, isActive: (path: string) => path === "/" },
+  { to: "/", label: "Home", Icon: House, slide: 0, isActive: (path: string) => path === "/" },
   { to: "/projects", label: "Projects", Icon: BriefcaseBusiness, isActive: (path: string) => path === "/projects" || path.startsWith("/projects/") },
   { to: "/contact", label: "Contact", Icon: Mail, isActive: (path: string) => path === "/contact" },
 ];
@@ -54,18 +54,28 @@ export default function PublicHeader() {
 
   const transition = { duration: reduceMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] as const };
 
+  const goToSlide = (index: number) => {
+    window.dispatchEvent(new CustomEvent("portfolio:navigate", { detail: { index } }));
+  };
+
   return (
-    <header className="public-header fixed inset-x-0 top-0 z-[80] h-14 w-full bg-transparent text-[#f1efe8]">
+    <header className={`public-header fixed inset-x-0 top-0 z-[80] h-14 w-full text-[#f1efe8]${compact ? " public-header--compact" : ""}`}>
       <nav aria-label="Main navigation" className="mx-auto flex h-full w-full max-w-7xl items-center justify-center px-4 sm:px-6 lg:px-8">
         <motion.ul layout className="flex items-center gap-4 sm:gap-6" transition={transition}>
-          {navigation.map(({ to, label, Icon, isActive }) => {
+          {navigation.map(({ to, label, Icon, slide, isActive }) => {
             const active = isActive(currentPath);
             return (
-              <motion.li layout key={to} transition={transition}>
+              <motion.li layout key={label} transition={transition}>
                 <MotionLink
                   to={to}
                   aria-label={label}
                   aria-current={active ? "page" : undefined}
+                  onClick={(event) => {
+                    if (slide !== undefined && currentPath === "/") {
+                      event.preventDefault();
+                      goToSlide(slide);
+                    }
+                  }}
                   data-compact={compact ? "true" : "false"}
                   className={`public-header-link${compact ? " public-header-link--compact" : ""}${active ? " public-header-link--active" : ""}`}
                   transition={transition}

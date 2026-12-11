@@ -55,7 +55,7 @@ export default function RobotHeroDemo() {
 
   return (
     <section ref={heroRef} className={`intro-slide relative isolate h-full min-h-0 w-full overflow-hidden bg-[#0b0c0b] text-[#f1efe8]${openingComplete ? " is-opening-complete" : ""}`}>
-      <div className="intro-name-wrap absolute inset-x-0 top-[clamp(28px,7vh,76px)] z-20 px-4 sm:px-8">
+      <Link to="/" aria-label="Deepak Sharma, Introduction" className="intro-name-wrap absolute inset-x-0 top-[clamp(28px,7vh,76px)] z-20 block px-4 sm:px-8">
         <div className="intro-name mx-auto max-w-[96vw] text-[#f1efe8]">
           <TechText
             text="DEEPAK SHARMA"
@@ -86,7 +86,7 @@ export default function RobotHeroDemo() {
             sweep
           />
         </div>
-      </div>
+      </Link>
 
       <div data-cursor="interactive" className="intro-robot absolute inset-x-0 top-[15%] bottom-[7%] z-10">
         <RobotHero
@@ -104,41 +104,41 @@ export default function RobotHeroDemo() {
       </div>
 
       <div className="intro-content absolute z-30">
-        <h1 className="sr-only">Deepak Sharma — Shopify and web developer</h1>
+        <h1 className="sr-only">Deepak Sharma, Shopify Developer</h1>
         <div id="intro-panel" className="intro-panel-window" role="tabpanel" aria-labelledby={`intro-tab-${activeTab}`} tabIndex={0}>
           <div className={`intro-panel-track is-${activeTab} ${reducedMotion ? "motion-reduced" : ""}`}>
             <div className={`intro-content-inner intro-panel-slide ${activeTab === "why-me" ? "is-active" : ""}`} aria-hidden={activeTab !== "why-me"}>
               <div className="intro-why-me-layout">
-                <h2 className="intro-why-me-heading">Built to perform. Designed to convert.</h2>
+                <h2 className="intro-why-me-heading">Storefronts built for real commerce.</h2>
                 {/* <ul className="intro-why-me-points" aria-label="How I help brands">
                   <li><strong>Fast</strong><span>Performance-first</span></li>
                   <li><strong>Smart</strong><span>Conversion-focused</span></li>
                   <li><strong>Custom</strong><span>Built for growth</span></li>
                 </ul> */}
-                <p className="intro-why-me-support">Let&apos;s build something that grows your business.</p>
+                <p className="intro-why-me-support">Shopify theme and headless development, from first build through launch.</p>
                 <div className="flex flex-wrap items-center gap-4">
-                  <Link to="/projects" className="intro-why-me-link">Explore My Work</Link>
-                  <Link to="/contact" className="text-xs font-medium text-white/75 transition-colors hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Start a Project</Link>
+                  <Link to="/projects" className="intro-why-me-link">View projects</Link>
+                  <Link to="/contact" className="text-xs font-medium text-white/75 transition-colors hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Get in touch</Link>
                 </div>
               </div>
             </div>
             <div className={`intro-content-inner intro-panel-slide ${activeTab === "introduction" ? "is-active" : ""}`} aria-hidden={activeTab !== "introduction"}>
               <p className="intro-description max-w-[54ch]">
-                I&apos;m a Shopify and web developer with 6+ years of experience, building practical digital experiences that help businesses serve customers and grow.
+                I&apos;m a Shopify developer with 6+ years of experience across ecommerce, frontend, and full-stack development. I build themes and headless storefronts for real client projects.
               </p>
               <div className="mt-4 flex flex-wrap gap-2" aria-label="Areas of interest">
-                {["FULLSTACK DEVELOPMENT", "WEB", "SOFTWARE", "INTERFACES"].map((item) => (
+                {["SHOPIFY THEMES", "HEADLESS", "REACT", "ECOMMERCE"].map((item) => (
                   <span key={item} className="intro-tag rounded-full border border-white/12 px-3 py-1.5 text-[9px] uppercase tracking-[.11em]">{item}</span>
                 ))}
               </div>
             </div>
             <div className={`intro-content-inner intro-panel-slide ${activeTab === "beyond" ? "is-active" : ""}`} aria-hidden={activeTab !== "beyond"}>
-              <p className="intro-description max-w-[52ch]">I build and optimize websites across industries, combining thoughtful design, modern development, and performance-driven strategies to help businesses deliver better experiences and achieve measurable growth.</p>
+              <p className="intro-description max-w-[52ch]">My work covers storefront architecture, theme sections, custom interactions, and the frontend details that make a store easier to use.</p>
             </div>
           </div>
         </div>
 
-        <div className="intro-tabs mt-5 flex w-fit items-center gap-2 rounded-sm border border-white/10 bg-[#11120fd9] p-1.5 shadow-[0_12px_40px_#0008] backdrop-blur-xl" role="tablist" aria-label="Homepage highlights">
+        <div className="intro-tabs mt-5 flex w-fit items-center gap-2 rounded-sm border border-white/10 bg-[#11120f] p-1.5 shadow-[0_12px_40px_#0008]" role="tablist" aria-label="Homepage highlights">
         {(["why-me", "introduction", "beyond"] as const).map((tab) => {
           const selected = activeTab === tab;
           const label = tab === "why-me" ? "Why Me" : tab === "introduction" ? "Introduction" : "Beyond";

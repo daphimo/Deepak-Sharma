@@ -11,51 +11,51 @@ import {
 } from "lucide-react";
 import ImpactParticleField from "@/components/effects/ImpactParticleField";
 
-const impacts = [
-  {
-    id: "conversion",
-    label: "Conversion",
-    lead: "Turn visits into",
-    highlight: "momentum.",
-    description: "Every interaction has a job. I shape clear journeys, remove friction, and make the next step feel effortless.",
-    image: "https://images.unsplash.com/photo-1559028006-448665bd7c7f?w=900&q=85",
-    Icon: MousePointerClick,
-  },
+const knowledgeItems = [
   {
     id: "performance",
     label: "Performance",
-    lead: "Make every second",
-    highlight: "count.",
-    description: "Fast, focused experiences keep people in flow. I turn performance into a foundation, not a last-minute fix.",
+    lead: "Make every interaction",
+    highlight: "feel instant.",
+    description: "I optimize Shopify storefronts for faster loading, smoother browsing, and better mobile performance. Small improvements in speed can make a real difference to the shopping experience.",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=85",
     Icon: Gauge,
   },
   {
-    id: "experience",
-    label: "Experience",
-    lead: "Make complex feel",
-    highlight: "simple.",
-    description: "Thoughtful interfaces guide people without getting in their way, across every screen and every step.",
+    id: "design-ux",
+    label: "Design & UX",
+    lead: "Design that makes",
+    highlight: "sense.",
+    description: "I turn design concepts into responsive storefronts, paying attention to layout, typography, navigation, and the details that make shopping easier.",
     image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=900&q=85",
     Icon: PanelsTopLeft,
   },
   {
-    id: "growth",
-    label: "Growth",
-    lead: "Build for",
-    highlight: "what comes next.",
-    description: "Flexible systems and purposeful decisions give ambitious brands room to evolve without starting over.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=85",
-    Icon: TrendingUp,
-  },
-  {
-    id: "engineering",
-    label: "Engineering",
-    lead: "Turn bold ideas into",
-    highlight: "reality.",
-    description: "From custom storefronts to headless builds, I connect design and technology into dependable digital products.",
+    id: "development",
+    label: "Development",
+    lead: "Build beyond the",
+    highlight: "template.",
+    description: "From custom Shopify themes to headless storefronts, I develop frontend experiences around the actual needs of a business rather than forcing everything into a standard template.",
     image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=900&q=85",
     Icon: Code2,
+  },
+  {
+    id: "integrations",
+    label: "Integrations",
+    lead: "Make your tools",
+    highlight: "work together.",
+    description: "I connect Shopify with the tools businesses rely on, including apps, subscriptions, analytics, marketing platforms, and third-party services.",
+    image: "https://images.unsplash.com/photo-1559028006-448665bd7c7f?w=900&q=85",
+    Icon: MousePointerClick,
+  },
+  {
+    id: "seo",
+    label: "SEO",
+    lead: "Help customers",
+    highlight: "find you.",
+    description: "I work on technical SEO foundations, page structure, metadata, performance, and search-friendly storefront implementation to help products and pages get discovered.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=85",
+    Icon: TrendingUp,
   },
 ] as const;
 
@@ -72,7 +72,7 @@ export default function ImpactSection({ isActive = true }: ImpactSectionProps) {
   const [preview, setPreview] = useState<{ x: number; y: number } | null>(null);
   const [viewport, setViewport] = useState({ width: 0, height: 0 });
   const reduceMotion = useReducedMotion();
-  const activeImpact = impacts[activeIndex];
+  const activeImpact = knowledgeItems[activeIndex];
   const startedAt = useRef(0);
   const remainingRef = useRef(AUTOPLAY_DURATION);
   const resetPendingRef = useRef(false);
@@ -93,7 +93,7 @@ export default function ImpactSection({ isActive = true }: ImpactSectionProps) {
       resetPendingRef.current = true;
       remainingRef.current = AUTOPLAY_DURATION;
       progress.set(0);
-      setActiveIndex((current) => (current + 1) % impacts.length);
+      setActiveIndex((current) => (current + 1) % knowledgeItems.length);
     }, remainingRef.current);
     const progressAnimation = animate(progress, 1, {
       duration: remainingRef.current / 1000,
@@ -139,14 +139,14 @@ export default function ImpactSection({ isActive = true }: ImpactSectionProps) {
   };
 
   return (
-    <section className="impact-section relative grid h-full min-h-0 w-full grid-rows-[auto_minmax(0,1fr)] overflow-visible bg-transparent px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-[max(20px,env(safe-area-inset-top))] text-[#f1efe8] sm:px-[5.5vw] sm:pb-[max(30px,env(safe-area-inset-bottom))] sm:pt-[max(26px,env(safe-area-inset-top))]" aria-label="Impact I bring">
+    <section className="impact-section relative grid h-full min-h-0 w-full grid-rows-[auto_minmax(0,1fr)] overflow-visible bg-transparent px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-[max(20px,env(safe-area-inset-top))] text-[#f1efe8] sm:px-[5.5vw] sm:pb-[max(30px,env(safe-area-inset-bottom))] sm:pt-[max(26px,env(safe-area-inset-top))]" aria-label="Knowledge">
       <div className="absolute inset-0 z-0 overflow-visible">
         <ImpactParticleField activeIndex={activeIndex} enabled={isActive} />
       </div>
 
-      <header className="impact-header relative z-20 mx-auto flex w-full max-w-[540px] flex-col items-center gap-2.5 sm:gap-3">
-        <nav className="impact-navigation flex min-w-0 items-center justify-center gap-2 sm:gap-4" aria-label="Impact categories">
-          {impacts.map(({ id, label, Icon }, index) => {
+      <header className="impact-header top-[50px] relative z-20 mx-auto flex w-full max-w-[540px] flex-col items-center gap-1.5 sm:gap-2">
+        <nav className="impact-navigation flex min-w-0 items-center justify-center gap-2 sm:gap-4" aria-label="Knowledge topics">
+          {knowledgeItems.map(({ id, label, Icon }, index) => {
             const selected = index === activeIndex;
             return (
               <button

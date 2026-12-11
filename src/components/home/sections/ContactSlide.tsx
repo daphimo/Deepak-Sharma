@@ -95,9 +95,9 @@ function ContactSlide() {
       <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#080908]/75 via-[#080908]/55 to-[#080908]/20" />
       <div className="relative z-[2] mx-auto grid h-full w-full max-w-[1500px] grid-cols-1 content-center gap-4 overflow-y-auto px-6 py-5 pr-20 sm:px-10 sm:py-6 sm:pr-24 md:grid-cols-[1fr_0.88fr] md:items-center md:gap-8 md:overflow-hidden md:px-16 md:py-6 md:pr-28 lg:gap-12 lg:px-20">
         <div className="flex flex-col justify-center">
-          <p className="mb-3 text-[10px] font-medium tracking-[0.24em] text-[#c4ff32] sm:mb-4">LET'S CONNECT</p>
+          <p className="mb-3 text-[10px] font-medium tracking-[0.24em] text-[#c4ff32] sm:mb-4">CONTACT</p>
           <h2 className="max-w-[650px] text-[2rem] font-semibold leading-[0.98] tracking-[-0.06em] sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl">Have a project in mind? Let&apos;s talk.</h2>
-          <p className="mt-3 max-w-[570px] text-xs leading-5 text-zinc-300 sm:mt-4 sm:text-sm sm:leading-6">Whether you need a Shopify storefront, a headless commerce experience, or help bringing a digital idea to life, I&apos;m always open to interesting conversations and opportunities.</p>
+          <p className="mt-3 max-w-[570px] text-xs leading-5 text-zinc-300 sm:mt-4 sm:text-sm sm:leading-6">I take on Shopify theme builds, headless storefronts, and custom frontend work. Share your scope and timeline.</p>
           <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4">
             {["Shopify Developer", "Headless Commerce", "Full-Stack Frontend", "Custom Apps"].map((role) => <span key={role} className="rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[9px] tracking-wide text-zinc-300 sm:text-[10px]">{role}</span>)}
           </div>

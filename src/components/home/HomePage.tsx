@@ -5,8 +5,8 @@ const shellClassName = "portfolio-shell min-h-dvh min-w-[320px] overflow-x-hidde
 
 export default function HomePage() {
   usePageSeo({
-    title: "Top Freelancer Web Developer to Hire in 2027",
-    description: "Hire Deepak Sharma, a web developer with 6+ years of experience building high-performing websites and Shopify stores that help businesses grow.",
+    title: "Deepak Sharma, Shopify Developer",
+    description: "Shopify theme development, headless storefronts, and frontend engineering by Deepak Sharma. Six years of client project experience.",
     path: "/",
   });
 

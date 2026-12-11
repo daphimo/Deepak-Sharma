@@ -51,11 +51,10 @@ export default function StackFeatureSection({ isActive = true }: StackFeatureSec
           id="stack-feature-title"
           className="m-0 max-w-[650px] text-[clamp(3.3rem,15vw,5rem)] font-medium leading-[.84] tracking-[-.065em] md:text-[clamp(3.5rem,6vw,7rem)]"
         >
-          Ideas, built to ship.
+          Shopify themes and frontend builds.
         </h2>
         <p className="mt-6 max-w-[520px] text-base leading-[1.65] text-[#a6a7a0] md:mt-10">
-          A focused stack for expressive Shopify storefronts and responsive product
-          experiences—from first system sketch to production release.
+          Shopify themes, headless storefronts, and custom frontend work, from the first component through production.
         </p>
       </div>
 

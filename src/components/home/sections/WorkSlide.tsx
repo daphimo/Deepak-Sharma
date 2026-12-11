@@ -378,7 +378,7 @@ export default function Formations({
       lbBlurb!.textContent = d.blurb;
       lbClient!.textContent = d.client;
       lbYear!.textContent = d.year;
-      lbProject!.textContent = `${String(i + 1).padStart(2, '0')} â€” ${String(visibleCards.length).padStart(2, '0')}`;
+      lbProject!.textContent = `${String(i + 1).padStart(2, '0')} / ${String(visibleCards.length).padStart(2, '0')}`;
       backdrop!.classList.add('active');
       eyeClose(() => {
         lightbox!.classList.add('active');
