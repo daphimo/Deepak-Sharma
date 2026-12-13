@@ -30,22 +30,22 @@ function setLink(html, rel, href) {
   const tag = `<link rel="${rel}" href="${esc(href)}" />`;
   return re.test(html) ? html.replace(re, tag) : html.replace("</head>", `  ${tag}\n  </head>`);
 }
-function metadata(template, { title, description, path, image = PROFILE_IMAGE, type = "website", schema, robots = "index, follow" }) {
+function metadata(template, { title, description, path, image = PROFILE_IMAGE, socialTitle = title, socialDescription = description, socialImage = image, type = "website", schema, robots = "index, follow" }) {
   const url = new URL(path, SITE_URL).href;
   let result = template.replace(/<title>[^<]*<\/title>/i, `<title>${esc(title)}</title>`);
   result = setMeta(result, "name", "title", title);
   result = setMeta(result, "name", "description", description);
   result = setMeta(result, "name", "robots", robots);
   result = setMeta(result, "property", "og:type", type);
-  result = setMeta(result, "property", "og:title", title);
-  result = setMeta(result, "property", "og:description", description);
+  result = setMeta(result, "property", "og:title", socialTitle || title);
+  result = setMeta(result, "property", "og:description", socialDescription || description);
   result = setMeta(result, "property", "og:url", url);
-  result = setMeta(result, "property", "og:image", image);
+  result = setMeta(result, "property", "og:image", safeImage(socialImage) || image);
   result = setMeta(result, "property", "og:image:alt", "Deepak Sharma, Shopify and web developer");
-  result = setMeta(result, "name", "twitter:title", title);
-  result = setMeta(result, "name", "twitter:description", description);
+  result = setMeta(result, "name", "twitter:title", socialTitle || title);
+  result = setMeta(result, "name", "twitter:description", socialDescription || description);
   result = setMeta(result, "name", "twitter:url", url);
-  result = setMeta(result, "name", "twitter:image", image);
+  result = setMeta(result, "name", "twitter:image", safeImage(socialImage) || image);
   result = setLink(result, "canonical", url);
   if (schema) result = result.replace("</head>", `  <script type="application/ld+json">${json(schema)}</script>\n  </head>`);
   return result;
@@ -109,13 +109,13 @@ for (const project of projectRows) {
   const name = project.name || project.slug;
   const type = [project.type, project.category, project.subcategory].filter(Boolean).join(" · ") || "Web development";
   const detail = strip(project.solutions || project.problems || project.results || "");
-  const description = truncate(`${name} is a ${type.toLowerCase()} case study by Deepak Sharma. ${detail || `Explore the project work, implementation, and visual details for ${name}.`}`);
-  const title = `${name} | ${type} Case Study by Deepak Sharma`;
+  const description = truncate(project.seo_description || `${name} is a ${type.toLowerCase()} case study by Deepak Sharma. ${detail || `Explore the project work, implementation, and visual details for ${name}.`}`);
+  const title = project.seo_title || `${name} | ${type} Case Study by Deepak Sharma`;
   const image = safeImage(project.desktop_image || project.image || project.mobile_image) || PROFILE_IMAGE;
   const schema = { "@context": "https://schema.org", "@type": "CreativeWork", name, url: new URL(path, SITE_URL).href, description, image, author: { "@type": "Person", name: "Deepak Sharma", url: SITE_URL } };
   const body = `<main><article><p><a href="/projects">All projects</a></p><p>${esc(type)}</p><h1>${esc(name)}</h1>${paragraph(description)}<img src="${esc(image)}" alt="${esc(name)} project preview" /><h2>Project overview</h2>${paragraph(strip(project.problems) || `${name} is a portfolio case study by Deepak Sharma.`)}<h2>Implementation</h2>${paragraph(strip(project.solutions) || `The recorded project type is ${type}.`)}${project.results ? `<h2>Outcome</h2>${paragraph(strip(project.results))}` : ""}<dl><dt>Project type</dt><dd>${esc(type)}</dd>${project.tags?.length ? `<dt>Technologies and tags</dt><dd>${esc(project.tags.join(", "))}</dd>` : ""}</dl><p><a href="/projects">Explore more projects</a></p></article></main>`;
-  await output(path, withBody(metadata(template, { title, description, path, image, type: "article", schema }), body));
-  record(path, project.updated_at || project.created_at);
+  await output(path, withBody(metadata(template, { title, description, path, image, socialTitle: project.social_title || title, socialDescription: project.social_description || description, socialImage: safeImage(project.social_image) || image, type: "article", schema }), body));
+  record(path, project.updated_at);
 }
 
 const publishedBlogs = blogs.filter((item) => item.is_published === true && slugPattern.test(item.slug || ""));
@@ -132,8 +132,8 @@ for (const blog of publishedBlogs) {
   const image = safeImage(blog.image) || PROFILE_IMAGE;
   const body = `<main><article><p><a href="/blogs">All articles</a></p><p>${esc(blog.category || "Article")}</p><h1>${esc(blog.title)}</h1>${paragraph(description)}${blog.image && safeImage(blog.image) ? `<img src="${esc(safeImage(blog.image))}" alt="${esc(blog.title)}" />` : ""}<div>${paragraph(strip(blog.content) || description)}</div><p>By ${esc(blog.author || "Deepak Sharma")}</p></article></main>`;
   const schema = { "@context": "https://schema.org", "@type": "BlogPosting", headline: blog.title, description, datePublished: blog.date, ...(blog.updated_at ? { dateModified: blog.updated_at } : {}), image, author: { "@type": "Person", name: blog.author || "Deepak Sharma", url: SITE_URL }, mainEntityOfPage: new URL(path, SITE_URL).href };
-  await output(path, withBody(metadata(template, { title, description, path, image, type: "article", schema }), body));
-  record(path, blog.updated_at || blog.date || blog.created_at);
+  await output(path, withBody(metadata(template, { title, description, path, image, socialTitle: blog.social_title || title, socialDescription: blog.social_description || description, socialImage: safeImage(blog.social_image) || image, type: "article", schema }), body));
+  record(path, blog.updated_at);
 }
 
 const notFound = metadata(template, { title: "Page Not Found | Deepak Sharma", description: "This page could not be found.", path: "/404", robots: "noindex, follow" }).replace(/<link rel="canonical" href="[^"]*"\s*\/>/i, "");

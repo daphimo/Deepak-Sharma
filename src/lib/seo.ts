@@ -8,6 +8,9 @@ type PageSeo = {
   description: string;
   path: string;
   image?: string;
+  socialTitle?: string | null;
+  socialDescription?: string | null;
+  socialImage?: string | null;
   type?: "website" | "article";
   robots?: string;
   structuredData?: Record<string, unknown>;
@@ -31,6 +34,9 @@ export function usePageSeo({
   description,
   path,
   image = PROFILE_IMAGE_URL,
+  socialTitle,
+  socialDescription,
+  socialImage,
   type = "website",
   robots = "index,follow",
   structuredData,
@@ -54,20 +60,23 @@ export function usePageSeo({
       ?? document.head.appendChild(Object.assign(document.createElement("link"), { rel: "canonical" }));
     update(canonical, canonical.getAttribute("href") === null, new URL(path, SITE_URL).href);
 
+    const socialImageUrl = new URL(socialImage || image, SITE_URL).href;
+    const shareTitle = socialTitle?.trim() || title;
+    const shareDescription = socialDescription?.trim() || description;
     const entries: Array<["name" | "property", string, string]> = [
       ["name", "description", description],
       ["name", "robots", robots],
       ["property", "og:type", type],
-      ["property", "og:title", title],
-      ["property", "og:description", description],
+      ["property", "og:title", shareTitle],
+      ["property", "og:description", shareDescription],
       ["property", "og:url", new URL(path, SITE_URL).href],
-      ["property", "og:image", image],
+      ["property", "og:image", socialImageUrl],
       ["property", "og:image:alt", "Deepak Sharma, Shopify and web developer"],
       ["name", "twitter:card", "summary_large_image"],
-      ["name", "twitter:title", title],
-      ["name", "twitter:description", description],
+      ["name", "twitter:title", shareTitle],
+      ["name", "twitter:description", shareDescription],
       ["name", "twitter:url", new URL(path, SITE_URL).href],
-      ["name", "twitter:image", image],
+      ["name", "twitter:image", socialImageUrl],
     ];
 
     for (const [attribute, key, value] of entries) {
@@ -101,5 +110,5 @@ export function usePageSeo({
         else schema?.remove();
       }
     };
-  }, [description, image, path, robots, structuredData, title, type]);
+  }, [description, image, path, robots, socialDescription, socialImage, socialTitle, structuredData, title, type]);
 }

@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabaseClient";
 import { SITE_URL, usePageSeo } from "@/lib/seo";
 import { serializeRichContentToHtml } from "@/lib/rich-content";
 import type { Tables } from "@/types/database.types";
+import { safeImageUrl } from "@/lib/portfolio-urls";
 
 type Blog = Tables<"blog">;
 
@@ -36,10 +37,11 @@ export default function BlogsPage() {
     return () => { active = false; };
   }, [slug]);
 
-  const title = slug ? blog?.seo_title || (blog ? `${blog.title} | Deepak Sharma` : "Article not found | Deepak Sharma") : "Shopify and Web Development Articles | Deepak Sharma";
-  const description = slug ? blog?.seo_description || blog?.title || "Read articles by Deepak Sharma about Shopify, ecommerce, and web development." : "Notes and guides by Deepak Sharma on Shopify development, ecommerce, and frontend engineering.";
+  const articleText = blog ? DOMPurify.sanitize(serializeRichContentToHtml(blog.content), { ALLOWED_TAGS: [] }).replace(/\s+/g, " ").trim() : "";
+  const title = slug ? blog?.seo_title?.trim() || (blog ? `${blog.title} | Deepak Sharma` : "Article not found | Deepak Sharma") : "Shopify and Web Development Articles | Deepak Sharma";
+  const description = slug ? blog?.seo_description?.trim() || articleText.slice(0, 280) || blog?.title || "Read articles by Deepak Sharma about Shopify, ecommerce, and web development." : "Notes and guides by Deepak Sharma on Shopify development, ecommerce, and frontend engineering.";
   const shouldIndex = Boolean(blog) || (!slug && !loading && blogs.length > 0);
-  usePageSeo({ title, description, path: slug ? `/blogs/${encodeURIComponent(slug)}` : "/blogs", type: slug ? "article" : "website", robots: missing || !shouldIndex ? "noindex,follow" : "index,follow" });
+  usePageSeo({ title, description, path: slug ? `/blogs/${encodeURIComponent(slug)}` : "/blogs", image: safeImageUrl(blog?.image) || undefined, socialTitle: blog?.social_title || undefined, socialDescription: blog?.social_description || undefined, socialImage: safeImageUrl(blog?.social_image) || undefined, type: slug ? "article" : "website", robots: missing || !shouldIndex ? "noindex,follow" : "index,follow" });
 
   if (loading) return <main className="min-h-dvh bg-[#0b0c0b] px-6 py-24 text-white"><p>Loading articles…</p></main>;
   if (missing) return <main className="min-h-dvh bg-[#0b0c0b] px-6 py-24 text-white"><h1 className="text-4xl">Article not found</h1><Link className="mt-6 inline-block" to="/blogs">Back to articles</Link></main>;
