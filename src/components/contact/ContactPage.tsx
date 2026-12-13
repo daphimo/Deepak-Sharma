@@ -5,11 +5,10 @@ import { feature } from "topojson-client";
 import * as d3 from "d3";
 import type { Topology, GeometryCollection, GeometryObject } from "topojson-specification";
 import type { GeoPermissibleObjects } from "d3";
-import { ArrowRight, Home, Linkedin, Mail, Phone } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Linkedin, Mail, Phone } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
 import type { Tables } from "@/types/database.types";
-import { useContactForm } from "@/hooks/use-contact-form";
+import FreeAuditForm from "@/components/contact/FreeAuditForm";
 import { usePageSeo } from "@/lib/seo";
 import { safeEmailHref, safePhoneHref } from "@/lib/portfolio-urls";
 
@@ -706,11 +705,10 @@ const CONTACT_LINKS = (info: ContactInfo | null) => {
 
 export default function ContactWithGlobe() {
   usePageSeo({
-    title: "Contact Deepak Sharma",
-    description: "Contact Deepak Sharma about Shopify theme work, headless storefronts, or frontend development.",
+    title: "Get a Free Website Audit | Deepak Sharma",
+    description: "Request a free website audit from Deepak Sharma for Shopify, headless commerce, and frontend projects.",
     path: "/contact",
   });
-  const { formRef, loading, status, sendEmail } = useContactForm();
   const [contactInfo, setContactInfo] = useState<ContactInfo | null>(null);
 
   useEffect(() => {
@@ -722,7 +720,7 @@ export default function ContactWithGlobe() {
   }, []);
 
   return (
-    <main className="relative min-h-dvh overflow-hidden bg-[#0b0c0b] text-white [color-scheme:dark]">
+    <main className="relative h-dvh overflow-hidden bg-[#0b0c0b] text-white [color-scheme:dark]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <motion.svg className="absolute left-[7%] top-[22%] size-8 text-white/20" viewBox="0 0 32 32" fill="none" animate={{ y: [0, -9, 0], rotate: [0, 8, 0], opacity: [0.24, 0.48, 0.24] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}><circle cx="16" cy="16" r="9" stroke="currentColor" /></motion.svg>
         <motion.svg className="absolute right-[10%] top-[16%] size-7 text-[#C6FF3D]/50" viewBox="0 0 28 28" fill="none" animate={{ y: [0, 8, 0], rotate: [0, -12, 0], opacity: [0.2, 0.5, 0.2] }} transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }}><path d="M14 4v20M4 14h20" stroke="currentColor" strokeWidth=".8" /></motion.svg>
@@ -731,17 +729,16 @@ export default function ContactWithGlobe() {
         <motion.span className="absolute bottom-[14%] right-[23%] size-1 rounded-full bg-white/40" animate={{ y: [0, 6, 0], opacity: [0.2, 0.55, 0.2] }} transition={{ duration: 17, repeat: Infinity, ease: "easeInOut" }} />
       </div>
 
-      <Link to="/" aria-label="Go Home" title="Go Home" className="fixed left-5 top-5 z-30 grid size-10 place-items-center rounded-sm border border-[#C6FF3D]/70 bg-[#C6FF3D] text-black shadow-[0_0_24px_#C6FF3D28] transition hover:scale-105 hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#C6FF3D]/40 sm:left-7 sm:top-7"><Home className="size-[17px]" aria-hidden="true" /><span className="sr-only">Go Home</span></Link>
-
-      <section className="relative z-10 mx-auto grid min-h-dvh w-full max-w-6xl grid-cols-1 items-center gap-5 px-5 pb-8 pt-20 sm:gap-7 sm:px-8 sm:pb-10 sm:pt-20 lg:grid-cols-[45fr_55fr] lg:gap-10 lg:py-8">
-          <motion.div initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.85, delay: 0.1, ease: smoothEase }} className="relative flex min-h-[420px] min-w-0 flex-col justify-start gap-4 sm:min-h-[450px] lg:min-h-[456px]">
+      <section className="relative z-10 mx-auto grid h-full min-h-0 w-full max-w-6xl grid-cols-1 content-start items-center gap-2 px-4 pb-2 pt-12 sm:content-center sm:gap-7 sm:px-8 sm:pb-10 sm:pt-20 lg:grid-cols-[45fr_55fr] lg:gap-10 lg:py-8">
+          <motion.div initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.85, delay: 0.1, ease: smoothEase }} className="relative flex min-h-0 min-w-0 flex-col justify-center gap-3 sm:min-h-[450px] sm:gap-4 lg:min-h-[456px]">
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 z-0 h-[42%] overflow-hidden">
               <GlobeWireframe className="absolute left-1/2 top-0 aspect-square w-[min(32rem,110vw)] max-w-none -translate-x-1/2" variant="wireframesolid" autoRotate autoRotateSpeed={0.45} initialRotation={[-72.83, 0]} strokeColor="rgba(238,238,238,.88)" graticuleColor="rgba(230,230,230,.24)" sphereOutlineColor="rgba(235,235,235,.9)" strokeWidth={0.68} graticuleOpacity={0.08} showGraticule={false} globeOpacity={0.82} locationMarker={suratMarker} />
             </div>
 
             <div className="contact-globe-copy relative z-10">
-              <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: smoothEase }} className="max-w-[11ch] text-[clamp(2rem,3.8vw,3.25rem)] font-medium leading-[1.02] tracking-[-0.055em] lg:max-w-none">Shopify and frontend development</motion.h1>
-              <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.12, ease: smoothEase }} className="mt-3 max-w-[38ch] text-sm leading-relaxed text-white/80 sm:text-base">Tell me what you&apos;re building, where you&apos;re stuck, and what you need help with.</motion.p>
+              <p className="mb-2 text-[10px] font-medium tracking-[0.2em] text-[#C6FF3D]">GET A FREE AUDIT</p>
+              <motion.h1 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: smoothEase }} className="max-w-none text-[clamp(1.75rem,7vw,2.4rem)] font-medium leading-[1.02] tracking-[-0.055em] lg:text-[clamp(2rem,3.8vw,3.25rem)]">Let&apos;s find what&apos;s holding your website back.</motion.h1>
+              <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.12, ease: smoothEase }} className="mt-2 max-w-[38ch] text-sm leading-relaxed text-white/80 sm:text-base">Share your website and what you&apos;d like to improve.</motion.p>
             </div>
 
             <div className="contact-globe-copy relative z-10 flex flex-col gap-3">
@@ -756,16 +753,8 @@ export default function ContactWithGlobe() {
             </div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, delay: 0.18, ease: smoothEase }} className="flex min-w-0 flex-col gap-3 rounded-sm border border-white/12 bg-[#111311]/95 p-4 shadow-[0_24px_70px_#0008] backdrop-blur sm:gap-3.5 sm:p-5 lg:p-6">
-            <div><h2 className="text-lg font-semibold text-white">Send a message</h2><p className="mt-0.5 text-sm text-white/70">Share your goals, project scope, timeline, and a budget range if you have one. The form confirms when your message is sent.</p></div>
-            <div role="presentation" className="h-3 w-full bg-repeat" style={{ backgroundImage: "radial-gradient(circle, #C6FF3D66 0.7px, transparent 0.7px)", backgroundSize: "6px 100%", maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)" }} />
-            <form ref={formRef} onSubmit={sendEmail} className="flex flex-col gap-2.5 sm:gap-3">
-              <label className="flex flex-col gap-1.5 text-[11px] font-semibold uppercase tracking-[.14em] text-white">Full name<input type="text" name="name" autoComplete="name" required placeholder="Your name" className="h-10 w-full rounded-sm border border-white/15 bg-[#0b0c0b] px-3.5 text-sm font-normal normal-case tracking-normal text-white placeholder:text-white/40 outline-none transition focus:border-[#C6FF3D] focus:ring-2 focus:ring-[#C6FF3D]/20" /></label>
-              <label className="flex flex-col gap-1.5 text-[11px] font-semibold uppercase tracking-[.14em] text-white">Email address<input type="email" name="email" autoComplete="email" required placeholder="you@example.com" className="h-10 w-full rounded-sm border border-white/15 bg-[#0b0c0b] px-3.5 text-sm font-normal normal-case tracking-normal text-white placeholder:text-white/40 outline-none transition focus:border-[#C6FF3D] focus:ring-2 focus:ring-[#C6FF3D]/20" /></label>
-              <label className="flex flex-col gap-1.5 text-[11px] font-semibold uppercase tracking-[.14em] text-white">Message<textarea name="message" rows={3} required placeholder="Tell me about your goals, scope, and timeline" className="min-h-[92px] w-full resize-y rounded-sm border border-white/15 bg-[#0b0c0b] px-3.5 py-2.5 text-sm font-normal normal-case tracking-normal text-white placeholder:text-white/40 outline-none transition focus:border-[#C6FF3D] focus:ring-2 focus:ring-[#C6FF3D]/20" /></label>
-          <button type="submit" disabled={loading} className="group inline-flex h-10 w-fit items-center gap-2 rounded-sm border border-[#C6FF3D] bg-[#C6FF3D] px-5 text-sm font-semibold text-black shadow-[0_0_22px_#C6FF3D26] transition hover:brightness-110 active:scale-[0.98] disabled:cursor-wait disabled:opacity-60">{loading ? "Sending..." : "Send message"}<ArrowRight className="size-4 text-black transition-transform group-hover:translate-x-1" aria-hidden="true" /></button>
-              {(loading || status) && <p role={status.startsWith("Failed to send") ? "alert" : "status"} aria-live={status.startsWith("Failed to send") ? "assertive" : "polite"} className="text-sm text-white">{loading ? "Sending your message..." : status}</p>}
-            </form>
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, delay: 0.18, ease: smoothEase }} className="min-w-0">
+            <FreeAuditForm layout="page" />
           </motion.div>
       </section>
     </main>

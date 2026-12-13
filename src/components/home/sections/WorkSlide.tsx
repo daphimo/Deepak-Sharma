@@ -81,6 +81,12 @@ const STYLES = `
 .fm-lightbox.active{visibility:visible;pointer-events:all}
 .fm-backdrop{pointer-events:none;transition:background .3s}
 .fm-backdrop.active{background:color-mix(in oklab,var(--color-background) 85%,transparent);pointer-events:all}
+@media(max-width:640px){
+  .fm-card{transition:width .3s ease,height .3s ease,box-shadow .2s}
+  .fm-gallery-tilt{transition:scale .3s ease}
+  .fm-project-title{font-size:clamp(2.6rem,11vw,3.6rem)}
+  .fm-project-cta{left:0;right:0;width:max-content;margin-inline:auto;bottom:clamp(68px,8vh,80px);white-space:nowrap}
+}
 .fm-lb-category:before{content:'';display:block;width:28px;height:1px;background:#ffffff66}
 .fm-slider{-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;background:color-mix(in oklab,var(--color-foreground) 14%,transparent);flex:1;margin:0 10px;cursor:pointer;outline:none}
 .fm-slider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--color-foreground);cursor:pointer}
@@ -229,7 +235,9 @@ export default function Formations({
     function computeCardSize() {
       const m = Math.min(W, H);
       const base = mobile ? clamp(.27 * m, 80, 118) : clamp(.155 * m, 128, 196);
-      const modeSize = modeRef.current === "flat" ? 1.6 : settingsRef.current.cardSize;
+      const modeSize = mobile
+        ? modeRef.current === "flat" ? 1.2 : 1.74
+        : modeRef.current === "flat" ? 1.6 : settingsRef.current.cardSize;
       const w = base * modeSize;
       return { w, h: Math.round(CARD_ASPECT * w) };
     }
@@ -240,8 +248,10 @@ export default function Formations({
       const a = i / n * Math.PI * 2 + offset / (Math.max(W, H) * .5);
       const r = Math.min(W, H) * .32 * settingsRef.current.radius;
       const depth = Math.sin(a);
+      const x = Math.cos(a) * r * (portrait ? .86 : 1.15);
+      const mobileFlatLimit = W * (W <= 380 ? .34 : .32);
       return {
-        x: Math.cos(a) * r * (portrait ? .86 : 1.15),
+        x: mobile ? clamp(x, -mobileFlatLimit, mobileFlatLimit) : x,
         y: Math.sin(a) * r * .48,
         z: depth * 190,
         rx: -depth * 7, ry: Math.cos(a) * 10,
@@ -274,8 +284,9 @@ export default function Formations({
        around a cylinder and their faces rotate toward the cylinder axis. */
     function ringPose(i: number, n: number): Pose {
       const a = i / n * Math.PI * 2 + offset / (Math.max(W, H) * .5);
-      const r = Math.min(W, H) * .30 * settingsRef.current.radius;
-      const x = Math.sin(a) * r * (portrait ? .92 : 1.34);
+      const r = (mobile ? Math.max(W, H) * .21 : Math.min(W, H) * .24) * settingsRef.current.radius;
+      const horizontalSpread = W < 760 ? (portrait ? .92 : 1.34) : mobile ? .85 : 1.05;
+      const x = Math.sin(a) * r * horizontalSpread;
       const z = Math.cos(a) * r;
       const scale = .46 + (z / r + 1) * .15;
       const rearLift = (1 - z / r) * r * .29;
@@ -284,7 +295,7 @@ export default function Formations({
         z,
         rx: 0, ry: Math.sin(a) * 48,
         rz: 0,
-        s: mobile ? scale * .86 : scale
+        s: scale
       };
     }
 
@@ -448,6 +459,9 @@ export default function Formations({
       const touchDevice = matchMedia('(hover:none)').matches;
       const targetTiltX = isDragging || touchDevice ? 0 : pointerTiltX;
       currentTiltX = lerp(currentTiltX, targetTiltX, 1 - Math.exp(-5 * deltaSeconds));
+      galleryTilt!.style.scale = mobile
+        ? modeRef.current === "flat" ? `${W <= 380 ? .8 : .85} 1` : "1 1"
+        : "";
       galleryTilt!.style.transform = `rotateX(${currentTiltX}deg)`;
       wall!.style.transform = `translate(-50%,-50%) rotateZ(${settingsRef.current.rotation}deg)`;
       raf = requestAnimationFrame(animate);
@@ -647,14 +661,14 @@ export default function Formations({
     <div
       ref={rootRef}
       className={cn(
-      "relative isolate w-full h-full min-h-0 overflow-hidden bg-[#0b0c0b] text-[#f1efe8] font-sans select-none [--color-background:#0b0c0b] [--color-foreground:#f1efe8] [--color-card:#11120f] [--color-border:#ffffff1a] [--color-primary:#c6ff3d] [--color-primary-foreground:#10110f]",
+      "work-slide relative isolate w-full h-full min-h-0 overflow-hidden bg-[#0b0c0b] text-[#f1efe8] font-sans select-none [--color-background:#0b0c0b] [--color-foreground:#f1efe8] [--color-card:#11120f] [--color-border:#ffffff1a] [--color-primary:#c6ff3d] [--color-primary-foreground:#10110f]",
         className
       )}
     >
       <style>{STYLES}</style>
 
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[radial-gradient(ellipse_at_50%_48%,rgba(213,239,118,0.045),transparent_42%),radial-gradient(ellipse_at_50%_55%,#1b1e1b_0%,#151715_68%,#111310_100%)]" aria-hidden="true" />
-      <Link ref={ctaRef} data-fm-ui to="/projects" style={{ transform: "translateX(120vw)" }} className="absolute left-[clamp(24px,7vw,110px)] bottom-[clamp(28px,9vh,86px)] z-[120] inline-flex min-h-12 items-center gap-3 rounded-sm bg-[#c6ff3d] px-6 py-3 text-sm font-semibold tracking-[-.02em] text-[#10110f] shadow-[0_8px_32px_#c6ff3d24] transition-[background,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#d3ff70] hover:shadow-[0_12px_38px_#c6ff3d38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Explore Projects <ArrowRight aria-hidden="true" className="size-4" /></Link>
+      <Link ref={ctaRef} data-fm-ui to="/projects" style={{ transform: "translateX(120vw)" }} className="fm-project-cta absolute left-[clamp(24px,7vw,110px)] bottom-[clamp(28px,9vh,86px)] z-[120] inline-flex min-h-12 items-center gap-3 rounded-sm bg-[#c6ff3d] px-6 py-3 text-sm font-semibold tracking-[-.02em] text-[#10110f] shadow-[0_8px_32px_#c6ff3d24] transition-[background,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#d3ff70] hover:shadow-[0_12px_38px_#c6ff3d38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Explore Projects <ArrowRight aria-hidden="true" className="size-4" /></Link>
 
       {projectStatus !== "ready" && <p role="status" className="sr-only">{projectStatus === "loading" ? "Loading selected work…" : projectStatus === "error" ? "Project details are unavailable right now." : "No image ready projects are available yet."}</p>}
 
@@ -689,11 +703,11 @@ export default function Formations({
         </div>
       </div>
 
-      <div className="absolute inset-0 overflow-hidden [perspective:1700px] [perspective-origin:50%_50%] [transform-style:preserve-3d]">
+      <div className="absolute inset-0 [perspective:1700px] [perspective-origin:50%_50%] [transform-style:preserve-3d]">
         <div ref={titleRef} style={{ transform: "translateX(-120vw)" }} className="pointer-events-none absolute left-[clamp(24px,7vw,110px)] top-[clamp(24px,7vh,64px)] z-0 [transform-style:preserve-3d]" aria-hidden="true">
-          <h2 className="m-0 whitespace-nowrap text-[clamp(2rem,8.25vw,7.75rem)] font-medium leading-[.9] tracking-[-.04em] text-[#f1efe8] [transform:translateZ(-180px)]">Selected Work.</h2>
+          <h2 className="fm-project-title m-0 whitespace-nowrap text-[clamp(2rem,8.25vw,7.75rem)] font-medium leading-[.9] tracking-[-.04em] text-[#f1efe8] [transform:translateZ(-180px)]">Selected Work.</h2>
         </div>
-        <div ref={galleryTiltRef} className="absolute inset-0 z-[1] [transform-style:preserve-3d] will-change-transform">
+        <div ref={galleryTiltRef} className="fm-gallery-tilt absolute inset-0 z-[1] [transform-style:preserve-3d] will-change-transform">
           <div ref={wallRef} className="absolute left-1/2 top-1/2 h-0 w-0 [transform-style:preserve-3d] will-change-transform" />
         </div>
       </div>

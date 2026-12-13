@@ -513,10 +513,20 @@ html.light .bg-dark {
 
 .impact-particle-canvas:active { cursor: grabbing; }
 
+/* The five Knowledge topic controls keep their selected outline/fill while
+   sharing a consistent, high-contrast icon color on every viewport. */
+.impact-navigation .impact-nav-button svg {
+  color: #fff !important;
+  stroke: #fff !important;
+}
+
 
 .intro-name {
   height: clamp(132px, 17vw, 246px);
 }
+
+.intro-name-mobile { display: none; }
+.intro-name-desktop { height: 100%; }
 
 .intro-slide:not(.is-opening-complete) .intro-name-wrap,
 .intro-slide:not(.is-opening-complete) .intro-robot,
@@ -749,7 +759,7 @@ html.light .bg-dark {
 
 @media (max-width: 760px) {
   .intro-name-wrap {
-    top: max(28px, calc(env(safe-area-inset-top) + 18px));
+    top: calc(115px + max(28px, calc(env(safe-area-inset-top) + 18px)));
   }
 
   .intro-name {
@@ -760,9 +770,26 @@ html.light .bg-dark {
     height: clamp(132px, 26vw, 200px);
   }
 
+  .intro-name-desktop { display: none; }
+  .intro-name-mobile {
+    display: flex;
+    width: 100%;
+    height: clamp(180px, 46vw, 240px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .intro-name-mobile > div { height: 50%; }
+
   .intro-robot {
     top: 22%;
     bottom: 29%;
+  }
+
+  .intro-robot > section {
+    transform: scale(1.4);
+    transform-origin: center;
   }
 
   .intro-content {
@@ -810,7 +837,7 @@ html.light .bg-dark {
 }
 
 @media (max-width: 380px), (max-height: 760px) and (max-width: 760px) {
-  .intro-name-wrap { top: max(18px, calc(env(safe-area-inset-top) + 10px)); }
+  .intro-name-wrap { top: calc(115px + max(18px, calc(env(safe-area-inset-top) + 10px))); }
   .intro-robot { top: 22%; bottom: 31%; }
   .intro-content { bottom: max(12px, env(safe-area-inset-bottom)); }
   .intro-description { line-height: 1.6; }
@@ -818,11 +845,130 @@ html.light .bg-dark {
 }
 
 @media (max-width: 760px) and (orientation: landscape) {
-  .intro-name-wrap { top: max(12px, calc(env(safe-area-inset-top) + 6px)); }
+  .intro-name-wrap { top: calc(115px + max(12px, calc(env(safe-area-inset-top) + 6px))); }
   .intro-name { height: clamp(76px, 14vw, 118px); }
   .intro-robot { top: 20%; bottom: 16%; left: 22%; right: 22%; }
   .intro-content { left: max(18px, env(safe-area-inset-left)); right: 56%; bottom: max(10px, env(safe-area-inset-bottom)); }
   .intro-tabs { margin-top: 8px; }
+}
+
+/* Mobile-only composition refinements for the four hero slides. */
+@media (max-width: 760px) {
+  /* The canvas sizes itself from this box via ResizeObserver, so limiting the
+     box also limits the particle field without changing particle quality. */
+  .impact-section .impact-particle-field {
+    inset: 47% 0 0;
+    height: 53%;
+  }
+
+  .impact-section .impact-main {
+    align-items: start;
+  }
+
+  .impact-section .impact-copy {
+    justify-content: flex-start;
+    padding-top: clamp(40px, 6vh, 56px);
+  }
+
+  .technology-slide {
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    row-gap: 0;
+  }
+
+  .technology-copy {
+    padding-top: clamp(112px, 15vh, 146px);
+    padding-bottom: 0;
+  }
+
+  .technology-orbit-wrap {
+    min-height: 58vh;
+    align-items: center;
+  }
+
+  .technology-orbit-stage {
+    width: min(100vw, 52vh, 32rem);
+    max-width: none;
+    transform: translateY(35%) scale(1.12);
+    transform-origin: center center;
+  }
+
+  .technology-node {
+    width: clamp(2.65rem, 11.2vw, 2.9rem);
+    height: clamp(2.65rem, 11.2vw, 2.9rem);
+  }
+
+  .work-slide .fm-project-title {
+    font-size: clamp(3rem, 15vw, 3.6rem);
+  }
+
+  .contact-slide-content {
+    display: flex;
+    flex-direction: column;
+    align-content: flex-start;
+    gap: 8px;
+    width: calc(100% - 50px);
+    margin-left: 0;
+    margin-right: auto;
+    overflow: hidden;
+    padding: max(52px, calc(env(safe-area-inset-top) + 48px)) 16px max(14px, env(safe-area-inset-bottom));
+  }
+
+  .contact-slide-content > .contact-slide-copy,
+  .contact-slide-content > form {
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 auto;
+  }
+
+  .contact-slide-intro {
+    display: none;
+  }
+
+  .contact-slide-copy > p:first-child {
+    margin-bottom: 8px;
+  }
+
+  .contact-role-tags,
+  .contact-details,
+  .contact-socials {
+    margin-top: 8px;
+  }
+
+  .contact-role-tags { gap: 6px; }
+  .contact-details { gap: 6px; }
+  .contact-socials { gap: 12px; }
+
+  .contact-moon-scene {
+    top: 8%;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    width: 100%;
+    height: 84%;
+    transform: translateX(-50%);
+  }
+
+  .contact-slide-content h2 {
+    max-width: none;
+  }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  /* Keep the prior canvas size/scale; reposition the model over the name. */
+  .intro-robot {
+    top: 14%;
+    bottom: 37%;
+  }
+
+  .intro-robot > section {
+    transform: scale(1.18);
+    transform-origin: center;
+  }
+
+  .intro-robot > section canvas {
+    transform: translateY(1vh);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1155,4 +1301,5 @@ html.has-cursor-follower [contenteditable="true"] { cursor: text !important; }
 .contact-globe-location-label{position:absolute;left:11px;top:-7px;white-space:nowrap;color:#fff;font:600 8px/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em;text-shadow:0 1px 5px #000,0 0 8px #000}
 @keyframes contact-globe-location-pulse{0%{opacity:.9;transform:translate(-50%,-50%) scale(.55)}80%,100%{opacity:0;transform:translate(-50%,-50%) scale(2.7)}}
 .contact-globe-copy :is(h1,h2,p,a,span){text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.72)}
+
 

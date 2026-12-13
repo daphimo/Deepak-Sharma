@@ -54,6 +54,7 @@ export interface TechTextProps {
   draggable?: boolean;
   bounce?: number;
   sweep?: boolean;
+  sweepDirection?: 'forward' | 'reverse';
   speed?: number;
   clickKick?: boolean;
   intro?: 'none' | 'type' | 'assemble' | 'metrics';
@@ -117,6 +118,7 @@ const TechText = ({
   draggable = true,
   bounce = 0.4,
   sweep = true,
+  sweepDirection = 'forward',
   speed = 1,
   clickKick = true,
   intro = 'none',
@@ -153,6 +155,7 @@ const TechText = ({
       draggable,
       bounce,
       sweep,
+      sweepDirection,
       speed,
       clickKick,
       intro,
@@ -792,7 +795,8 @@ const TechText = ({
       let targetX = pointer.x;
       let targetY = pointer.y;
       if (sweeping) {
-        targetX = view.left + (view.right - view.left) * (0.5 - 0.5 * Math.cos(clock * 0.45));
+        const sweepProgress = 0.5 + (s.sweepDirection === 'reverse' ? 0.5 : -0.5) * Math.cos(clock * 0.45);
+        targetX = view.left + (view.right - view.left) * sweepProgress;
         targetY = view.top + (view.bottom - view.top) * (0.45 + 0.1 * Math.sin(clock * 0.8));
       }
       const active = !introducing && (pointer.inside || sweeping || dragging >= 0);

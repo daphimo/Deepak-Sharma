@@ -23,11 +23,11 @@ export function useContactForm() {
         form,
         "tJmy4H9Fuf1ebrq7Z",
       );
-      setStatus("Message sent successfully ✅");
+      setStatus("Your audit request is in! I'll review your website and get back to you.");
       form.reset();
     } catch (error) {
-      console.error("EmailJS failed to send the contact form:", error);
-      setStatus("Failed to send ❌ Please try again.");
+      console.error("EmailJS failed to send the audit request:", error);
+      setStatus("Something went wrong. Please try again.");
     } finally {
       sendingRef.current = false;
       setLoading(false);

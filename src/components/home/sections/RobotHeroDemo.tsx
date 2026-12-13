@@ -55,8 +55,9 @@ export default function RobotHeroDemo() {
 
   return (
     <section ref={heroRef} className={`intro-slide relative isolate h-full min-h-0 w-full overflow-hidden bg-[#0b0c0b] text-[#f1efe8]${openingComplete ? " is-opening-complete" : ""}`}>
-      <Link to="/" aria-label="Deepak Sharma, Introduction" className="intro-name-wrap absolute inset-x-0 top-[clamp(28px,7vh,76px)] z-20 block px-4 sm:px-8">
+      <Link to="/" aria-label="Deepak Sharma, Introduction" className="intro-name-wrap absolute inset-x-0 top-[clamp(28px,7vh,76px)] z-0 block px-4 sm:px-8">
         <div className="intro-name mx-auto max-w-[96vw] text-[#f1efe8]">
+          <div className="intro-name-desktop">
           <TechText
             text="DEEPAK SHARMA"
             fontWeight={700}
@@ -85,6 +86,41 @@ export default function RobotHeroDemo() {
             draggable
             sweep
           />
+          </div>
+          <div className="intro-name-mobile" aria-hidden="true">
+            {["DEEPAK", "SHARMA"].map((name) => (
+              <TechText
+                key={name}
+                text={name}
+                fontWeight={700}
+                fontSize={110}
+                reveal="letter"
+                dashLength={4}
+                dashGap={2}
+                specks={15}
+                intro={openingComplete ? "assemble" : "none"}
+                introDuration={2}
+                clickKick
+                guides={false}
+                fontFamily="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+                letterSpacing={-0.05}
+                accentColor="#C6FF3D"
+                reach={200}
+                softness={0.7}
+                lineStyle="dashed"
+                strokeWidth={1.5}
+                speed={0.08}
+                bounce={0.4}
+                sweepDirection={name === "SHARMA" ? "reverse" : "forward"}
+                selection
+                labels
+                color="currentColor"
+                align="center"
+                draggable
+                sweep
+              />
+            ))}
+          </div>
         </div>
       </Link>
 
@@ -118,7 +154,7 @@ export default function RobotHeroDemo() {
                 <p className="intro-why-me-support">Shopify theme and headless development, from first build through launch.</p>
                 <div className="flex flex-wrap items-center gap-4">
                   <Link to="/projects" className="intro-why-me-link">View projects</Link>
-                  <Link to="/contact" className="text-xs font-medium text-white/75 transition-colors hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Get in touch</Link>
+                  <Link to="/contact" className="text-xs font-medium text-white/75 transition-colors hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Get a free audit</Link>
                 </div>
               </div>
             </div>

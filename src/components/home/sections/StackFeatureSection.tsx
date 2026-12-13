@@ -43,10 +43,10 @@ export default function StackFeatureSection({ isActive = true }: StackFeatureSec
 
   return (
     <section
-      className="relative grid h-full w-full grid-cols-1 items-center overflow-hidden bg-transparent px-5 sm:px-10 md:grid-cols-[minmax(320px,.88fr)_minmax(0,1.12fr)] md:pl-[5vw]"
+      className="technology-slide relative grid h-full w-full grid-cols-1 items-center overflow-hidden bg-transparent px-5 sm:px-10 md:grid-cols-[minmax(320px,.88fr)_minmax(0,1.12fr)] md:pl-[5vw]"
       aria-labelledby="stack-feature-title"
     >
-      <div className="relative z-[5] py-8 md:py-20">
+      <div className="technology-copy relative z-[5] py-8 md:py-20">
         <h2
           id="stack-feature-title"
           className="m-0 max-w-[650px] text-[clamp(3.3rem,15vw,5rem)] font-medium leading-[.84] tracking-[-.065em] md:text-[clamp(3.5rem,6vw,7rem)]"

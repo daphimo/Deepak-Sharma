@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDownToLine, Mail, Phone, Send } from "lucide-react";
+import { ArrowDownToLine, Mail, Phone } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { supabase } from "@/lib/supabaseClient";
 import type { Tables } from "@/types/database.types";
-import { portfolioButtonClass } from "@/components/ui/button-variants";
+import FreeAuditForm from "@/components/contact/FreeAuditForm";
 import LunarGravityCard from "./LunarGravityCard";
-import { useContactForm } from "@/hooks/use-contact-form";
 import { safeEmailHref, safeExternalWebUrl, safePhoneHref, safeWebUrl } from "@/lib/portfolio-urls";
 
 type ContentItem = { name: string; file: string; storagePath?: string; kind?: string };
@@ -29,7 +28,6 @@ function getDownloadName(name: string, url: string) {
 }
 
 function ContactSlide() {
-  const { formRef, loading, status, sendEmail } = useContactForm();
   const [contactInfo, setContactInfo] = useState<ContactInfo | null>(null);
   const [contactLoading, setContactLoading] = useState(true);
   const [contactError, setContactError] = useState<string | null>(null);
@@ -87,43 +85,32 @@ function ContactSlide() {
     }
   };
 
-  const fieldClass = "w-full rounded-sm border border-white/12 bg-black/45 px-4 py-3.5 text-sm text-white outline-none placeholder:text-zinc-500 transition focus:border-[#c4ff32]/70 focus:ring-2 focus:ring-[#c4ff32]/15";
-
   return (
-    <section className="relative h-full w-full overflow-hidden bg-[#080908] text-[#f4f3ee]">
-      <LunarGravityCard className="absolute inset-0 z-0" sceneClassName="md:right-auto md:left-[-10%]" showCopy={false} />
+    <section className="contact-slide relative h-full w-full overflow-hidden bg-[#080908] text-[#f4f3ee]">
+      <LunarGravityCard className="absolute inset-0 z-0" sceneClassName="contact-moon-scene md:right-auto md:left-[-10%]" showCopy={false} />
       <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#080908]/75 via-[#080908]/55 to-[#080908]/20" />
-      <div className="relative z-[2] mx-auto grid h-full w-full max-w-[1500px] grid-cols-1 content-center gap-4 overflow-y-auto px-6 py-5 pr-20 sm:px-10 sm:py-6 sm:pr-24 md:grid-cols-[1fr_0.88fr] md:items-center md:gap-8 md:overflow-hidden md:px-16 md:py-6 md:pr-28 lg:gap-12 lg:px-20">
-        <div className="flex flex-col justify-center">
-          <p className="mb-3 text-[10px] font-medium tracking-[0.24em] text-[#c4ff32] sm:mb-4">CONTACT</p>
-          <h2 className="max-w-[650px] text-[2rem] font-semibold leading-[0.98] tracking-[-0.06em] sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl">Have a project in mind? Let&apos;s talk.</h2>
-          <p className="mt-3 max-w-[570px] text-xs leading-5 text-zinc-300 sm:mt-4 sm:text-sm sm:leading-6">I take on Shopify theme builds, headless storefronts, and custom frontend work. Share your scope and timeline.</p>
-          <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-4">
+      <div className="contact-slide-content relative z-[2] mx-auto grid h-full w-full max-w-[1500px] grid-cols-1 content-center gap-4 overflow-hidden px-6 py-5 pr-20 sm:px-10 sm:py-6 sm:pr-24 md:grid-cols-[1fr_0.88fr] md:items-center md:gap-8 md:px-16 md:py-6 md:pr-28 lg:gap-12 lg:px-20">
+        <div className="contact-slide-copy flex flex-col justify-center">
+          <p className="mb-2 text-[10px] font-medium tracking-[0.24em] text-[#c4ff32] sm:mb-4">GET A FREE AUDIT</p>
+          <h2 className="max-w-[650px] text-[1.7rem] font-semibold leading-[0.98] tracking-[-0.06em] sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl">Let&apos;s find what&apos;s holding your website back.</h2>
+          <p className="contact-slide-intro mt-3 max-w-[570px] text-xs leading-5 text-zinc-300 sm:mt-4 sm:text-sm sm:leading-6">I review Shopify and headless storefronts for conversion, speed, and mobile UX opportunities.</p>
+          <div className="contact-role-tags mt-3 flex flex-wrap gap-1.5 sm:mt-4">
             {["Shopify Developer", "Headless Commerce", "Full-Stack Frontend", "Custom Apps"].map((role) => <span key={role} className="rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[9px] tracking-wide text-zinc-300 sm:text-[10px]">{role}</span>)}
           </div>
-          <div className="mt-4 flex flex-col gap-2 text-xs text-zinc-200 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:text-sm" aria-busy={contactLoading}>
+          <div className="contact-details mt-4 flex flex-col gap-2 text-xs text-zinc-200 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:text-sm" aria-busy={contactLoading}>
             {contactLoading && <p role="status" className="text-zinc-400">Loading contact details…</p>}
             {contactError && <p role="alert" className="basis-full text-amber-200">{contactError}</p>}
             {contactInfo?.Email && emailHref && <a className="inline-flex min-w-0 items-center gap-2 transition hover:text-[#c4ff32]" href={emailHref}><Mail size={14} className="shrink-0" /><span className="break-all">{contactInfo.Email}</span></a>}
             {contactInfo?.Phone && phoneHref && <a className="inline-flex items-center gap-2 transition hover:text-[#c4ff32]" href={phoneHref}><Phone size={14} />{contactInfo.Phone}</a>}
           </div>
-          <div className="relative z-10 mt-4 flex min-h-8 items-center gap-4">
+          <div className="contact-socials relative z-10 mt-4 flex min-h-8 items-center gap-4">
             {resume && resumeUrl && <a href={resumeUrl} onClick={handleResume} className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#c4ff32] transition hover:text-white"><ArrowDownToLine size={14} />Resume</a>}
             <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-white/30 bg-black/75 text-white transition-colors hover:border-[#c6ff3d] hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d]"><FaLinkedin aria-hidden="true" size={17} /></a>
             <a href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-white/20 bg-black/75 text-white transition-colors hover:border-[#c6ff3d] hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d]"><FaGithub aria-hidden="true" size={17} /></a>
           </div>
         </div>
 
-        <form ref={formRef} onSubmit={sendEmail} className="rounded-sm border border-white/12 bg-[#111310]/80 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-5 md:p-6">
-          <div className="mb-3 sm:mb-4"><p className="text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-500">Send a message</p><h3 className="mt-1 text-lg font-medium tracking-tight sm:text-xl">I&apos;ll get back to you.</h3></div>
-          <div className="space-y-2.5 sm:space-y-3">
-            <label className="block"><span className="mb-1 block text-[10px] text-zinc-400 sm:text-xs">Name</span><input name="name" type="text" autoComplete="name" placeholder="Your name" required className={`${fieldClass} px-3 py-2.5 text-xs sm:px-4 sm:py-3 sm:text-sm`} /></label>
-            <label className="block"><span className="mb-1 block text-[10px] text-zinc-400 sm:text-xs">Email</span><input name="email" type="email" autoComplete="email" placeholder="you@example.com" required className={`${fieldClass} px-3 py-2.5 text-xs sm:px-4 sm:py-3 sm:text-sm`} /></label>
-            <label className="block"><span className="mb-1 block text-[10px] text-zinc-400 sm:text-xs">Message</span><textarea name="message" rows={3} placeholder="Tell me a little about what you have in mind..." required className={`${fieldClass} resize-none px-3 py-2.5 text-xs sm:px-4 sm:py-3 sm:text-sm`} /></label>
-          </div>
-          <button type="submit" disabled={loading} className={portfolioButtonClass("primary", "mt-3 min-h-10 px-5 text-xs disabled:cursor-wait sm:mt-4 sm:min-h-11 sm:text-sm")}>{loading ? "Sending..." : <>Send Message <Send aria-hidden="true" className="size-3.5" /></>}</button>
-          {(loading || status) && <p role={status.startsWith("Failed to send") ? "alert" : "status"} aria-live={status.startsWith("Failed to send") ? "assertive" : "polite"} aria-atomic="true" className="mt-2 text-xs text-zinc-200">{loading ? "Sending message…" : status}</p>}
-        </form>
+        <FreeAuditForm layout="slide" />
       </div>
     </section>
   );
