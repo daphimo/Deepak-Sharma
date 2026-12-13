@@ -9,7 +9,7 @@ import { Linkedin, Mail, Phone } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
 import type { Tables } from "@/types/database.types";
 import FreeAuditForm from "@/components/contact/FreeAuditForm";
-import { usePageSeo } from "@/lib/seo";
+import { SITE_URL, usePageSeo, siteStructuredData } from "@/lib/seo";
 import { safeEmailHref, safePhoneHref } from "@/lib/portfolio-urls";
 
 const smoothEase = [0.25, 0.1, 0.25, 1] as const;
@@ -705,9 +705,10 @@ const CONTACT_LINKS = (info: ContactInfo | null) => {
 
 export default function ContactWithGlobe() {
   usePageSeo({
-    title: "Get a Free Website Audit | Deepak Sharma",
-    description: "Request a free website audit from Deepak Sharma for Shopify, headless commerce, and frontend projects.",
+    title: "Hire Deepak Sharma | Fullstack Web Developer & Ecommerce Specialist",
+    description: "Discuss a web application or ecommerce project with Deepak Sharma. Fullstack development across React, Node.js, Shopify, WordPress, headless commerce, and API integrations.",
     path: "/contact",
+    structuredData: siteStructuredData({ "@type": "Service", "@id": `${SITE_URL}/contact#service`, name: "Fullstack Web Development and Ecommerce Solutions", serviceType: ["Fullstack Web Development", "Ecommerce Development", "Frontend and Backend Integrations"], provider: { "@id": `${SITE_URL}/#person` }, url: `${SITE_URL}/contact` }),
   });
   const [contactInfo, setContactInfo] = useState<ContactInfo | null>(null);
 

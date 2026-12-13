@@ -17,7 +17,7 @@ const knowledgeItems = [
     label: "Performance",
     lead: "Make every interaction",
     highlight: "feel instant.",
-    description: "I optimize Shopify storefronts for faster loading, smoother browsing, and better mobile performance. Small improvements in speed can make a real difference to the shopping experience.",
+    description: "I improve websites and ecommerce storefronts for faster loading, smoother browsing, and better mobile performance. Small technical improvements can make a real difference to the experience.",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=85",
     Icon: Gauge,
   },
@@ -26,7 +26,7 @@ const knowledgeItems = [
     label: "Design & UX",
     lead: "Design that makes",
     highlight: "sense.",
-    description: "I turn design concepts into responsive storefronts, paying attention to layout, typography, navigation, and the details that make shopping easier.",
+    description: "I turn design concepts into responsive websites and storefronts, paying attention to layout, typography, navigation, and the details that make digital products easier to use.",
     image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=900&q=85",
     Icon: PanelsTopLeft,
   },
@@ -35,7 +35,7 @@ const knowledgeItems = [
     label: "Development",
     lead: "Build beyond the",
     highlight: "template.",
-    description: "From custom Shopify themes to headless storefronts, I develop frontend experiences around the actual needs of a business rather than forcing everything into a standard template.",
+    description: "I build custom web applications and frontend experiences around business needs, from React interfaces and backend integrations to Shopify themes and headless storefronts.",
     image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=900&q=85",
     Icon: Code2,
   },
@@ -44,7 +44,7 @@ const knowledgeItems = [
     label: "Integrations",
     lead: "Make your tools",
     highlight: "work together.",
-    description: "I connect Shopify with the tools businesses rely on, including apps, subscriptions, analytics, marketing platforms, and third-party services.",
+    description: "I connect websites and ecommerce platforms with the tools businesses rely on, including APIs, subscriptions, analytics, marketing platforms, and third-party services.",
     image: "https://images.unsplash.com/photo-1559028006-448665bd7c7f?w=900&q=85",
     Icon: MousePointerClick,
   },
@@ -205,10 +205,10 @@ export default function ImpactSection({ isActive = true }: ImpactSectionProps) {
               exit={reduceMotion ? undefined : { opacity: 0, y: -8, filter: "blur(3px)" }}
               transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.22, 0.75, 0.2, 1] }}
             >
-              <h1 className="m-0 max-w-[11ch] text-[clamp(2.65rem,7vw,6.4rem)] font-medium leading-[.92] tracking-[-.065em] sm:max-w-[10ch]">
+              <h2 className="m-0 max-w-[11ch] text-[clamp(2.65rem,7vw,6.4rem)] font-medium leading-[.92] tracking-[-.065em] sm:max-w-[10ch]">
                 <span className="text-[#a6a7a0]">{activeImpact.lead}{" "}</span>
                 <span className="impact-highlight text-white">{activeImpact.highlight}</span>
-              </h1>
+              </h2>
               <p className="mb-0 mt-5 max-w-[470px] text-[clamp(.9rem,1.35vw,1.1rem)] leading-[1.65] text-[#a6a7a0] sm:mt-7">
                 {activeImpact.description}
               </p>

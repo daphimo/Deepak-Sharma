@@ -108,7 +108,7 @@ export default function VanteHero() {
               <div className="hl" id="l1" aria-hidden="true"><span>CRAFT IN</span></div>
               <div className="hl" id="l2" aria-hidden="true"><span>MOTION</span></div>
             </h1>
-            <div id="cap">Exploring ideas through daily design practice.</div>
+            <div id="cap">Web development and ecommerce case studies.</div>
             <div id="glow" />
             <div id="cross"><i>+</i></div>
             <div id="rule" />

@@ -1,7 +1,7 @@
 {
   "name": "Deepak Sharma Portfolio",
   "short_name": "DeepakSharma",
-  "description": "Deepak Sharma is a skilled Shopify and web developer creating modern, responsive, and high-performing websites.",
+  "description": "Deepak Sharma is a fullstack developer building modern web applications and ecommerce solutions with React, Node.js, Shopify, WordPress, and headless technologies.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

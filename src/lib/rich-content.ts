@@ -146,6 +146,12 @@ export function sanitizeProjectRichContent(value?: string | null): string {
   });
   const template = document.createElement("template");
   template.innerHTML = sanitized;
+  template.content.querySelectorAll("h1").forEach((heading) => {
+    const subheading = document.createElement("h2");
+    subheading.className = heading.className;
+    subheading.innerHTML = heading.innerHTML;
+    heading.replaceWith(subheading);
+  });
   cleanRichStyles(template);
 
   template.content.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((anchor) => {

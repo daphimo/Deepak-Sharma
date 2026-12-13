@@ -11,10 +11,16 @@ import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import CursorFollower from "./components/ui/cursor-follower";
 import PortfolioPreloader from "./components/PortfolioPreloader";
 import PublicHeader from "./components/PublicHeader";
+import { getAdminTheme } from "./lib/admin-theme";
 
 // A newly activated worker must reload clients so they don't keep running an
 // old JavaScript bundle after a deployment.
 registerSW({ immediate: true });
+// Clear the legacy offline navigation cache, which could surface stale HTML.
+if ("caches" in window) void window.caches.delete("document-cache-v1");
+if (window.location.pathname.startsWith("/admin")) {
+  document.documentElement.dataset.adminTheme = getAdminTheme();
+}
 
 const AppRouter = lazy(() => import("./routes/AppRouter"));
 const AdminRoutes = lazy(() => import("./routes/AdminRoutes"));

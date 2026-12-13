@@ -41,17 +41,23 @@ function metadata(template, { title, description, path, image = PROFILE_IMAGE, s
   result = setMeta(result, "property", "og:description", socialDescription || description);
   result = setMeta(result, "property", "og:url", url);
   result = setMeta(result, "property", "og:image", safeImage(socialImage) || image);
-  result = setMeta(result, "property", "og:image:alt", "Deepak Sharma, Shopify and web developer");
+  result = setMeta(result, "property", "og:image:alt", "Deepak Sharma, Fullstack Developer and Ecommerce Specialist");
   result = setMeta(result, "name", "twitter:title", socialTitle || title);
   result = setMeta(result, "name", "twitter:description", socialDescription || description);
   result = setMeta(result, "name", "twitter:url", url);
   result = setMeta(result, "name", "twitter:image", safeImage(socialImage) || image);
   result = setLink(result, "canonical", url);
-  if (schema) result = result.replace("</head>", `  <script type="application/ld+json">${json(schema)}</script>\n  </head>`);
+  const schemaPattern = /<script\s+id="page-structured-data"\s+type="application\/ld\+json">[\s\S]*?<\/script>/i;
+  if (schema === false) result = result.replace(schemaPattern, "");
+  else if (schema) {
+    const script = `<script id="page-structured-data" type="application/ld+json">${json(schema)}</script>`;
+    result = schemaPattern.test(result) ? result.replace(schemaPattern, script) : result.replace("</head>", `  ${script}\n  </head>`);
+  }
   return result;
 }
 function withBody(template, body) {
-  return template.replace('<div id="root"></div>', `<div id="root"><div data-prerender-snapshot>${body}</div></div>`);
+  const styles = `<style id="prerender-fallback-styles">[data-prerender-snapshot]{min-height:100dvh;background:#0b0c0b;color:#f1efe8;font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.6}[data-prerender-snapshot] main{max-width:76rem;margin:0 auto;padding:clamp(3rem,8vw,7rem) clamp(1.25rem,5vw,4rem)}[data-prerender-snapshot] h1{max-width:18ch;margin:0 0 1.25rem;font-size:clamp(2.5rem,7vw,6rem);font-weight:500;letter-spacing:-.055em;line-height:.98}[data-prerender-snapshot] h2{margin:2.5rem 0 .75rem;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:500;letter-spacing:-.04em;line-height:1.08}[data-prerender-snapshot] p{max-width:68ch;color:#b8b9b2}[data-prerender-snapshot] a{color:#c6ff3d;text-decoration:none}[data-prerender-snapshot] nav{display:flex;flex-wrap:wrap;gap:1.25rem;margin:2rem 0}[data-prerender-snapshot] img{display:block;max-width:min(100%,32rem);height:auto;margin-top:2rem;border:1px solid #ffffff20;object-fit:cover}[data-prerender-snapshot] article{padding-block:1.5rem;border-top:1px solid #ffffff20}[data-prerender-snapshot] dl{display:flex;flex-wrap:wrap;gap:.5rem 1rem;color:#b8b9b2}</style>`;
+  return template.replace("</head>", `${styles}\n  </head>`).replace('<div id="root"></div>', `<div id="root"><div data-prerender-snapshot>${body}</div></div>`);
 }
 function pageFile(path) { return join(DIST, ...path.split("/").filter(Boolean), "index.html"); }
 function paragraph(text) { return text ? `<p>${esc(text)}</p>` : ""; }
@@ -85,10 +91,16 @@ const [projects, blogs] = await Promise.all([
 const sitemap = new Map();
 const record = (path, lastmod) => sitemap.set(path, lastmod ? String(lastmod).slice(0, 10) : null);
 const output = async (path, html) => { const file = pageFile(path); await mkdir(dirname(file), { recursive: true }); await writeFile(file, html); };
-const homeTitle = "Deepak Sharma, Shopify Developer";
-const homeDescription = "Shopify theme development, headless storefronts, and frontend engineering by Deepak Sharma. Six years of client project experience.";
-const homeBody = `<main><section><h1>Deepak Sharma, Shopify Developer</h1><p>Shopify theme and headless development, from first build through launch.</p><p>I build themes and headless storefronts for ecommerce, with work across storefront architecture, custom interactions, and frontend engineering.</p><nav><a href="/projects">View projects</a> <a href="/contact">Get a free website audit</a></nav><img src="/files/my_profile.png" alt="Deepak Sharma, Shopify and web developer" width="320" /></section></main>`;
-await output("", withBody(metadata(template, { title: homeTitle, description: homeDescription, path: "/" }), homeBody));
+const homeTitle = "Top Freelancer Web Developer to Hire in 2027 | Deepak Sharma";
+const homeDescription = "Hire Deepak Sharma, a fullstack web developer specializing in React, Node.js, Shopify, headless commerce and WordPress. Building high-performance websites and ecommerce experiences.";
+const homeBody = `<main><section><h1>Deepak Sharma, Fullstack Developer &amp; Ecommerce Solutions Specialist</h1><p>Fullstack web development for modern digital products, from frontend interfaces and backend integrations to launch.</p><p>I build web applications and ecommerce experiences with React, Node.js, Shopify, WordPress, and headless technologies. Shopify is one of my specializations within a broader fullstack practice.</p><nav><a href="/projects">Explore web and ecommerce projects</a><a href="/contact">Discuss a project</a></nav><img src="/files/my_profile.png" alt="Deepak Sharma, Fullstack Developer and Ecommerce Specialist" width="320" /></section><section><h2>Fullstack solutions for modern commerce</h2><p>Custom web applications, frontend engineering, backend integrations, and ecommerce storefronts shaped around each project.</p></section></main>`;
+const baseSiteGraph = [
+  { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Deepak Sharma — Fullstack Developer", url: `${SITE_URL}/`, description: "Fullstack web development and ecommerce solutions by Deepak Sharma, including React, Node.js, Shopify, WordPress, and headless commerce.", publisher: { "@id": `${SITE_URL}/#person` } },
+  { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Deepak Sharma", url: SITE_URL, image: PROFILE_IMAGE, description: "Fullstack developer specializing in modern web development, ecommerce solutions, custom storefronts, headless commerce, frontend engineering, and backend integrations.", jobTitle: "Fullstack Developer", knowsAbout: ["Fullstack Development", "Frontend Development", "Backend Development", "React", "Node.js", "Ecommerce Development", "Shopify", "Headless Commerce", "WordPress"], sameAs: ["https://www.linkedin.com/in/deepak-sharma-97954a211", "https://github.com/daphimo"] },
+];
+const siteGraph = (...entities) => ({ "@context": "https://schema.org", "@graph": [...baseSiteGraph, ...entities] });
+const homeSchema = siteGraph({ "@type": "WebPage", "@id": `${SITE_URL}/#home`, url: `${SITE_URL}/`, name: homeTitle, description: "Fullstack web development and ecommerce solutions from frontend experiences to backend integrations." });
+await output("", withBody(metadata(template, { title: homeTitle, description: homeDescription, path: "/", schema: homeSchema }), homeBody));
 record("/");
 
 const projectRows = projects.filter((item) => slugPattern.test(item.slug || ""));
@@ -96,12 +108,16 @@ const projectCards = projectRows.map((item) => {
   const image = safeImage(item.desktop_image || item.image || item.mobile_image);
   return `<article><h2><a href="/projects/${esc(encodeURIComponent(item.slug))}">${esc(item.name)}</a></h2>${paragraph(item.category || item.type || "Selected project")}${image ? `<a href="/projects/${esc(encodeURIComponent(item.slug))}"><img src="${esc(image)}" alt="${esc(item.name)} project preview" loading="lazy" /></a>` : ""}</article>`;
 }).join("");
-const listingDescription = "Explore selected Shopify and web development case studies by Deepak Sharma, including project context, implementation details, and visual work.";
-await output("projects", withBody(metadata(template, { title: "Shopify & Web Development Projects | Deepak Sharma", description: listingDescription, path: "/projects" }), `<main><h1>Shopify and web development projects</h1><p>${esc(listingDescription)}</p><section>${projectCards || "<p>Selected projects will appear here.</p>"}</section></main>`));
+const listingTitle = "Fullstack Web Development & Ecommerce Projects | Deepak Sharma";
+const listingDescription = "Explore web application and ecommerce case studies by Deepak Sharma, including frontend engineering, backend integrations, custom storefronts, Shopify, and headless commerce.";
+const projectsSchema = siteGraph({ "@type": "CollectionPage", "@id": `${SITE_URL}/projects#collection`, url: `${SITE_URL}/projects`, name: listingTitle, description: "Selected web development and ecommerce case studies." });
+await output("projects", withBody(metadata(template, { title: listingTitle, description: listingDescription, path: "/projects", schema: projectsSchema }), `<main><h1>Craft in motion</h1><p>${esc(listingDescription)}</p><h2>Selected web development and ecommerce projects</h2><section>${projectCards || "<p>Selected projects will appear here.</p>"}</section></main>`));
 record("/projects");
 
-const contactDescription = "Request a free website audit from Deepak Sharma for Shopify, headless commerce, and frontend projects.";
-await output("contact", withBody(metadata(template, { title: "Get a Free Website Audit | Deepak Sharma", description: contactDescription, path: "/contact" }), `<main><h1>Let’s find what’s holding your website back.</h1><p>Share your website and what you’d like to improve. Request a free audit for Shopify, headless commerce, or frontend projects.</p><p><a href="mailto:deepakrajeshsharma987654321@gmail.com">Email Deepak Sharma</a></p><p><a href="https://www.linkedin.com/in/deepak-sharma-97954a211/">Connect on LinkedIn</a></p><p><a href="/projects">Review selected projects</a></p></main>`));
+const contactTitle = "Hire Deepak Sharma | Fullstack Web Developer & Ecommerce Specialist";
+const contactDescription = "Discuss a web application or ecommerce project with Deepak Sharma. Fullstack development across React, Node.js, Shopify, WordPress, headless commerce, and API integrations.";
+const contactSchema = siteGraph({ "@type": "Service", "@id": `${SITE_URL}/contact#service`, name: "Fullstack Web Development and Ecommerce Solutions", serviceType: ["Fullstack Web Development", "Ecommerce Development", "Frontend and Backend Integrations"], provider: { "@id": `${SITE_URL}/#person` }, url: `${SITE_URL}/contact` });
+await output("contact", withBody(metadata(template, { title: contactTitle, description: contactDescription, path: "/contact", schema: contactSchema }), `<main><h1>Let's find what's holding your website back.</h1><p>Share your web application or ecommerce project and what you would like to improve. Discuss fullstack development, frontend and backend integrations, Shopify, WordPress, or headless commerce.</p><p><a href="mailto:deepakrajeshsharma987654321@gmail.com">Email Deepak Sharma</a></p><p><a href="https://www.linkedin.com/in/deepak-sharma-97954a211/">Connect on LinkedIn</a></p><p><a href="/projects">Review selected projects</a></p></main>`));
 record("/contact");
 
 for (const project of projectRows) {
@@ -109,34 +125,34 @@ for (const project of projectRows) {
   const name = project.name || project.slug;
   const type = [project.type, project.category, project.subcategory].filter(Boolean).join(" · ") || "Web development";
   const detail = strip(project.solutions || project.problems || project.results || "");
-  const description = truncate(project.seo_description || `${name} is a ${type.toLowerCase()} case study by Deepak Sharma. ${detail || `Explore the project work, implementation, and visual details for ${name}.`}`);
-  const title = project.seo_title || `${name} | ${type} Case Study by Deepak Sharma`;
+  const description = truncate(project.seo_description?.trim() || `${name} is a ${type.toLowerCase()} case study by Deepak Sharma. ${detail || `Explore the project work, implementation, and visual details for ${name}.`}`);
+  const title = project.seo_title?.trim() || `${name} | ${type} Case Study by Deepak Sharma`;
   const image = safeImage(project.desktop_image || project.image || project.mobile_image) || PROFILE_IMAGE;
-  const schema = { "@context": "https://schema.org", "@type": "CreativeWork", name, url: new URL(path, SITE_URL).href, description, image, author: { "@type": "Person", name: "Deepak Sharma", url: SITE_URL } };
+  const schema = siteGraph({ "@type": "CreativeWork", "@id": `${SITE_URL}${path}#case-study`, name, url: new URL(path, SITE_URL).href, description, image, author: { "@id": `${SITE_URL}/#person`, name: "Deepak Sharma" } }, { "@type": "BreadcrumbList", "@id": `${SITE_URL}${path}#breadcrumb`, itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE_URL}/projects` }, { "@type": "ListItem", position: 3, name, item: new URL(path, SITE_URL).href }] });
   const body = `<main><article><p><a href="/projects">All projects</a></p><p>${esc(type)}</p><h1>${esc(name)}</h1>${paragraph(description)}<img src="${esc(image)}" alt="${esc(name)} project preview" /><h2>Project overview</h2>${paragraph(strip(project.problems) || `${name} is a portfolio case study by Deepak Sharma.`)}<h2>Implementation</h2>${paragraph(strip(project.solutions) || `The recorded project type is ${type}.`)}${project.results ? `<h2>Outcome</h2>${paragraph(strip(project.results))}` : ""}<dl><dt>Project type</dt><dd>${esc(type)}</dd>${project.tags?.length ? `<dt>Technologies and tags</dt><dd>${esc(project.tags.join(", "))}</dd>` : ""}</dl><p><a href="/projects">Explore more projects</a></p></article></main>`;
-  await output(path, withBody(metadata(template, { title, description, path, image, socialTitle: project.social_title || title, socialDescription: project.social_description || description, socialImage: safeImage(project.social_image) || image, type: "article", schema }), body));
+  await output(path, withBody(metadata(template, { title, description, path, image, socialTitle: project.social_title?.trim() || title, socialDescription: project.social_description?.trim() || description, socialImage: safeImage(project.social_image) || image, type: "article", schema }), body));
   record(path, project.updated_at);
 }
 
 const publishedBlogs = blogs.filter((item) => item.is_published === true && slugPattern.test(item.slug || ""));
 const blogCards = publishedBlogs.map((item) => `<article>${item.image && safeImage(item.image) ? `<img src="${esc(safeImage(item.image))}" alt="${esc(item.title)}" loading="lazy" />` : ""}<p>${esc(item.category || "Article")}</p><h2><a href="/blogs/${esc(encodeURIComponent(item.slug))}">${esc(item.title)}</a></h2>${paragraph(truncate(item.seo_description || strip(item.content), 240))}</article>`).join("");
 const blogsDescription = publishedBlogs.length
-  ? "Articles by Deepak Sharma about Shopify development, ecommerce, and frontend engineering."
+  ? "Articles by Deepak Sharma about fullstack web development, ecommerce, frontend engineering, Shopify, and headless commerce."
   : "There are no published articles at this time.";
-await output("blogs", withBody(metadata(template, { title: "Articles | Deepak Sharma", description: blogsDescription, path: "/blogs", robots: publishedBlogs.length ? "index, follow" : "noindex, follow" }), `<main><h1>Articles</h1><p>${esc(publishedBlogs.length ? blogsDescription : "There are no published articles at this time.")}</p><section>${blogCards}</section></main>`));
+await output("blogs", withBody(metadata(template, { title: "Web Development & Ecommerce Articles | Deepak Sharma", description: publishedBlogs.length ? "Articles by Deepak Sharma about fullstack web development, ecommerce, React, Node.js, Shopify, WordPress, and headless commerce." : blogsDescription, path: "/blogs", schema: siteGraph({ "@type": "CollectionPage", url: `${SITE_URL}/blogs`, name: "Web Development & Ecommerce Articles | Deepak Sharma", description: blogsDescription }), robots: publishedBlogs.length ? "index, follow" : "noindex, follow" }), `<main><h1>Web development and ecommerce articles</h1><p>${esc(publishedBlogs.length ? blogsDescription : "There are no published articles at this time.")}</p><section>${blogCards}</section></main>`));
 if (publishedBlogs.length) record("/blogs");
 for (const blog of publishedBlogs) {
   const path = `/blogs/${blog.slug}`;
-  const title = blog.seo_title || `${blog.title} | Deepak Sharma`;
-  const description = truncate(blog.seo_description || strip(blog.content) || `Read ${blog.title} by ${blog.author || "Deepak Sharma"}.`);
+  const title = blog.seo_title?.trim() || `${blog.title} | Deepak Sharma`;
+  const description = truncate(blog.seo_description?.trim() || strip(blog.content) || `Read ${blog.title} by ${blog.author || "Deepak Sharma"}.`);
   const image = safeImage(blog.image) || PROFILE_IMAGE;
   const body = `<main><article><p><a href="/blogs">All articles</a></p><p>${esc(blog.category || "Article")}</p><h1>${esc(blog.title)}</h1>${paragraph(description)}${blog.image && safeImage(blog.image) ? `<img src="${esc(safeImage(blog.image))}" alt="${esc(blog.title)}" />` : ""}<div>${paragraph(strip(blog.content) || description)}</div><p>By ${esc(blog.author || "Deepak Sharma")}</p></article></main>`;
-  const schema = { "@context": "https://schema.org", "@type": "BlogPosting", headline: blog.title, description, datePublished: blog.date, ...(blog.updated_at ? { dateModified: blog.updated_at } : {}), image, author: { "@type": "Person", name: blog.author || "Deepak Sharma", url: SITE_URL }, mainEntityOfPage: new URL(path, SITE_URL).href };
-  await output(path, withBody(metadata(template, { title, description, path, image, socialTitle: blog.social_title || title, socialDescription: blog.social_description || description, socialImage: safeImage(blog.social_image) || image, type: "article", schema }), body));
+  const schema = siteGraph({ "@type": "BlogPosting", "@id": `${SITE_URL}${path}#article`, headline: blog.title, description, datePublished: blog.date, ...(blog.updated_at ? { dateModified: blog.updated_at } : {}), image, author: { "@id": `${SITE_URL}/#person`, name: blog.author || "Deepak Sharma" }, mainEntityOfPage: new URL(path, SITE_URL).href }, { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Articles", item: `${SITE_URL}/blogs` }, { "@type": "ListItem", position: 3, name: blog.title, item: new URL(path, SITE_URL).href }] });
+  await output(path, withBody(metadata(template, { title, description, path, image, socialTitle: blog.social_title?.trim() || title, socialDescription: blog.social_description?.trim() || description, socialImage: safeImage(blog.social_image) || image, type: "article", schema }), body));
   record(path, blog.updated_at);
 }
 
-const notFound = metadata(template, { title: "Page Not Found | Deepak Sharma", description: "This page could not be found.", path: "/404", robots: "noindex, follow" }).replace(/<link rel="canonical" href="[^"]*"\s*\/>/i, "");
+const notFound = metadata(template, { title: "Page Not Found | Deepak Sharma", description: "This page could not be found.", path: "/404", schema: false, robots: "noindex, follow" }).replace(/<link rel="canonical" href="[^"]*"\s*\/>/i, "");
 await writeFile(join(DIST, "404.html"), withBody(notFound, "<main><h1>Page not found</h1><p>This page could not be found.</p><p><a href=\"/\">Return to the homepage</a></p></main>"));
 
 const urlEntries = [...sitemap].map(([path, lastmod]) => `  <url><loc>${esc(new URL(path, SITE_URL).href)}</loc>${lastmod ? `<lastmod>${esc(lastmod)}</lastmod>` : ""}</url>`).join("\n");

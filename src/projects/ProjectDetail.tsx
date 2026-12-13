@@ -4,12 +4,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import { FiArrowUpRight, FiExternalLink } from "react-icons/fi";
 import { supabase } from "../lib/supabaseClient";
 import type { Tables } from "../types/database.types";
-import { sanitizeProjectRichContent } from "../lib/rich-content";
+import { sanitizeProjectRichContent, serializeRichContentToText } from "../lib/rich-content";
 import { safeExternalWebUrl, safeImageUrl } from "../lib/portfolio-urls";
 import { EditorialBackLink, EditorialCta, EditorialDetailFrame, EditorialEyebrow } from "../components/EditorialDetailFrame";
 import ProjectMobileShowcase from "./ProjectMobileShowcase";
 import { readProjectMetrics } from "../lib/project-metrics";
-import { PROFILE_IMAGE_URL, SITE_URL, usePageSeo } from "../lib/seo";
+import { PROFILE_IMAGE_URL, SITE_URL, siteStructuredData, usePageSeo } from "../lib/seo";
 
 type Project = Tables<"project">;
 type RelatedProject = Pick<Project, "id" | "name" | "slug" | "image" | "desktop_image" | "mobile_image" | "date" | "category">;
@@ -92,21 +92,20 @@ export default function SupabaseProjectDetail() {
   const canonicalPath = slug ? `/projects/${encodeURIComponent(slug)}` : "/projects";
   const projectType = [project?.type, project?.category, project?.subcategory].filter(Boolean).join(" · ") || "Web development";
   const defaultProjectTitle = project ? `${project.name} | ${projectType} Case Study by Deepak Sharma` : `${slug?.replace(/-/g, " ") || "Selected project"} | Deepak Sharma`;
-  const projectSummary = project?.solutions?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const projectSummary = [project?.solutions, project?.problems, project?.results].map(serializeRichContentToText).find(Boolean);
   const defaultProjectDescription = project ? `${project.name} is a ${projectType.toLowerCase()} case study by Deepak Sharma. ${projectSummary || `Explore the project work and implementation details for ${project.name}.`}`.slice(0, 300) : `Explore ${slug?.replace(/-/g, " ") || "this project"}: project details by Deepak Sharma.`;
   const pageTitle = project?.seo_title?.trim() || defaultProjectTitle;
   const pageDescription = project?.seo_description?.trim() || defaultProjectDescription;
-  const projectStructuredData = useMemo(() => project ? ({
-    "@context": "https://schema.org",
-    "@graph": [
+  const projectStructuredData = useMemo(() => project ? siteStructuredData(
       {
         "@type": "CreativeWork",
+        "@id": `${SITE_URL}${canonicalPath}#case-study`,
         "name": project.name,
         "url": new URL(canonicalPath, SITE_URL).href,
         "description": pageDescription,
         "image": heroImage.startsWith("http") ? heroImage : new URL(heroImage, SITE_URL).href,
         "author": {
-          "@type": "Person",
+          "@id": `${SITE_URL}/#person`,
           "name": "Deepak Sharma",
           "url": SITE_URL,
           "image": PROFILE_IMAGE_URL,
@@ -114,14 +113,14 @@ export default function SupabaseProjectDetail() {
       },
       {
         "@type": "BreadcrumbList",
+        "@id": `${SITE_URL}${canonicalPath}#breadcrumb`,
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
           { "@type": "ListItem", "position": 2, "name": "Projects", "item": `${SITE_URL}/projects` },
           { "@type": "ListItem", "position": 3, "name": project.name, "item": new URL(canonicalPath, SITE_URL).href },
         ],
       },
-    ],
-  }) : undefined, [canonicalPath, heroImage, pageDescription, project]);
+    ) : undefined, [canonicalPath, heroImage, pageDescription, project]);
 
   usePageSeo({
     title: pageTitle,

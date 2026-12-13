@@ -1,11 +1,12 @@
 import VanteHero from "./VanteHero";
-import { usePageSeo } from "@/lib/seo";
+import { SITE_URL, usePageSeo, siteStructuredData } from "@/lib/seo";
 
 export default function ProjectsListingPage() {
   usePageSeo({
-    title: "Shopify & Web Development Projects | Deepak Sharma",
-    description: "Explore real Shopify and web development projects by Deepak Sharma, featuring ecommerce builds, design decisions, and delivered work.",
+    title: "Fullstack Web Development & Ecommerce Projects | Deepak Sharma",
+    description: "Explore web application and ecommerce case studies by Deepak Sharma, including frontend engineering, backend integrations, custom storefronts, Shopify, and headless commerce.",
     path: "/projects",
+    structuredData: siteStructuredData({ "@type": "CollectionPage", "@id": `${SITE_URL}/projects#collection`, url: `${SITE_URL}/projects`, name: "Fullstack Web Development & Ecommerce Projects | Deepak Sharma", description: "Selected web development and ecommerce case studies." }),
   });
 
   return (
