@@ -8,8 +8,9 @@ afterEach(() => cleanup());
 
 describe("Impact category controls", () => {
   it("switches all five categories and exposes pause/resume state", () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: false, media: query, onchange: null, addListener: vi.fn(), removeListener: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn() }));
     render(<ImpactSection isActive={false} />);
-    const categories = ["Conversion", "Performance", "Experience", "Growth", "Engineering"];
+    const categories = ["Performance", "Design & UX", "Development", "Integrations", "SEO"];
 
     for (const category of categories) {
       const button = screen.getByRole("button", { name: category, exact: true });
@@ -17,7 +18,7 @@ describe("Impact category controls", () => {
       expect(button.getAttribute("aria-current")).toBe("true");
     }
 
-    const controls = screen.getByRole("navigation", { name: "Impact categories" });
+    const controls = screen.getByRole("navigation", { name: "Knowledge topics" });
     expect(within(controls).getAllByRole("button")).toHaveLength(5);
 
     const pause = screen.getByRole("button", { name: "Pause automatic category switching" });

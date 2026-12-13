@@ -7,6 +7,7 @@ vi.mock("../src/components/home/HomePage", () => ({ default: () => "homepage-rou
 vi.mock("../src/components/projects/ProjectsListingPage", () => ({ default: () => "projects-listing-route" }));
 vi.mock("../src/projects/ProjectDetail.tsx", () => ({ default: () => "project-detail-route" }));
 vi.mock("../src/components/contact/ContactPage", () => ({ default: () => "contact-route" }));
+vi.mock("../src/components/blogs/BlogsPage", () => ({ default: () => "blog-route" }));
 
 afterEach(() => cleanup());
 
@@ -16,6 +17,8 @@ describe("application route table", () => {
     ["/projects", "projects-listing-route"],
     ["/projects/example", "project-detail-route"],
     ["/contact", "contact-route"],
+    ["/blogs", "blog-route"],
+    ["/blogs/example", "blog-route"],
   ])("maps %s to its existing page", async (path, expected) => {
     render(
       <MemoryRouter initialEntries={[path]}>
@@ -25,7 +28,7 @@ describe("application route table", () => {
     expect(await screen.findByText(expected)).toBeTruthy();
   });
 
-  it.each(["/blogs", "/blogs/example", "/downloads", "/new-updates/projects"])(
+  it.each(["/downloads", "/new-updates/projects"])(
     "shows not found for retired route %s",
     async (path) => {
       render(<MemoryRouter initialEntries={[path]}><AppRouter /></MemoryRouter>);

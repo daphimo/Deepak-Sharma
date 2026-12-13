@@ -7,7 +7,6 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 
 import ScrollToTop from "./assets/components/ScrollToTop";
 import PageLoader from "./assets/components/PageLoader";
-import ScrollProgress from "./components/ScrollProgress/ScrollProgress";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import CursorFollower from "./components/ui/cursor-follower";
 import PortfolioPreloader from "./components/PortfolioPreloader";
@@ -24,13 +23,6 @@ const Root = () => {
   const location = useLocation();
   const isAdminRoute =
     location.pathname.startsWith("/admin") || location.pathname.startsWith("/login");
-  const isApprovedPublicRoute =
-    location.pathname === "/" ||
-    location.pathname === "/projects" ||
-    location.pathname === "/projects/" ||
-    location.pathname === "/contact" ||
-    /^\/projects\/[^/]+\/?$/.test(location.pathname);
-
   useEffect(() => {
     if (isAdminRoute) {
       document.documentElement.classList.remove("dark", "light");
@@ -46,8 +38,7 @@ const Root = () => {
   return (
     <>
       {!isAdminRoute && <PublicHeader />}
-      <CursorFollower />
-      {!isApprovedPublicRoute && <ScrollProgress />}
+      {!isAdminRoute && <CursorFollower />}
       <RouteErrorBoundary resetKey={location.key}>
         <Suspense fallback={<PageLoader />}>
           {isAdminRoute ? <AdminRoutes /> : <AppRouter />}

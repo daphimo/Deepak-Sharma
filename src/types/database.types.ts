@@ -27,6 +27,9 @@ export type Database = {
           reading_time: string
           seo_description: string
           seo_title: string
+          social_description: string | null
+          social_image: string | null
+          social_title: string | null
           slug: string
           status: string
           subcategory: string
@@ -47,6 +50,9 @@ export type Database = {
           reading_time: string
           seo_description: string
           seo_title: string
+          social_description?: string | null
+          social_image?: string | null
+          social_title?: string | null
           slug: string
           status: string
           subcategory: string
@@ -67,6 +73,9 @@ export type Database = {
           reading_time?: string
           seo_description?: string
           seo_title?: string
+          social_description?: string | null
+          social_image?: string | null
+          social_title?: string | null
           slug?: string
           status?: string
           subcategory?: string
@@ -122,6 +131,9 @@ export type Database = {
           results: string | null
           seo_description: string
           seo_title: string
+          social_description: string | null
+          social_image: string | null
+          social_title: string | null
           slug: string
           solutions: string | null
           status: string
@@ -147,6 +159,9 @@ export type Database = {
           results?: string | null
           seo_description: string
           seo_title: string
+          social_description?: string | null
+          social_image?: string | null
+          social_title?: string | null
           slug: string
           solutions?: string | null
           status: string
@@ -172,6 +187,9 @@ export type Database = {
           results?: string | null
           seo_description?: string
           seo_title?: string
+          social_description?: string | null
+          social_image?: string | null
+          social_title?: string | null
           slug?: string
           solutions?: string | null
           status?: string

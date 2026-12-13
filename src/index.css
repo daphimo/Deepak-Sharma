@@ -41,19 +41,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Hide only the document scrollbar; nested scrollable controls remain unchanged. */
-html,
-body {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-  display: none;
-}
+/* Slim brand scrollbar for document and nested scroll regions. */
+* { scrollbar-width: thin; scrollbar-color: #c6ff3d #e9e9e6; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: #e9e9e6; }
+*::-webkit-scrollbar-thumb { background: #c6ff3d; border: 2px solid #e9e9e6; }
+*::-webkit-scrollbar-thumb:hover { background: #a9e51f; }
 
 :root {
   --radius: 0.625rem;
@@ -131,23 +124,6 @@ body::-webkit-scrollbar {
   body {
     @apply bg-background text-foreground;
   }
-}
-
-/* Theme-aware values used by the Tailwind-styled scroll progress control. */
-.scroll-progress-theme {
-  --scroll-accent: 0, 112, 243;
-  --scroll-track: color-mix(in oklch, var(--foreground), transparent 88%);
-  --scroll-surface: color-mix(in oklch, var(--card), transparent 18%);
-  --scroll-border: color-mix(in oklch, var(--foreground), transparent 82%);
-  --scroll-shadow: rgba(0, 112, 243, 0.18);
-}
-
-.dark .scroll-progress-theme {
-  --scroll-accent: 132, 0, 255;
-  --scroll-track: color-mix(in oklch, var(--foreground), transparent 91%);
-  --scroll-surface: color-mix(in oklch, var(--card), transparent 12%);
-  --scroll-border: rgba(132, 0, 255, 0.3);
-  --scroll-shadow: rgba(132, 0, 255, 0.28);
 }
 
 /* Rich text color tokens and syntax block spacing formerly shared by App.css. */
@@ -1094,13 +1070,6 @@ html.light .bg-dark {
 
   margin: 1.25rem 0;
 
-  /* Hide scrollbar */
-  scrollbar-width: none;          /* Firefox */
-  -ms-overflow-style: none;       /* IE / Edge */
-}
-
-.richtext pre::-webkit-scrollbar {
-  display: none;                  /* Chrome / Safari */
 }
 
 .richtext pre code {
@@ -1196,7 +1165,7 @@ html.light .bg-dark {
 .editorial-richtext li + li { margin-top: .55em; }
 .editorial-richtext blockquote { margin: 2rem 0; padding: .5rem 0 .5rem 1.25rem; border-left: 2px solid #c6ff3d; color: rgba(255,255,255,.85); font-size: 1.15em; line-height: 1.65; }
 .editorial-richtext code { border: 1px solid #ffffff18; border-radius: .35rem; background: #ffffff0b; padding: .12rem .35rem; color: #e6f9ae; font-size: .88em; }
-.editorial-richtext pre { max-height: none; overflow: auto; margin: 1.75rem 0; border: 1px solid #ffffff14; border-radius: .8rem; background: #101210 !important; padding: 1.1rem 1.25rem; font-size: .82rem; line-height: 1.7; scrollbar-width: thin; scrollbar-color: #ffffff24 transparent; }
+.editorial-richtext pre { max-height: none; overflow: auto; margin: 1.75rem 0; border: 1px solid #ffffff14; border-radius: .8rem; background: #101210 !important; padding: 1.1rem 1.25rem; font-size: .82rem; line-height: 1.7; scrollbar-width: thin; scrollbar-color: #c6ff3d #252525; }
 .editorial-richtext pre code { border: 0; background: transparent; padding: 0; color: inherit; }
 .editorial-richtext img { width: auto; max-width: 100%; height: auto; margin: 2rem auto; border: 1px solid #ffffff12; border-radius: .85rem; }
 .editorial-richtext table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .9rem; }
@@ -1228,8 +1197,7 @@ html.light .bg-dark {
 .project-feature-connector-olive { stroke: rgba(198,255,61,.25); }
 .project-feature-dot { fill: #c6ff3d; }
 .project-phone-button { position: absolute; z-index: 3; display: block; width: 2px; border: 1px solid #080909; background: linear-gradient(90deg,#666a67,#242725 55%,#090a0a); }
-.project-phone-screen { scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: none; overscroll-behavior-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
-.project-phone-screen::-webkit-scrollbar { display: none; }
+.project-phone-screen { overscroll-behavior-x: none; overscroll-behavior-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
 .project-phone-preview-image { object-fit: contain; -webkit-user-drag: none; user-select: none; }
 .project-phone-button-left-one { top: 16%; left: -3px; height: 38px; border-radius: 3px 0 0 3px; }
 .project-phone-button-left-two { top: 23%; left: -3px; height: 58px; border-radius: 3px 0 0 3px; }
@@ -1301,5 +1269,75 @@ html.has-cursor-follower [contenteditable="true"] { cursor: text !important; }
 .contact-globe-location-label{position:absolute;left:11px;top:-7px;white-space:nowrap;color:#fff;font:600 8px/1 ui-monospace,SFMono-Regular,monospace;letter-spacing:.12em;text-shadow:0 1px 5px #000,0 0 8px #000}
 @keyframes contact-globe-location-pulse{0%{opacity:.9;transform:translate(-50%,-50%) scale(.55)}80%,100%{opacity:0;transform:translate(-50%,-50%) scale(2.7)}}
 .contact-globe-copy :is(h1,h2,p,a,span){text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.72)}
+
+/* Requested flat controls and minimal light admin workspace. */
+button, input, textarea, select, [role="dialog"], [class*="rounded"] { border-radius: 0 !important; }
+.dashboard-shell {
+  --a-bg: #fff;
+  --a-side: #fafaf8;
+  --a-card: #fff;
+  --a-surface: #f4f4f1;
+  --a-border: #e3e3df;
+  --a-blue: #1f2937;
+  --a-text: #171717;
+  --a-sub: #404040;
+  --a-muted: #737373;
+  color-scheme: light;
+  color: var(--a-text);
+  background: var(--a-bg);
+}
+.dashboard-shell .admin-sidebar,
+.dashboard-shell .admin-topbar,
+.dashboard-shell .admin-main,
+.dashboard-shell .admin-profile,
+.dashboard-shell .admin-icon-button,
+.dashboard-shell .admin-login-card,
+.dashboard-shell .admin-loading-card {
+  background: var(--a-card);
+  color: var(--a-text);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.dashboard-shell .admin-sidebar { background: var(--a-side); }
+.dashboard-shell .admin-main { background: #fff; }
+.dashboard-shell .admin-brand-mark,
+.dashboard-shell .admin-avatar { color: #111; background: #c6ff3d; }
+.dashboard-shell .admin-profile strong,
+.dashboard-shell .admin-top-profile strong,
+.dashboard-shell .admin-topbar h1 { color: #171717; }
+.dashboard-shell .admin-nav-item { color: #525252; }
+.dashboard-shell .admin-nav-item:hover,
+.dashboard-shell .admin-nav-item.is-active { color: #171717; background: #eff6e3; box-shadow: inset 3px 0 0 #95c92b; }
+.dashboard-shell .text-black,
+.dashboard-shell .text-gray-800,
+.dashboard-shell .text-gray-900,
+.dashboard-shell .text-white { color: #171717 !important; }
+.dashboard-shell button.text-white { color: #fff !important; }
+.dashboard-shell .text-gray-500,
+.dashboard-shell .text-gray-600,
+.dashboard-shell .text-gray-700 { color: #626262 !important; }
+.dashboard-shell .bg-white,
+.dashboard-shell .bg-gray-50 { background-color: #fff !important; }
+.dashboard-shell .bg-gray-100 { background-color: #f7f7f4 !important; }
+.dashboard-shell .border-gray-100,
+.dashboard-shell .border-gray-200,
+.dashboard-shell .border-gray-300 { border-color: #e3e3df !important; }
+.dashboard-shell input:not([type=checkbox]):not([type=file]),
+.dashboard-shell textarea,
+.dashboard-shell select { color: #171717 !important; background: #fff !important; border-color: #d4d4d0 !important; }
+.dashboard-shell input::placeholder,
+.dashboard-shell textarea::placeholder { color: #737373 !important; }
+.dashboard-shell .shadow,
+.dashboard-shell .shadow-lg,
+.dashboard-shell .shadow-xl,
+.dashboard-shell .shadow-2xl,
+.dashboard-shell .shadow-md,
+.dashboard-shell .shadow-sm { box-shadow: none !important; }
+.dashboard-shell .admin-login { background: #f7f7f4; }
+.dashboard-shell .admin-login-card { border-color: var(--a-border); }
+.dashboard-shell .admin-spinner { border-color: #deded9; border-top-color: #84b51c; }
+.dashboard-shell * { scrollbar-color: #c6ff3d #f0f0ed; }
+.dashboard-shell *::-webkit-scrollbar-track { background: #f0f0ed; }
+.dashboard-shell *::-webkit-scrollbar-thumb { border-color: #f0f0ed; }
 
 

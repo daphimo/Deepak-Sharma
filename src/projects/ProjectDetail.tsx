@@ -90,8 +90,12 @@ export default function SupabaseProjectDetail() {
   const approach = useMemo(() => sanitizeProjectRichContent(project?.solutions), [project?.solutions]);
   const outcome = useMemo(() => sanitizeProjectRichContent(project?.results), [project?.results]);
   const canonicalPath = slug ? `/projects/${encodeURIComponent(slug)}` : "/projects";
-  const pageTitle = project?.seo_title || (project ? `${project.name} | Project by Deepak Sharma` : `${slug?.replace(/-/g, " ") || "Selected project"} | Deepak Sharma`);
-  const pageDescription = project?.seo_description || `Explore ${project?.name || slug?.replace(/-/g, " ") || "this project"}: the project brief, approach, and work delivered by Deepak Sharma across website and ecommerce development.`;
+  const projectType = [project?.type, project?.category, project?.subcategory].filter(Boolean).join(" · ") || "Web development";
+  const defaultProjectTitle = project ? `${project.name} | ${projectType} Case Study by Deepak Sharma` : `${slug?.replace(/-/g, " ") || "Selected project"} | Deepak Sharma`;
+  const projectSummary = project?.solutions?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const defaultProjectDescription = project ? `${project.name} is a ${projectType.toLowerCase()} case study by Deepak Sharma. ${projectSummary || `Explore the project work and implementation details for ${project.name}.`}`.slice(0, 300) : `Explore ${slug?.replace(/-/g, " ") || "this project"}: project details by Deepak Sharma.`;
+  const pageTitle = project?.seo_title?.trim() || defaultProjectTitle;
+  const pageDescription = project?.seo_description?.trim() || defaultProjectDescription;
   const projectStructuredData = useMemo(() => project ? ({
     "@context": "https://schema.org",
     "@graph": [
@@ -124,6 +128,9 @@ export default function SupabaseProjectDetail() {
     description: pageDescription,
     path: canonicalPath,
     image: project ? (heroImage.startsWith("http") ? heroImage : new URL(heroImage, SITE_URL).href) : undefined,
+    socialTitle: project?.social_title || undefined,
+    socialDescription: project?.social_description || undefined,
+    socialImage: safeImageUrl(project?.social_image) || undefined,
     type: project ? "article" : "website",
     structuredData: projectStructuredData,
   });

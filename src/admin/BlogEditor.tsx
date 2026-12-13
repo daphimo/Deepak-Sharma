@@ -13,6 +13,7 @@ import { supabase } from "../lib/supabaseClient";
 import { useRequireAuth } from "./useRequireAuth";
 import { QuillEditor } from "../components/QuillEditor";
 import { SupabaseImageUpload } from "../components/SupabaseImageUpload";
+import { safeImageUrl } from "../lib/portfolio-urls";
 
 export default function BlogEditor() {
   const navigate = useNavigate();
@@ -30,6 +31,9 @@ export default function BlogEditor() {
   const [readingTime, setReadingTime] = useState("");
   const [seoTitle, setSeoTitle] = useState("");
   const [seoDescription, setSeoDescription] = useState("");
+  const [socialImage, setSocialImage] = useState("");
+  const [socialTitle, setSocialTitle] = useState("");
+  const [socialDescription, setSocialDescription] = useState("");
   const [image, setImage] = useState("");
   const [video, setVideo] = useState("");
   const [tags, setTags] = useState<string[]>([]);
@@ -78,6 +82,9 @@ export default function BlogEditor() {
         setReadingTime(data.reading_time || "");
         setSeoTitle(data.seo_title || "");
         setSeoDescription(data.seo_description || "");
+        setSocialImage(data.social_image || "");
+        setSocialTitle(data.social_title || "");
+        setSocialDescription(data.social_description || "");
         setImage(data.image || "");
         setVideo(data.video || "");
         const incomingTags = (data.tags || []) as string[];
@@ -94,6 +101,10 @@ export default function BlogEditor() {
       showPopup("error", "Title, slug, and content are required!");
       return;
     }
+    if (socialImage.trim() && !safeImageUrl(socialImage)) {
+      showPopup("error", "Social image must use a valid HTTP, HTTPS, or same-site URL.");
+      return;
+    }
 
     const payload = {
       title,
@@ -108,6 +119,9 @@ export default function BlogEditor() {
       reading_time: readingTime,
       seo_title: seoTitle,
       seo_description: seoDescription,
+      social_image: socialImage || null,
+      social_title: socialTitle || null,
+      social_description: socialDescription || null,
       image: image || null,
       video: video || null,
       tags: tags && tags.length ? tags : null,
@@ -294,32 +308,24 @@ export default function BlogEditor() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-gray-700 font-medium mb-1">
-              SEO Title
+        <details className="mb-6 border-y border-gray-200 py-3">
+          <summary className="cursor-pointer font-semibold text-gray-800">SEO &amp; Social Sharing</summary>
+          <div className="mt-4 grid gap-4 md:grid-cols-2">
+            <label className="text-sm font-medium text-gray-700">Meta Title <span className="float-right text-gray-500">{seoTitle.length}/70</span>
+              <input type="text" maxLength={70} placeholder={title || "Meta title"} className="mt-1 w-full border border-gray-300 p-3 text-gray-800" value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} />
             </label>
-            <input
-              type="text"
-              placeholder="SEO Title"
-              className="border border-gray-300 rounded-lg p-3 w-full mb-4 text-gray-800"
-              value={seoTitle}
-              onChange={(e) => setSeoTitle(e.target.value)}
-            />
-          </div>
-          <div>
-            <label className="block text-gray-700 font-medium mb-1">
-              SEO Description
+            <label className="text-sm font-medium text-gray-700">Meta Description <span className="float-right text-gray-500">{seoDescription.length}/160</span>
+              <textarea maxLength={160} rows={3} placeholder="Uses the article excerpt when empty" className="mt-1 w-full border border-gray-300 p-3 text-gray-800" value={seoDescription} onChange={(e) => setSeoDescription(e.target.value)} />
             </label>
-            <input
-              type="text"
-              placeholder="SEO Description"
-              className="border border-gray-300 rounded-lg p-3 w-full mb-4 text-gray-800"
-              value={seoDescription}
-              onChange={(e) => setSeoDescription(e.target.value)}
-            />
+            <label className="text-sm font-medium text-gray-700">Social Image Title
+              <input type="text" className="mt-1 w-full border border-gray-300 p-3 text-gray-800" value={socialTitle} onChange={(e) => setSocialTitle(e.target.value)} />
+            </label>
+            <label className="text-sm font-medium text-gray-700">Social Image Description
+              <textarea rows={3} className="mt-1 w-full border border-gray-300 p-3 text-gray-800" value={socialDescription} onChange={(e) => setSocialDescription(e.target.value)} />
+            </label>
+            <SupabaseImageUpload label="Social Sharing Image" value={socialImage} onChange={setSocialImage} className="md:col-span-2" />
           </div>
-        </div>
+        </details>
 
         <SupabaseImageUpload
           label="Cover Image"

@@ -1,114 +1,74 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import emailjs from "@emailjs/browser";
-import { MemoryRouter } from "react-router-dom";
 import { useContactForm } from "../src/hooks/use-contact-form";
-const { maybeSingle } = vi.hoisted(() => ({ maybeSingle: vi.fn() }));
-
-vi.mock("@emailjs/browser", () => ({ default: { sendForm: vi.fn() } }));
-vi.mock("../src/lib/supabaseClient", () => ({
-  supabase: { from: vi.fn(() => ({ select: vi.fn().mockReturnThis(), limit: vi.fn().mockReturnThis(), maybeSingle })) },
-}));
-
-import Contact from "../src/components/contact/ContactPage";
 
 function ContactFormHarness() {
   const { formRef, loading, status, sendEmail } = useContactForm();
-
-  return (
-    <form ref={formRef} onSubmit={sendEmail}>
-      <label>
-        Name
-        <input name="name" required />
-      </label>
-      <label>
-        Email
-        <input name="email" type="email" required />
-      </label>
-      <label>
-        Message
-        <textarea name="message" required />
-      </label>
-      <button type="submit" disabled={loading}>
-        {loading ? "Sending..." : "Send Message"}
-      </button>
-      {status && <p role="status">{status}</p>}
-    </form>
-  );
+  return <form ref={formRef} onSubmit={sendEmail}>
+    <label>Website URL<input name="website_url" type="url" required /></label>
+    <label>Work Email<input name="email" type="email" required /></label>
+    <label>What needs work?<select name="primary_goal" required defaultValue=""><option value="" disabled>Choose a goal</option><option value="speed">Speed</option></select></label>
+    <label>Platform<select name="platform" required defaultValue=""><option value="" disabled>Choose a platform</option><option value="shopify">Shopify</option></select></label>
+    <label>Anything else?<textarea name="message" /></label>
+    <button type="submit" disabled={loading}>{loading ? "Sending Request..." : "Get My Free Audit"}</button>
+    {status && <p role={status.startsWith("Something went wrong") ? "alert" : "status"}>{status}</p>}
+  </form>;
 }
 
 function fillValidForm() {
-  fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Test User" } });
-  fireEvent.change(screen.getByLabelText("Email"), { target: { value: "test@example.invalid" } });
-  fireEvent.change(screen.getByLabelText("Message"), { target: { value: "A mocked test message" } });
+  fireEvent.change(screen.getByLabelText("Website URL"), { target: { value: "https://example.com" } });
+  fireEvent.change(screen.getByLabelText("Work Email"), { target: { value: "test@example.com" } });
+  fireEvent.change(screen.getByLabelText("What needs work?"), { target: { value: "speed" } });
+  fireEvent.change(screen.getByLabelText("Platform"), { target: { value: "shopify" } });
+  fireEvent.change(screen.getByLabelText("Anything else?"), { target: { value: "Please review mobile performance." } });
 }
 
-afterEach(() => { cleanup(); vi.clearAllMocks(); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe("useContactForm", () => {
-  it("exposes programmatically labeled required fields in the original contact form", async () => {
-    maybeSingle.mockResolvedValueOnce({ data: null, error: null });
-    vi.stubGlobal("ResizeObserver", class { observe = vi.fn(); disconnect = vi.fn(); constructor() {} });
-    vi.stubGlobal("IntersectionObserver", class { observe = vi.fn(); disconnect = vi.fn(); unobserve = vi.fn(); constructor() {} });
-    render(<MemoryRouter><Contact /></MemoryRouter>);
-    const name = screen.getByRole("textbox", { name: "Full name" }) as HTMLInputElement;
-    const email = screen.getByRole("textbox", { name: "Email address" }) as HTMLInputElement;
-    const message = screen.getByRole("textbox", { name: "Message" }) as HTMLTextAreaElement;
-    expect(name.required && email.required && message.required).toBe(true);
-    expect(name.closest("form")?.checkValidity()).toBe(false);
-    expect(screen.getByRole("button", { name: "Send message" })).toBeTruthy();
-  });
-
-  it("blocks required and malformed fields through native form validation", () => {
+  it("blocks missing and malformed required fields through native form validation", () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
     render(<ContactFormHarness />);
-    const form = screen.getByRole("button", { name: "Send Message" }).closest("form");
-    expect(form?.checkValidity()).toBe(false);
-
-    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Test User" } });
-    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "not-an-email" } });
-    fireEvent.change(screen.getByLabelText("Message"), { target: { value: "A test message" } });
-    expect(form?.checkValidity()).toBe(false);
-    expect(emailjs.sendForm).not.toHaveBeenCalled();
+    const form = screen.getByRole("button", { name: "Get My Free Audit" }).closest("form")!;
+    expect(form.checkValidity()).toBe(false);
+    fillValidForm();
+    expect(form.checkValidity()).toBe(true);
+    fireEvent.change(screen.getByLabelText("Work Email"), { target: { value: "not-an-email" } });
+    expect(form.checkValidity()).toBe(false);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("guards duplicate sends, exposes loading, and resets fields after success", async () => {
-    let resolveSend: ((value: { status: number; text: string }) => void) | undefined;
-    vi.mocked(emailjs.sendForm).mockImplementationOnce(() => new Promise((resolve) => {
-      resolveSend = resolve;
-    }));
-
+  it("posts the current form fields, blocks duplicate sends, exposes loading, and resets on success", async () => {
+    let resolveRequest: ((value: Response) => void) | undefined;
+    const fetchMock = vi.fn(() => new Promise<Response>((resolve) => { resolveRequest = resolve; }));
+    vi.stubGlobal("fetch", fetchMock);
     render(<ContactFormHarness />);
     fillValidForm();
-    const form = screen.getByRole("button", { name: "Send Message" }).closest("form");
-    if (!form) throw new Error("Contact form was not rendered");
+    const form = screen.getByRole("button", { name: "Get My Free Audit" }).closest("form")!;
 
     fireEvent.submit(form);
-    expect((screen.getByRole("button", { name: "Sending..." }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole("button", { name: "Sending Request..." }) as HTMLButtonElement).disabled).toBe(true);
     fireEvent.submit(form);
-    expect(emailjs.sendForm).toHaveBeenCalledTimes(1);
-    expect(emailjs.sendForm).toHaveBeenCalledWith(
-      "codenimata",
-      "template_lv6gk0n",
-      form,
-      "tJmy4H9Fuf1ebrq7Z",
-    );
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith("/api/contact", expect.objectContaining({ method: "POST", headers: { "Content-Type": "application/json" } }));
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body as string)).toEqual({
+      website_url: "https://example.com", email: "test@example.com", primary_goal: "speed", platform: "shopify", message: "Please review mobile performance.",
+    });
 
-    resolveSend?.({ status: 200, text: "OK" });
-    expect((await screen.findByRole("status")).textContent).toContain("Message sent successfully");
-    expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe("");
-    expect((screen.getByLabelText("Email") as HTMLInputElement).value).toBe("");
-    expect((screen.getByLabelText("Message") as HTMLTextAreaElement).value).toBe("");
-    expect((screen.getByRole("button", { name: "Send Message" }) as HTMLButtonElement).disabled).toBe(false);
+    resolveRequest?.({ ok: true, status: 200, json: async () => ({}), text: async () => "OK" } as Response);
+    expect((await screen.findByRole("status")).textContent).toContain("Your audit request is in");
+    expect((screen.getByLabelText("Website URL") as HTMLInputElement).value).toBe("");
+    expect((screen.getByLabelText("Work Email") as HTMLInputElement).value).toBe("");
+    expect((screen.getByRole("button", { name: "Get My Free Audit" }) as HTMLButtonElement).disabled).toBe(false);
   });
 
-  it("reports EmailJS failure and restores the submit control", async () => {
-    vi.mocked(emailjs.sendForm).mockRejectedValueOnce(new Error("Mock failure"));
-    vi.spyOn(console, "error").mockImplementation(() => {});
+  it("reports API failure and restores the submit control", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 500, json: async () => ({ error: "Server unavailable" }) }));
     render(<ContactFormHarness />);
     fillValidForm();
-    fireEvent.submit(screen.getByRole("button", { name: "Send Message" }).closest("form")!);
-
-    expect((await screen.findByRole("status")).textContent).toContain("Failed to send");
-    expect((screen.getByRole("button", { name: "Send Message" }) as HTMLButtonElement).disabled).toBe(false);
+    fireEvent.submit(screen.getByRole("button", { name: "Get My Free Audit" }).closest("form")!);
+    expect((await screen.findByRole("alert")).textContent).toContain("Something went wrong");
+    expect((screen.getByRole("button", { name: "Get My Free Audit" }) as HTMLButtonElement).disabled).toBe(false);
   });
 });
