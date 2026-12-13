@@ -1,5 +1,4 @@
 import { useRef, useState, type FormEvent } from "react";
-import emailjs from "@emailjs/browser";
 
 export function useContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -17,16 +16,19 @@ export function useContactForm() {
     setStatus("");
 
     try {
-      await emailjs.sendForm(
-        "codenimata",
-        "template_lv6gk0n",
-        form,
-        "tJmy4H9Fuf1ebrq7Z",
-      );
+      const fields = new FormData(form);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(fields.entries())),
+      });
+      if (!response.ok) {
+        const result = await response.json().catch(() => null);
+        throw new Error(result?.error || "Something went wrong. Please try again.");
+      }
       setStatus("Your audit request is in! I'll review your website and get back to you.");
       form.reset();
-    } catch (error) {
-      console.error("EmailJS failed to send the audit request:", error);
+    } catch {
       setStatus("Something went wrong. Please try again.");
     } finally {
       sendingRef.current = false;

@@ -43,6 +43,7 @@ export default function FreeAuditForm({ layout }: FreeAuditFormProps) {
       onSubmit={sendEmail}
       className="w-full min-w-0 rounded-sm border border-white/10 bg-[#10110f]/95 p-2.5 [color-scheme:dark] sm:p-4 lg:p-5"
     >
+      <input name="company_website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[10000px] h-px w-px opacity-0" />
       <div className="mb-2 sm:mb-3">
         <p className="text-[9px] font-medium uppercase leading-3 tracking-[0.18em] text-zinc-400">FREE WEBSITE AUDIT</p>
         <h2 className="mt-1 text-base font-semibold leading-tight tracking-[-0.025em] text-white sm:text-lg">Let&apos;s get your website growing.</h2>
