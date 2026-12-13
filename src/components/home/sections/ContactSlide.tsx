@@ -93,9 +93,9 @@ function ContactSlide() {
         <div className="contact-slide-copy flex flex-col justify-center">
           <p className="mb-2 text-[10px] font-medium tracking-[0.24em] text-[#c4ff32] sm:mb-4">GET A FREE AUDIT</p>
           <h2 className="max-w-[650px] text-[1.7rem] font-semibold leading-[0.98] tracking-[-0.06em] sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl">Let&apos;s find what&apos;s holding your website back.</h2>
-          <p className="contact-slide-intro mt-3 max-w-[570px] text-xs leading-5 text-zinc-300 sm:mt-4 sm:text-sm sm:leading-6">I review Shopify and headless storefronts for conversion, speed, and mobile UX opportunities.</p>
+          <p className="contact-slide-intro mt-3 max-w-[570px] text-xs leading-5 text-zinc-300 sm:mt-4 sm:text-sm sm:leading-6">I build web applications and ecommerce experiences, and review sites for usability, speed, and mobile performance.</p>
           <div className="contact-role-tags mt-3 flex flex-wrap gap-1.5 sm:mt-4">
-            {["Shopify Developer", "Headless Commerce", "Full-Stack Frontend", "Custom Apps"].map((role) => <span key={role} className="rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[9px] tracking-wide text-zinc-300 sm:text-[10px]">{role}</span>)}
+            {["Fullstack Development", "React + Node.js", "Ecommerce", "Shopify + Headless"].map((role) => <span key={role} className="rounded-full border border-white/10 bg-black/30 px-2.5 py-1 text-[9px] tracking-wide text-zinc-300 sm:text-[10px]">{role}</span>)}
           </div>
           <div className="contact-details mt-4 flex flex-col gap-2 text-xs text-zinc-200 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:text-sm" aria-busy={contactLoading}>
             {contactLoading && <p role="status" className="text-zinc-400">Loading contact details…</p>}

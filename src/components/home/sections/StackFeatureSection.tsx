@@ -51,10 +51,10 @@ export default function StackFeatureSection({ isActive = true }: StackFeatureSec
           id="stack-feature-title"
           className="m-0 max-w-[650px] text-[clamp(3.3rem,15vw,5rem)] font-medium leading-[.84] tracking-[-.065em] md:text-[clamp(3.5rem,6vw,7rem)]"
         >
-          Shopify themes and frontend builds.
+          Fullstack interfaces, ecommerce included.
         </h2>
         <p className="mt-6 max-w-[520px] text-base leading-[1.65] text-[#a6a7a0] md:mt-10">
-          Shopify themes, headless storefronts, and custom frontend work, from the first component through production.
+          Modern web applications from React interfaces and Node.js integrations to custom storefronts, Shopify, WordPress, and headless commerce.
         </p>
       </div>
 

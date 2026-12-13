@@ -140,18 +140,18 @@ export default function RobotHeroDemo() {
       </div>
 
       <div className="intro-content absolute z-30">
-        <h1 className="sr-only">Deepak Sharma, Shopify Developer</h1>
+        <h1 className="sr-only">Deepak Sharma, Fullstack Developer &amp; Ecommerce Solutions Specialist</h1>
         <div id="intro-panel" className="intro-panel-window" role="tabpanel" aria-labelledby={`intro-tab-${activeTab}`} tabIndex={0}>
           <div className={`intro-panel-track is-${activeTab} ${reducedMotion ? "motion-reduced" : ""}`}>
             <div className={`intro-content-inner intro-panel-slide ${activeTab === "why-me" ? "is-active" : ""}`} aria-hidden={activeTab !== "why-me"}>
               <div className="intro-why-me-layout">
-                <h2 className="intro-why-me-heading">Storefronts built for real commerce.</h2>
+                <h2 className="intro-why-me-heading">Fullstack solutions for modern commerce.</h2>
                 {/* <ul className="intro-why-me-points" aria-label="How I help brands">
                   <li><strong>Fast</strong><span>Performance-first</span></li>
                   <li><strong>Smart</strong><span>Conversion-focused</span></li>
                   <li><strong>Custom</strong><span>Built for growth</span></li>
                 </ul> */}
-                <p className="intro-why-me-support">Shopify theme and headless development, from first build through launch.</p>
+                <p className="intro-why-me-support">I build complete digital experiences, from frontend interfaces and backend systems to ecommerce platforms and headless storefronts.</p>
                 <div className="flex flex-wrap items-center gap-4">
                   <Link to="/projects" className="intro-why-me-link">View projects</Link>
                   <Link to="/contact" className="text-xs font-medium text-white/75 transition-colors hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Get a free audit</Link>
@@ -160,16 +160,16 @@ export default function RobotHeroDemo() {
             </div>
             <div className={`intro-content-inner intro-panel-slide ${activeTab === "introduction" ? "is-active" : ""}`} aria-hidden={activeTab !== "introduction"}>
               <p className="intro-description max-w-[54ch]">
-                I&apos;m a Shopify developer with 6+ years of experience across ecommerce, frontend, and full-stack development. I build themes and headless storefronts for real client projects.
+                I&apos;m a fullstack developer specializing in modern web applications and ecommerce. I build responsive React experiences, Node.js integrations, and storefronts with Shopify, WordPress, and headless technologies.
               </p>
               <div className="mt-4 flex flex-wrap gap-2" aria-label="Areas of interest">
-                {["SHOPIFY THEMES", "HEADLESS", "REACT", "ECOMMERCE"].map((item) => (
+                {["FULLSTACK", "REACT + NODE.JS", "ECOMMERCE", "SHOPIFY + HEADLESS"].map((item) => (
                   <span key={item} className="intro-tag rounded-full border border-white/12 px-3 py-1.5 text-[9px] uppercase tracking-[.11em]">{item}</span>
                 ))}
               </div>
             </div>
             <div className={`intro-content-inner intro-panel-slide ${activeTab === "beyond" ? "is-active" : ""}`} aria-hidden={activeTab !== "beyond"}>
-              <p className="intro-description max-w-[52ch]">My work covers storefront architecture, theme sections, custom interactions, and the frontend details that make a store easier to use.</p>
+              <p className="intro-description max-w-[52ch]">My work spans frontend engineering, backend integrations, custom web applications, ecommerce development, and storefront architecture. Shopify, headless commerce, and WordPress are specialist tools within that broader practice.</p>
             </div>
           </div>
         </div>

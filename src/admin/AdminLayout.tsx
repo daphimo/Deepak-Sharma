@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { ChevronRight, ExternalLink, FilePenLine, FileText, FolderGit2, LayoutDashboard, LogOut, Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
+import { ChevronRight, ExternalLink, FilePenLine, FileText, FolderGit2, LayoutDashboard, LogOut, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun, X } from "lucide-react";
 import { supabase } from "../lib/supabaseClient";
+import { getAdminTheme, saveAdminTheme, type AdminTheme } from "../lib/admin-theme";
 import { AdminAuthProvider, useRequireAuth } from "./useRequireAuth";
 
 const navItems = [
@@ -18,6 +19,7 @@ export default function AdminLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isMobileNav, setIsMobileNav] = useState(() => window.matchMedia("(max-width: 900px)").matches);
   const [email, setEmail] = useState("Administrator");
+  const [theme, setTheme] = useState<AdminTheme>(getAdminTheme);
   const [logoutError, setLogoutError] = useState<string | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -100,12 +102,17 @@ export default function AdminLayout() {
     }
   };
   useLayoutEffect(() => { mainRef.current?.scrollTo({ top: 0, left: 0, behavior: "auto" }); }, [location.key, location.pathname, location.search]);
+  useLayoutEffect(() => {
+    document.documentElement.dataset.adminTheme = theme;
+    saveAdminTheme(theme);
+    return () => { delete document.documentElement.dataset.adminTheme; };
+  }, [theme]);
 
   if (checkingAuth) return <AdminAuthProvider checking><div className="admin-login dashboard-shell"><div className="admin-loading-card" role="status" aria-live="polite"><span className="admin-spinner" aria-hidden="true" />Checking session</div></div></AdminAuthProvider>;
 
   return (
     <AdminAuthProvider checking={false}>
-    <div className={`dashboard-shell ${collapsed ? "is-collapsed" : ""}`}>
+    <div className={`dashboard-shell ${collapsed ? "is-collapsed" : ""}`} data-admin-theme={theme}>
       {mobileOpen && <button className="admin-backdrop" type="button" aria-hidden="true" tabIndex={-1} onClick={() => setMobileOpen(false)} />}
       <aside
         id="admin-mobile-drawer"
@@ -153,7 +160,13 @@ export default function AdminLayout() {
             <button className="admin-icon-button admin-collapse" onClick={() => setCollapsed((value) => !value)} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!collapsed} aria-controls="admin-mobile-drawer">{collapsed ? <PanelLeftOpen aria-hidden="true" /> : <PanelLeftClose aria-hidden="true" />}</button>
             <div><div className="admin-breadcrumb"><span>Admin</span><ChevronRight /><span>{title}</span></div><h1>{title}</h1></div>
           </div>
-          <div className="admin-top-profile"><div className="admin-avatar">{email.slice(0, 1).toUpperCase()}</div><div><strong>{email.split("@")[0]}</strong><span>Administrator</span></div></div>
+          <div className="admin-top-actions">
+            <div className="admin-theme-switcher" role="group" aria-label="Dashboard theme">
+              <button type="button" onClick={() => setTheme("light")} aria-label="Light mode" aria-pressed={theme === "light"} className="admin-theme-option"><Sun aria-hidden="true" /><span>Light</span></button>
+              <button type="button" onClick={() => setTheme("dark")} aria-label="Dark mode" aria-pressed={theme === "dark"} className="admin-theme-option"><Moon aria-hidden="true" /><span>Dark</span></button>
+            </div>
+            <div className="admin-top-profile"><div className="admin-avatar">{email.slice(0, 1).toUpperCase()}</div><div><strong>{email.split("@")[0]}</strong><span>Administrator</span></div></div>
+          </div>
         </header>
         <main id="admin-scroll" ref={mainRef} className="admin-main"><div className="admin-content"><Outlet /></div></main>
       </section>

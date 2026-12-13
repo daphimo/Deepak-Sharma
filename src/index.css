@@ -1340,4 +1340,199 @@ button, input, textarea, select, [role="dialog"], [class*="rounded"] { border-ra
 .dashboard-shell *::-webkit-scrollbar-track { background: #f0f0ed; }
 .dashboard-shell *::-webkit-scrollbar-thumb { border-color: #f0f0ed; }
 
+/* Admin-only monochrome theme tokens. The document tokens also cover portals. */
+html[data-admin-theme="dark"] {
+  color-scheme: dark;
+  --a-bg: #090909;
+  --a-side: #111111;
+  --a-card: #151515;
+  --a-surface: #1d1d1d;
+  --a-border: #292929;
+  --a-blue: #ffffff;
+  --a-text: #ffffff;
+  --a-sub: #a1a1aa;
+  --a-muted: #71717a;
+  --admin-action-bg: #ffffff;
+  --admin-action-text: #090909;
+  --admin-hover: #222222;
+}
+
+html[data-admin-theme="light"] {
+  color-scheme: light;
+  --a-bg: #ffffff;
+  --a-side: #fafafa;
+  --a-card: #ffffff;
+  --a-surface: #f5f5f5;
+  --a-border: #e5e5e5;
+  --a-blue: #111111;
+  --a-text: #111111;
+  --a-sub: #525252;
+  --a-muted: #737373;
+  --admin-action-bg: #111111;
+  --admin-action-text: #ffffff;
+  --admin-hover: #f0f0f0;
+}
+
+.dashboard-shell {
+  --a-bg: #090909;
+  --a-side: #111111;
+  --a-card: #151515;
+  --a-surface: #1d1d1d;
+  --a-border: #292929;
+  --a-blue: #ffffff;
+  --a-text: #ffffff;
+  --a-sub: #a1a1aa;
+  --a-muted: #71717a;
+  --admin-action-bg: #ffffff;
+  --admin-action-text: #090909;
+  --admin-hover: #222222;
+  color: var(--a-text);
+  background: var(--a-bg);
+  color-scheme: dark;
+}
+
+.dashboard-shell[data-admin-theme="light"] {
+  --a-bg: #ffffff;
+  --a-side: #fafafa;
+  --a-card: #ffffff;
+  --a-surface: #f5f5f5;
+  --a-border: #e5e5e5;
+  --a-blue: #111111;
+  --a-text: #111111;
+  --a-sub: #525252;
+  --a-muted: #737373;
+  --admin-action-bg: #111111;
+  --admin-action-text: #ffffff;
+  --admin-hover: #f0f0f0;
+  color-scheme: light;
+}
+
+.dashboard-shell[data-admin-theme="dark"] { color-scheme: dark; }
+.dashboard-shell .admin-sidebar { background: var(--a-side); border-color: var(--a-border); }
+.dashboard-shell .admin-workspace,
+.dashboard-shell .admin-main,
+.dashboard-shell .admin-topbar { background: var(--a-bg); color: var(--a-text); border-color: var(--a-border); }
+.dashboard-shell .admin-brand-mark,
+.dashboard-shell .admin-avatar { color: var(--admin-action-text); background: var(--admin-action-bg); box-shadow: none; }
+.dashboard-shell .admin-profile,
+.dashboard-shell .admin-login-card,
+.dashboard-shell .admin-loading-card { color: var(--a-text); background: var(--a-card); border-color: var(--a-border); }
+.dashboard-shell .admin-profile strong,
+.dashboard-shell .admin-top-profile strong,
+.dashboard-shell .admin-topbar h1 { color: var(--a-text); }
+.dashboard-shell .admin-nav-item { color: var(--a-sub); }
+.dashboard-shell .admin-nav-item:hover,
+.dashboard-shell .admin-nav-item.is-active { color: var(--a-text); background: var(--admin-hover); border-color: var(--a-border); box-shadow: inset 3px 0 0 var(--a-text); }
+.dashboard-shell .admin-logout:hover { color: var(--a-text); }
+.dashboard-shell .admin-icon-button { color: var(--a-sub); background: var(--a-card); border-color: var(--a-border); }
+.dashboard-shell .admin-icon-button:hover { color: var(--a-text); background: var(--admin-hover); }
+.dashboard-shell .admin-breadcrumb { color: var(--a-muted); }
+.dashboard-shell .admin-theme-switcher { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--a-border); background: var(--a-card); }
+.dashboard-shell .admin-theme-option { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 0; color: var(--a-muted); background: transparent; font-size: 12px; font-weight: 600; cursor: pointer; }
+.dashboard-shell .admin-theme-option svg { width: 14px; height: 14px; }
+.dashboard-shell .admin-theme-option[aria-pressed="true"] { color: var(--admin-action-text); background: var(--admin-action-bg); }
+.admin-top-actions { display: flex; align-items: center; gap: 18px; min-width: 0; }
+
+/* Translate legacy utility colors inside admin screens into the selected palette. */
+.dashboard-shell .text-black,
+.dashboard-shell .text-gray-800,
+.dashboard-shell .text-gray-900,
+.dashboard-shell .text-white { color: var(--a-text) !important; }
+.dashboard-shell button.text-white { color: var(--admin-action-text) !important; }
+.dashboard-shell .text-gray-500,
+.dashboard-shell .text-gray-600,
+.dashboard-shell .text-gray-700,
+.dashboard-shell [class*="text-blue-"],
+.dashboard-shell [class*="text-sky-"],
+.dashboard-shell [class*="text-green-"],
+.dashboard-shell [class*="text-emerald-"],
+.dashboard-shell [class*="text-red-"],
+.dashboard-shell [class*="text-yellow-"],
+.dashboard-shell [class*="text-violet-"],
+.dashboard-shell [class*="text-teal-"] { color: var(--a-sub) !important; }
+.dashboard-shell .bg-white,
+.dashboard-shell .bg-gray-50 { background-color: var(--a-card) !important; }
+.dashboard-shell .bg-gray-100 { background-color: var(--a-surface) !important; }
+.dashboard-shell [class*="bg-blue-"],
+.dashboard-shell [class*="bg-sky-"],
+.dashboard-shell [class*="bg-green-"],
+.dashboard-shell [class*="bg-emerald-"],
+.dashboard-shell [class*="bg-red-"],
+.dashboard-shell [class*="bg-yellow-"],
+.dashboard-shell [class*="bg-violet-"],
+.dashboard-shell [class*="bg-teal-"] { color: var(--a-text) !important; background-color: var(--a-surface) !important; }
+.dashboard-shell [class*="bg-gradient-"] { color: var(--a-text) !important; background-image: none !important; background-color: var(--a-surface) !important; }
+.dashboard-shell [class*="border-blue-"],
+.dashboard-shell [class*="border-sky-"],
+.dashboard-shell [class*="border-green-"],
+.dashboard-shell [class*="border-emerald-"],
+.dashboard-shell [class*="border-red-"],
+.dashboard-shell [class*="border-yellow-"],
+.dashboard-shell [class*="border-violet-"],
+.dashboard-shell .border-gray-100,
+.dashboard-shell .border-gray-200,
+.dashboard-shell .border-gray-300 { border-color: var(--a-border) !important; }
+.dashboard-shell button[class*="bg-blue-"],
+.dashboard-shell button[class*="bg-sky-"],
+.dashboard-shell button[class*="bg-green-"],
+.dashboard-shell button[class*="bg-emerald-"],
+.dashboard-shell button[class*="bg-red-"],
+.dashboard-shell button[class*="bg-yellow-"],
+.dashboard-shell button[class*="bg-violet-"],
+.dashboard-shell button[class*="bg-teal-"] { color: var(--admin-action-text) !important; background: var(--admin-action-bg) !important; border-color: var(--admin-action-bg) !important; }
+.dashboard-shell input:not([type="checkbox"]):not([type="file"]),
+.dashboard-shell textarea,
+.dashboard-shell select { color: var(--a-text) !important; background: var(--a-card) !important; border-color: var(--a-border) !important; }
+.dashboard-shell input::placeholder,
+.dashboard-shell textarea::placeholder { color: var(--a-muted) !important; }
+.dashboard-shell input:focus,
+.dashboard-shell textarea:focus,
+.dashboard-shell select:focus { border-color: var(--a-sub) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--a-text) 16%, transparent) !important; }
+.dashboard-shell button:focus-visible,
+.dashboard-shell a:focus-visible,
+.dashboard-shell input:focus-visible,
+.dashboard-shell textarea:focus-visible,
+.dashboard-shell select:focus-visible { outline: 2px solid var(--a-sub) !important; outline-offset: 2px; }
+.dashboard-shell .shadow,
+.dashboard-shell .shadow-lg,
+.dashboard-shell .shadow-xl,
+.dashboard-shell .shadow-2xl,
+.dashboard-shell .shadow-md,
+.dashboard-shell .shadow-sm { box-shadow: none !important; }
+.dashboard-shell table { color: var(--a-text); }
+.dashboard-shell thead { color: var(--a-muted); background: var(--a-surface) !important; }
+.dashboard-shell tbody tr { border-color: var(--a-border) !important; }
+.dashboard-shell tbody tr:hover { background: var(--admin-hover); }
+.dashboard-shell .premium-quill,
+.dashboard-shell .ql-container,
+.dashboard-shell .ql-editor { color: var(--a-text) !important; background: var(--a-card) !important; }
+.dashboard-shell .ql-toolbar { background: var(--a-surface); border-color: var(--a-border) !important; }
+.dashboard-shell .ql-container { border-color: var(--a-border) !important; }
+.dashboard-shell .ql-snow .ql-stroke { stroke: var(--a-sub); }
+.dashboard-shell .ql-snow .ql-fill { fill: var(--a-sub); }
+.dashboard-shell .ql-snow .ql-picker { color: var(--a-sub); }
+.dashboard-shell .admin-login { background: var(--a-bg); }
+.dashboard-shell .admin-spinner { border-color: var(--a-border); border-top-color: var(--a-text); }
+html[data-admin-theme] [role="dialog"],
+html[data-admin-theme] [data-radix-popper-content-wrapper],
+html[data-admin-theme] [data-sonner-toast] { color: var(--a-text); color-scheme: inherit; }
+html[data-admin-theme="dark"] .dashboard-shell *,
+.dashboard-shell[data-admin-theme="dark"] * { scrollbar-color: #666666 #202020; }
+html[data-admin-theme="dark"] .dashboard-shell *::-webkit-scrollbar-track,
+.dashboard-shell[data-admin-theme="dark"] *::-webkit-scrollbar-track { background: #202020; }
+html[data-admin-theme="dark"] .dashboard-shell *::-webkit-scrollbar-thumb,
+.dashboard-shell[data-admin-theme="dark"] *::-webkit-scrollbar-thumb { border-color: #202020; background: #666666; }
+html[data-admin-theme="light"] .dashboard-shell *,
+.dashboard-shell[data-admin-theme="light"] * { scrollbar-color: #737373 #eeeeee; }
+html[data-admin-theme="light"] .dashboard-shell *::-webkit-scrollbar-track,
+.dashboard-shell[data-admin-theme="light"] *::-webkit-scrollbar-track { background: #eeeeee; }
+html[data-admin-theme="light"] .dashboard-shell *::-webkit-scrollbar-thumb,
+.dashboard-shell[data-admin-theme="light"] *::-webkit-scrollbar-thumb { border-color: #eeeeee; background: #737373; }
+
+@media (max-width: 640px) {
+  .admin-top-actions { gap: 8px; }
+  .dashboard-shell .admin-theme-option { width: 34px; padding: 0; }
+  .dashboard-shell .admin-theme-option span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
 

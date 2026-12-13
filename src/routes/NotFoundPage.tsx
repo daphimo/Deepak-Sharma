@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { usePageSeo } from "../lib/seo";
+import { SITE_URL, siteStructuredData, usePageSeo } from "../lib/seo";
 
 export default function NotFoundPage() {
   usePageSeo({
@@ -7,6 +7,7 @@ export default function NotFoundPage() {
     description: "This page could not be found. Return to Deepak Sharma’s portfolio, explore selected projects, or get in touch.",
     path: window.location.pathname,
     robots: "noindex, follow",
+    structuredData: siteStructuredData({ "@type": "WebPage", "@id": `${SITE_URL}${window.location.pathname}#not-found`, name: "Page Not Found | Deepak Sharma", url: `${SITE_URL}${window.location.pathname}`, description: "This page could not be found." }),
   });
 
   return (

@@ -20,7 +20,7 @@ export default defineConfig({
         name: "Deepak Sharma Portfolio",
         short_name: "DeepakSharma",
         description:
-          "Deepak Sharma is a skilled Shopify and web developer creating modern, responsive, and high-performing websites. Check out my portfolio and projects.",
+          "Deepak Sharma is a fullstack developer building modern web applications and ecommerce solutions with React, Node.js, Shopify, WordPress, and headless technologies.",
         theme_color: "#000000",
         background_color: "#ffffff",
         display: "standalone",
@@ -40,8 +40,7 @@ export default defineConfig({
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        // HTML must come from the network on every navigation. Hashed bundles
-        // remain precached, while runtime caching provides an offline fallback.
+        // Navigation HTML is deliberately not cached so prerendered pages stay current.
         globIgnores: [
           "**/index.html",
           "**/GlobeBackgroundDesktop-*.js",
@@ -51,17 +50,6 @@ export default defineConfig({
         ],
         navigateFallback: null,
         runtimeCaching: [
-          {
-            urlPattern: ({ request }) => request.mode === "navigate",
-            handler: "NetworkFirst",
-            options: {
-              cacheName: "document-cache-v1",
-              expiration: {
-                maxEntries: 30,
-                maxAgeSeconds: 7 * 24 * 60 * 60,
-              },
-            },
-          },
           {
             urlPattern: /^https:\/\/api\.codenirmata\.com\/.*$/,
             handler: "NetworkFirst",
@@ -110,6 +98,7 @@ export default defineConfig({
     restoreMocks: true,
   },
   build: {
+    emptyOutDir: true,
     rollupOptions: {
       output: {
         manualChunks: {
