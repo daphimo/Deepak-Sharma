@@ -10,6 +10,7 @@ const HomePage = lazy(() => import("../components/home/HomePage"));
 const ProjectsListingPage = lazy(() => import("../components/projects/ProjectsListingPage"));
 const ContactPage = lazy(() => import("../components/contact/ContactPage"));
 const SupabaseProjectDetail = lazy(() => import("../projects/ProjectDetail.tsx"));
+const BlogsPage = lazy(() => import("../components/blogs/BlogsPage"));
 // Admin routes are handled separately in AdminRoutes
 
 const AppRouter = () => {
@@ -20,6 +21,8 @@ const AppRouter = () => {
         <Route path="/" element={<HomePage />} />
         <Route path="/projects" element={<InitialPageReady><ProjectsListingPage /></InitialPageReady>} />
         <Route path="/contact" element={<InitialPageReady><ContactPage /></InitialPageReady>} />
+        <Route path="/blogs" element={<BlogsPage />} />
+        <Route path="/blogs/:slug" element={<BlogsPage />} />
 
         {/* Project detail */}
         <Route path="/projects/:slug" element={<InitialPageReady><SupabaseProjectDetail /></InitialPageReady>} />

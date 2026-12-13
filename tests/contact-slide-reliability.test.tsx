@@ -25,7 +25,9 @@ describe("contact slide contact details request", () => {
     mocks.maybeSingle.mockResolvedValueOnce({ data: null, error: new Error("backend unavailable") });
     render(<ContactSlide />);
     expect(await screen.findByRole("alert")).toBeTruthy();
-    expect(screen.getByRole("textbox", { name: "Name" })).toBeTruthy();
+    expect(screen.getByRole("textbox", { name: "Website URL" })).toBeTruthy();
+    expect(screen.getByRole("textbox", { name: "Work Email" })).toBeTruthy();
+    expect(screen.getByRole("combobox", { name: "What needs work?" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "LinkedIn" })).toBeTruthy();
   });
 
@@ -47,22 +49,23 @@ describe("contact slide contact details request", () => {
 
   it("labels every required field and announces form submission outcomes", () => {
     render(<ContactSlide />);
-    const name = screen.getByRole("textbox", { name: "Name" }) as HTMLInputElement;
-    const email = screen.getByRole("textbox", { name: "Email" }) as HTMLInputElement;
-    const message = screen.getByRole("textbox", { name: "Message" }) as HTMLTextAreaElement;
-    expect(name.required && email.required && message.required).toBe(true);
-    expect(name.closest("form")?.checkValidity()).toBe(false);
+    const website = screen.getByRole("textbox", { name: "Website URL" }) as HTMLInputElement;
+    const email = screen.getByRole("textbox", { name: "Work Email" }) as HTMLInputElement;
+    const goal = screen.getByRole("combobox", { name: "What needs work?" }) as HTMLSelectElement;
+    const platform = screen.getByRole("combobox", { name: "Platform" }) as HTMLSelectElement;
+    expect(website.required && email.required && goal.required && platform.required).toBe(true);
+    expect(website.closest("form")?.checkValidity()).toBe(false);
 
     cleanup();
     mocks.form.loading = true;
     render(<ContactSlide />);
-    expect(screen.getByText("Sending message…")).toBeTruthy();
-    expect((screen.getByRole("button", { name: "Sending..." }) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.getAllByText("Sending Request...")).toHaveLength(2);
+    expect((screen.getByRole("button", { name: "Sending Request..." }) as HTMLButtonElement).disabled).toBe(true);
 
     cleanup();
     mocks.form.loading = false;
-    mocks.form.status = "Failed to send. Please try again.";
+    mocks.form.status = "Something went wrong. Please try again.";
     render(<ContactSlide />);
-    expect(screen.getByRole("alert").textContent).toContain("Failed to send");
+    expect(screen.getByRole("alert").textContent).toContain("Something went wrong");
   });
 });

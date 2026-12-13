@@ -29,7 +29,8 @@ const Root = () => {
     location.pathname === "/projects" ||
     location.pathname === "/projects/" ||
     location.pathname === "/contact" ||
-    /^\/projects\/[^/]+\/?$/.test(location.pathname);
+    location.pathname === "/blogs" ||
+    /^\/(projects|blogs)\/[^/]+\/?$/.test(location.pathname);
 
   useEffect(() => {
     if (isAdminRoute) {
