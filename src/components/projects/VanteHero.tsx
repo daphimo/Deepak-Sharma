@@ -125,7 +125,7 @@ export default function VanteHero() {
         {status === 'loading' && <p className="vante-gallery-status" role="status">LOADING PROJECTS</p>}
         {status === 'error' && <p className="vante-gallery-status" role="status">PROJECTS UNAVAILABLE</p>}
         {status === 'empty' && <p className="vante-gallery-status" role="status">NO PROJECTS AVAILABLE</p>}
-        {status === 'ready' && <div className="mx-auto grid w-full max-w-[1000px] grid-cols-3 gap-[clamp(18px,2.1vw,30px)] [@media(max-width:760px)]:grid-cols-2 [@media(max-width:760px)]:gap-4 [@media(max-width:520px)]:grid-cols-1">
+        {status === 'ready' && <div className="vante-project-grid mx-auto grid w-full max-w-[1000px] grid-cols-3 gap-[clamp(18px,2.1vw,30px)] [@media(max-width:760px)]:grid-cols-2 [@media(max-width:760px)]:gap-4 [@media(max-width:520px)]:grid-cols-1">
           {projects.map((project, index) => (
             <Link className="vante-project-card" to={project.href} key={project.id} style={{ '--card-index': index } as CSSProperties}>
               <img className="block w-full aspect-[1.62] object-cover bg-[#080808]" src={project.image} alt={project.title} loading={index < 6 ? 'eager' : 'lazy'} />

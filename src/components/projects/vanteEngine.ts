@@ -65,7 +65,7 @@ const at = (s, op, ot) => {
 };
 
 /* ---------- cards ---------- */
-const CARD_W = 2.1, CARD_H = 1.32, GAP = .03, STEP = CARD_W + GAP, NX = 28, NY = 3;
+const CARD_W = 2.1, CARD_H = 1.32, GAP = .03, CARD_SCALE = typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 520px)').matches ? 2.25 : 1, STEP = CARD_W + GAP, NX = 28, NY = 3;
 const STRIP_COUNT = Math.min(8, projects.length);
 const vs = `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
 const fs = `uniform sampler2D map;uniform vec2 cover;uniform float aspect,ready,radius;varying vec2 vUv;
@@ -89,7 +89,7 @@ const cards: VanteCard[] = projects.map(({title, image}, i) => {
   const geo = new THREE.PlaneGeometry(1, 1, NX, NY);
   const mat = new THREE.ShaderMaterial({vertexShader:vs, fragmentShader:fs, transparent:true, side:THREE.DoubleSide,
     uniforms:{map:{value:tex}, cover:{value:new THREE.Vector2(1, 1)}, aspect:{value:CARD_W / CARD_H}, ready:{value:0}, radius:{value:.018}}});
-  const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; scene.add(mesh);
+  const mesh = new THREE.Mesh(geo, mat); mesh.scale.setScalar(CARD_SCALE); mesh.frustumCulled = false; scene.add(mesh);
   const c: VanteCard = {i, title, tex, geo, mat, mesh, rect:null};
   return c;
 });
@@ -99,7 +99,9 @@ let W = 1, H = 1, asp = 1;
 function resize() {
   H = stage.clientHeight || window.innerHeight; W = root.clientWidth; asp = W / H;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false);
-  camera.aspect = asp; camera.fov = asp < 16 / 9 ? Math.atan(.561 / asp) * 360 / Math.PI : FOV; camera.updateProjectionMatrix();
+  camera.aspect = asp; camera.fov = asp < 16 / 9 ? Math.atan(.561 / asp) * 360 / Math.PI : FOV;
+  camera.zoom = typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 520px)').matches ? 1.75 : 1;
+  camera.updateProjectionMatrix();
 
   const introHeight = H * (1 + 8 * .86);
   $('track').style.height = `${introHeight}px`;

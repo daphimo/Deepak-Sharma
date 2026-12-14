@@ -42,7 +42,16 @@ export default function VerticalShowcase() {
   const swiperRef = useRef(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const [preloaderComplete, setPreloaderComplete] = useState(false)
+  const [mobileViewport, setMobileViewport] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 760px)').matches)
   const reduceMotion = useReducedMotion()
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return undefined
+    const media = window.matchMedia('(max-width: 760px)')
+    const update = () => setMobileViewport(media.matches)
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
 
   useEffect(() => subscribeToPortfolioPreloaderComplete(() => setPreloaderComplete(true)), [])
 
@@ -62,9 +71,9 @@ export default function VerticalShowcase() {
 
   useEffect(() => {
     const previous = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    if (!mobileViewport) document.body.style.overflow = 'hidden'
     return () => { document.body.style.overflow = previous }
-  }, [])
+  }, [mobileViewport])
 
   return (
     <main className={`relative isolate h-dvh min-h-svh w-full overflow-hidden bg-[#0b0c0b]${preloaderComplete ? ' is-opening-complete' : ''}`}>
@@ -78,7 +87,10 @@ export default function VerticalShowcase() {
         className="relative z-10 h-full w-full overflow-hidden bg-transparent"
         direction="vertical"
         slidesPerView={1}
-        allowTouchMove={false}
+        allowTouchMove={mobileViewport}
+        touchStartPreventDefault={false}
+        touchAngle={45}
+        threshold={6}
         speed={reduceMotion ? 0 : 850}
         modules={[Mousewheel, Keyboard]}
         mousewheel={{ forceToAxis: true, releaseOnEdges: false, thresholdDelta: 18, thresholdTime: 450 }}

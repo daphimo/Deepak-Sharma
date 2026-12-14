@@ -721,7 +721,7 @@ export default function ContactWithGlobe() {
   }, []);
 
   return (
-    <main className="relative h-dvh overflow-hidden bg-[#0b0c0b] text-white [color-scheme:dark]">
+    <main className="relative min-h-dvh overflow-visible bg-[#0b0c0b] text-white [color-scheme:dark] md:h-dvh md:overflow-hidden">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <motion.svg className="absolute left-[7%] top-[22%] size-8 text-white/20" viewBox="0 0 32 32" fill="none" animate={{ y: [0, -9, 0], rotate: [0, 8, 0], opacity: [0.24, 0.48, 0.24] }} transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}><circle cx="16" cy="16" r="9" stroke="currentColor" /></motion.svg>
         <motion.svg className="absolute right-[10%] top-[16%] size-7 text-[#C6FF3D]/50" viewBox="0 0 28 28" fill="none" animate={{ y: [0, 8, 0], rotate: [0, -12, 0], opacity: [0.2, 0.5, 0.2] }} transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }}><path d="M14 4v20M4 14h20" stroke="currentColor" strokeWidth=".8" /></motion.svg>
@@ -730,7 +730,7 @@ export default function ContactWithGlobe() {
         <motion.span className="absolute bottom-[14%] right-[23%] size-1 rounded-full bg-white/40" animate={{ y: [0, 6, 0], opacity: [0.2, 0.55, 0.2] }} transition={{ duration: 17, repeat: Infinity, ease: "easeInOut" }} />
       </div>
 
-      <section className="relative z-10 mx-auto grid h-full min-h-0 w-full max-w-6xl grid-cols-1 content-start items-center gap-2 px-4 pb-2 pt-12 sm:content-center sm:gap-7 sm:px-8 sm:pb-10 sm:pt-20 lg:grid-cols-[45fr_55fr] lg:gap-10 lg:py-8">
+      <section className="relative z-10 mx-auto grid min-h-dvh h-auto w-full max-w-6xl grid-cols-1 content-start items-center gap-2 px-4 pb-6 pt-16 sm:content-center sm:gap-7 sm:px-8 sm:pb-10 sm:pt-20 md:h-full md:min-h-0 md:pb-10 lg:grid-cols-[45fr_55fr] lg:gap-10 lg:py-8">
           <motion.div initial={{ opacity: 0, x: -14 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.85, delay: 0.1, ease: smoothEase }} className="relative flex min-h-0 min-w-0 flex-col justify-center gap-3 sm:min-h-[450px] sm:gap-4 lg:min-h-[456px]">
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 z-0 h-[42%] overflow-hidden">
               <GlobeWireframe className="absolute left-1/2 top-0 aspect-square w-[min(32rem,110vw)] max-w-none -translate-x-1/2" variant="wireframesolid" autoRotate autoRotateSpeed={0.45} initialRotation={[-72.83, 0]} strokeColor="rgba(238,238,238,.88)" graticuleColor="rgba(230,230,230,.24)" sphereOutlineColor="rgba(235,235,235,.9)" strokeWidth={0.68} graticuleOpacity={0.08} showGraticule={false} globeOpacity={0.82} locationMarker={suratMarker} />
