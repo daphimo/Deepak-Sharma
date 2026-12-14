@@ -1,60 +1,51 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import TechText from "@/components/TechText";
 import { RobotHero } from "./RobotHero";
-import { markInitialPageReady, subscribeToPortfolioPreloaderComplete } from "../../../lib/portfolio-preloader-lifecycle";
+import { logHomepageStartupDiagnostic, markInitialPageReady } from "@/lib/portfolio-preloader-lifecycle";
 
 type IntroTab = "why-me" | "introduction" | "beyond";
 
 export default function RobotHeroDemo() {
   const [activeTab, setActiveTab] = useState<IntroTab>("why-me");
-  const [openingComplete, setOpeningComplete] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
-  const readiness = useRef({ layout: false, fonts: !document.fonts, scene: false, signaled: false });
+  const readinessSignaled = useRef(false);
   const reducedMotion = useReducedMotion();
 
-  const signalReadyWhenComplete = () => {
-    const status = readiness.current;
-    if (status.signaled || !status.layout || !status.fonts || !status.scene) return;
-    status.signaled = true;
+  const signalHeroContentReady = () => {
+    if (readinessSignaled.current) return;
+    readinessSignaled.current = true;
+    logHomepageStartupDiagnostic("hero layout ready");
     markInitialPageReady();
   };
 
   useLayoutEffect(() => {
-    const rect = heroRef.current?.getBoundingClientRect();
-    readiness.current.layout = Boolean(rect && rect.width > 0 && rect.height > 0);
-    signalReadyWhenComplete();
-  }, []);
+    const hero = heroRef.current;
+    if (!hero) return;
+    logHomepageStartupDiagnostic("hero DOM mounted");
 
-  useEffect(() => {
-    let active = true;
-    if (!document.fonts) {
-      readiness.current.fonts = true;
-      signalReadyWhenComplete();
-    } else {
-      void document.fonts.ready.then(() => {
-        if (!active) return;
-        readiness.current.fonts = true;
-        signalReadyWhenComplete();
-      });
-    }
-    const unsubscribe = subscribeToPortfolioPreloaderComplete(() => setOpeningComplete(true));
-    return () => {
-      active = false;
-      unsubscribe();
+    const checkLayout = () => {
+      const rect = hero.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        signalHeroContentReady();
+        observer.disconnect();
+      }
     };
+    const observer = new ResizeObserver(checkLayout);
+    observer.observe(hero);
+    checkLayout();
+    return () => observer.disconnect();
   }, []);
 
   const handleSceneReady = () => {
-    readiness.current.scene = true;
+    logHomepageStartupDiagnostic("robot scene first frame ready");
     setSceneReady(true);
-    signalReadyWhenComplete();
   };
 
   return (
-    <section ref={heroRef} className={`intro-slide relative isolate h-full min-h-0 w-full overflow-hidden bg-[#0b0c0b] text-[#f1efe8]${openingComplete ? " is-opening-complete" : ""}`}>
+    <section ref={heroRef} className="intro-slide relative isolate h-full min-h-0 w-full overflow-hidden bg-[#0b0c0b] text-[#f1efe8]">
       <Link to="/" aria-label="Deepak Sharma, Introduction" className="intro-name-wrap absolute inset-x-0 top-[clamp(28px,7vh,76px)] z-0 block px-4 sm:px-8">
         <div className="intro-name mx-auto max-w-[96vw] text-[#f1efe8]">
           <div className="intro-name-desktop">
@@ -66,7 +57,7 @@ export default function RobotHeroDemo() {
             dashLength={4}
             dashGap={2}
             specks={15}
-            intro={openingComplete ? "assemble" : "none"}
+            intro="assemble"
             introDuration={2}
             clickKick
             guides={false}
@@ -98,7 +89,7 @@ export default function RobotHeroDemo() {
                 dashLength={4}
                 dashGap={2}
                 specks={15}
-                intro={openingComplete ? "assemble" : "none"}
+                intro="assemble"
                 introDuration={2}
                 clickKick
                 guides={false}
@@ -135,7 +126,8 @@ export default function RobotHeroDemo() {
           blinkCycle={3.4}
           metalness={0.04}
           onSceneReady={handleSceneReady}
-          showSceneFallback={openingComplete && !sceneReady}
+          sceneReady={sceneReady}
+          showSceneFallback
         />
       </div>
 

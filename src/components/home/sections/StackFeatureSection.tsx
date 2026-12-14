@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { Code2 } from "lucide-react";
 import { technologies } from "@/assets/components/technologies.data";
@@ -9,7 +9,29 @@ type StackFeatureSectionProps = { isActive?: boolean };
 export default function StackFeatureSection({ isActive = true }: StackFeatureSectionProps) {
   const [activeTechnology, setActiveTechnology] = useState<string | null>(null);
   const [showCoreMessage, setShowCoreMessage] = useState(false);
+  const [isMobileLayout, setIsMobileLayout] = useState(false);
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 760px)");
+    const updateLayout = () => setIsMobileLayout(mediaQuery.matches);
+    updateLayout();
+    mediaQuery.addEventListener("change", updateLayout);
+    return () => mediaQuery.removeEventListener("change", updateLayout);
+  }, []);
+
   const orbitGroups = useMemo(() => {
+    if (isMobileLayout) {
+      const mobileRings = [[], [], []] as (typeof technologies)[number][][];
+      technologies.forEach((technology, index) => {
+        const ringIndex = index < 8 ? 0 : 1 + ((index - 8) % 2);
+        mobileRings[ringIndex].push(technology);
+      });
+      return mobileRings.map((items, index) => ({
+        categories: [...new Set(items.map(({ category }) => category))],
+        diameter: [35, 63, 88][index],
+        items,
+      }));
+    }
+
     const categories = [...new Set(technologies.map(({ category }) => category))];
     const categoryGroups = categories.map((category) => ({
       category,
@@ -39,7 +61,7 @@ export default function StackFeatureSection({ isActive = true }: StackFeatureSec
       });
 
     return rings;
-  }, []);
+  }, [isMobileLayout]);
 
   return (
     <section
@@ -80,6 +102,7 @@ export default function StackFeatureSection({ isActive = true }: StackFeatureSec
                 className="technology-orbit-placement"
                 style={{
                   "--orbit-diameter": `${(100 * diameter) / 54}%`,
+                  "--orbit-mobile-diameter": `${diameter}%`,
                   "--orbit-speed": `${speed}s`,
                   "--orbit-direction": direction,
                 } as CSSProperties}

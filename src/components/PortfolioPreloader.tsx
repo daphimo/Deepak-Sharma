@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type TransitionEvent } from "react";
 import { createPortal } from "react-dom";
 import { PRELOADER_CONFIG } from "@/config/preloader.config";
-import { markInitialPageReady, notifyPortfolioPreloaderComplete, subscribeToInitialPageReady } from "@/lib/portfolio-preloader-lifecycle";
+import { logHomepageStartupDiagnostic, markInitialPageReady, notifyPortfolioPreloaderComplete, subscribeToInitialPageReady } from "@/lib/portfolio-preloader-lifecycle";
 import "./PortfolioPreloader.css";
 
 /** Signals once, after the first resolved public or admin route has committed. */
@@ -22,6 +22,7 @@ export default function PortfolioPreloader({ onComplete }: { onComplete?: () => 
   const [phase, setPhase] = useState<PreloaderPhase>("waiting");
 
   useEffect(() => {
+    logHomepageStartupDiagnostic("preloader mounted");
     const appRoot = document.getElementById("root");
     const previousHtmlOverflow = document.documentElement.style.overflow;
     const previousBodyOverflow = document.body.style.overflow;
@@ -43,6 +44,7 @@ export default function PortfolioPreloader({ onComplete }: { onComplete?: () => 
     const finish = () => {
       if (exitStarted) return;
       exitStarted = true;
+      logHomepageStartupDiagnostic("preloader exit started");
       setPhase("exiting");
     };
 
@@ -62,13 +64,21 @@ export default function PortfolioPreloader({ onComplete }: { onComplete?: () => 
     };
 
     const unsubscribe = subscribeToInitialPageReady(markReady);
+    const minimumDurationTimer = setTimeout(
+      () => logHomepageStartupDiagnostic("preloader minimum duration elapsed"),
+      PRELOADER_CONFIG.minimumDisplayDuration,
+    );
     // This is a failure fallback (for example, WebGL unavailable), not a
     // competing completion timer. Normal completion still waits for readiness.
-    const maximumWaitTimer = setTimeout(markReady, PRELOADER_CONFIG.maximumReadinessWaitDuration);
+    const maximumWaitTimer = setTimeout(() => {
+      logHomepageStartupDiagnostic("preloader readiness safety timeout");
+      markReady();
+    }, PRELOADER_CONFIG.maximumReadinessWaitDuration);
 
     return () => {
       unsubscribe();
       clearTimeout(minimumTimer);
+      clearTimeout(minimumDurationTimer);
       if (maximumWaitTimer) clearTimeout(maximumWaitTimer);
       restoreInteraction.current();
     };
@@ -76,6 +86,7 @@ export default function PortfolioPreloader({ onComplete }: { onComplete?: () => 
 
   useEffect(() => {
     if (phase === "done") {
+      logHomepageStartupDiagnostic("preloader removed");
       restoreInteraction.current();
       notifyPortfolioPreloaderComplete();
       onComplete?.();
