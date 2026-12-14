@@ -172,6 +172,7 @@ const TechText = ({
     const scratch = document.createElement('canvas');
     const scratchCtx = scratch.getContext('2d');
     if (!container || !canvas || !ctx || !scratchCtx) return undefined;
+    const heroOpeningGate = container.closest('.intro-slide')?.closest('main');
 
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
     let width = 1;
@@ -784,7 +785,8 @@ const TechText = ({
         introKind = s.intro;
         introClock = 0;
       }
-      const introOn = introKind !== 'none' && !reducedMotion && glyphs.length > 0;
+      const heroOpeningComplete = !heroOpeningGate || heroOpeningGate.classList.contains('is-opening-complete');
+      const introOn = introKind !== 'none' && heroOpeningComplete && !reducedMotion && glyphs.length > 0;
       if (introOn && fontsReady) introClock += dt;
       const progress = introOn ? clamp01((introClock - INTRO_DELAY) / Math.max(0.3, s.introDuration)) : 1;
       introducing = introOn && progress < 1;
@@ -1046,7 +1048,7 @@ const TechText = ({
     });
     intersectionObserver.observe(container);
     const themeObserver = new MutationObserver(wake);
-    for (const node of [document.documentElement, document.body]) {
+    for (const node of [document.documentElement, document.body, heroOpeningGate]) {
       if (node) themeObserver.observe(node, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] });
     }
     const schemeQuery = window.matchMedia?.('(prefers-color-scheme: dark)');

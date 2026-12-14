@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { BookOpen, BriefcaseBusiness, Code2, House, Mail } from 'lucide-react'
 import { useReducedMotion } from 'framer-motion'
 import RouteErrorBoundary from '../RouteErrorBoundary'
-import { subscribeToPortfolioPreloaderComplete } from '../../lib/portfolio-preloader-lifecycle'
+import { subscribeToPortfolioPreloaderComplete } from '@/lib/portfolio-preloader-lifecycle'
 import { Keyboard, Mousewheel } from 'swiper/modules'
 import { Swiper, SwiperSlide, useSwiperSlide } from 'swiper/react'
 import 'swiper/css'
@@ -41,7 +41,7 @@ function ShowcaseSlide({ Slide, keepMounted = false }) {
 export default function VerticalShowcase() {
   const swiperRef = useRef(null)
   const [activeIndex, setActiveIndex] = useState(0)
-  const [preloaderComplete, setPreloaderComplete] = useState(false)
+  const [openingComplete, setOpeningComplete] = useState(false)
   const [mobileViewport, setMobileViewport] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 760px)').matches)
   const reduceMotion = useReducedMotion()
 
@@ -53,7 +53,7 @@ export default function VerticalShowcase() {
     return () => media.removeEventListener('change', update)
   }, [])
 
-  useEffect(() => subscribeToPortfolioPreloaderComplete(() => setPreloaderComplete(true)), [])
+  useEffect(() => subscribeToPortfolioPreloaderComplete(() => setOpeningComplete(true)), [])
 
   useEffect(() => {
     const pendingSlide = Number(sessionStorage.getItem('portfolio:slide'))
@@ -76,7 +76,7 @@ export default function VerticalShowcase() {
   }, [mobileViewport])
 
   return (
-    <main className={`relative isolate h-dvh min-h-svh w-full overflow-hidden bg-[#0b0c0b]${preloaderComplete ? ' is-opening-complete' : ''}`}>
+    <main className={`relative isolate h-dvh min-h-svh w-full overflow-hidden bg-[#0b0c0b]${openingComplete ? ' is-opening-complete' : ''}`}>
       <Swiper
         role="region"
         onSwiper={(swiper) => { swiperRef.current = swiper }}
@@ -100,7 +100,7 @@ export default function VerticalShowcase() {
       >
         {slides.map(({ label, Slide, keepMounted }) => (
           <SwiperSlide key={label} aria-label={label} className="flex h-full min-h-svh w-full items-stretch justify-stretch overflow-hidden bg-transparent [&>*]:h-full [&>*]:min-h-0 [&>*]:min-w-0 [&>*]:w-full">
-            <ShowcaseSlide Slide={Slide} keepMounted={keepMounted} />
+          <ShowcaseSlide Slide={Slide} keepMounted={keepMounted} />
           </SwiperSlide>
         ))}
       </Swiper>

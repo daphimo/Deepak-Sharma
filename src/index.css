@@ -267,8 +267,11 @@ html.light .bg-dark {
   position: relative;
   display: grid;
   width: clamp(2.4rem, 4.2vw, 3.75rem);
-  height: clamp(2.4rem, 4.2vw, 3.75rem);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
   place-items: center;
+  padding: 0;
   border: 1px solid #343630;
   border-radius: 50%;
   background: #171815;
@@ -297,6 +300,9 @@ html.light .bg-dark {
 }
 
 .technology-orbit-center {
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
+  border-radius: 50%;
   cursor: pointer;
   box-shadow: 0 0 38px rgb(198 255 61 / 18%), 0 12px 32px rgb(0 0 0 / 38%);
 }
@@ -504,21 +510,21 @@ html.light .bg-dark {
 .intro-name-mobile { display: none; }
 .intro-name-desktop { height: 100%; }
 
-.intro-slide:not(.is-opening-complete) .intro-name-wrap,
-.intro-slide:not(.is-opening-complete) .intro-robot,
-.intro-slide:not(.is-opening-complete) .intro-content {
+.portfolio-shell main:not(.is-opening-complete) .intro-slide .intro-name-wrap,
+.portfolio-shell main:not(.is-opening-complete) .intro-slide .intro-robot,
+.portfolio-shell main:not(.is-opening-complete) .intro-slide .intro-content {
   visibility: hidden;
 }
 
-.intro-slide.is-opening-complete .intro-robot {
+.portfolio-shell main.is-opening-complete .intro-slide .intro-robot {
   animation: intro-robot-enter 760ms cubic-bezier(.2,.7,.2,1) both;
 }
 
-.intro-slide.is-opening-complete .intro-content {
+.portfolio-shell main.is-opening-complete .intro-slide .intro-content {
   animation: intro-copy-enter 480ms cubic-bezier(.2,.7,.2,1) 140ms both;
 }
 
-.intro-slide.is-opening-complete .intro-name-wrap {
+.portfolio-shell main.is-opening-complete .intro-slide .intro-name-wrap {
   animation: intro-copy-enter 520ms cubic-bezier(.2,.7,.2,1) both;
 }
 
@@ -552,7 +558,18 @@ html.light .bg-dark {
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  opacity: 1;
+  transition: opacity 520ms cubic-bezier(.2,.7,.2,1), visibility 0s linear 520ms;
 }
+
+.robot-hero-canvas {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 520ms cubic-bezier(.2,.7,.2,1);
+}
+
+.robot-hero-scene.is-scene-ready .robot-hero-canvas { opacity: 1; pointer-events: auto; }
+.robot-hero-scene.is-scene-ready .robot-scene-fallback { opacity: 0; visibility: hidden; }
 
 .robot-scene-fallback__head {
   z-index: 1;
@@ -726,9 +743,11 @@ html.light .bg-dark {
 
 @media (prefers-reduced-motion: reduce) {
   .intro-panel-slide.is-active { animation: none; }
-.intro-slide.is-opening-complete .intro-robot,
-.intro-slide.is-opening-complete .intro-content,
-.intro-slide.is-opening-complete .intro-name-wrap,
+  .robot-hero-canvas,
+  .robot-scene-fallback { transition: none; }
+.portfolio-shell main.is-opening-complete .intro-slide .intro-robot,
+.portfolio-shell main.is-opening-complete .intro-slide .intro-content,
+.portfolio-shell main.is-opening-complete .intro-slide .intro-name-wrap,
 .portfolio-shell main.is-opening-complete > nav { animation: none; }
 }
 
@@ -850,28 +869,33 @@ html.light .bg-dark {
     grid-template-rows: auto minmax(0, 1fr);
     align-items: stretch;
     row-gap: 0;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .technology-copy {
-    padding-top: clamp(112px, 15vh, 146px);
+    padding: clamp(96px, 12vh, 116px) 20px 0;
     padding-bottom: 0;
   }
 
   .technology-orbit-wrap {
-    min-height: 58vh;
+    min-height: 0;
     align-items: center;
   }
 
   .technology-orbit-stage {
-    width: min(100vw, 52vh, 32rem);
+    width: min(100vw, 56vh, 32rem);
     max-width: none;
-    transform: translateY(35%) scale(1.12);
+    transform: none;
     transform-origin: center center;
+  }
+
+  .technology-orbit-placement {
+    width: var(--orbit-mobile-diameter, var(--orbit-diameter));
   }
 
   .technology-node {
     width: clamp(2.65rem, 11.2vw, 2.9rem);
-    height: clamp(2.65rem, 11.2vw, 2.9rem);
   }
 
   .work-slide .fm-project-title {
@@ -1271,7 +1295,8 @@ html.has-cursor-follower [contenteditable="true"] { cursor: text !important; }
 .contact-globe-copy :is(h1,h2,p,a,span){text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.72)}
 
 /* Requested flat controls and minimal light admin workspace. */
-button, input, textarea, select, [role="dialog"], [class*="rounded"] { border-radius: 0 !important; }
+button:not(.technology-node):not(.technology-orbit-center), input, textarea, select, [role="dialog"],
+[class*="rounded"]:not(.technology-node):not(.technology-orbit-center) { border-radius: 0 !important; }
 .dashboard-shell {
   --a-bg: #fff;
   --a-side: #fafaf8;

@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useRef, useState, useEffect } from "react";
+import { Component, Suspense, useMemo, useRef, useState, useEffect, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, ContactShadows } from "@react-three/drei";
 import * as THREE from "three";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ShoppingBag } from "lucide-react";
+import { logHomepageStartupDiagnostic } from "@/lib/portfolio-preloader-lifecycle";
 
 class HeartCurve extends THREE.Curve<THREE.Vector3> {
   constructor() {
@@ -34,6 +35,22 @@ function SceneReady({ onReady }: { onReady?: () => void }) {
     onReady?.();
   });
   return null;
+}
+
+class RobotSceneErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error: Error) {
+    logHomepageStartupDiagnostic("robot scene initialization failed", { message: error.message });
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
 }
 
 function ResponsiveGroup({
@@ -729,6 +746,7 @@ export interface RobotHeroProps {
   blinkCycle?: number;
   metalness?: number;
   onSceneReady?: () => void;
+  sceneReady?: boolean;
   showSceneFallback?: boolean;
 }
 
@@ -846,6 +864,7 @@ export function RobotHero({
   blinkCycle = 3.0,
   metalness = 0.0,
   onSceneReady,
+  sceneReady = false,
   showSceneFallback = false,
 }: RobotHeroProps = {}) {
   const containerRef = useRef<HTMLElement>(null);
@@ -867,7 +886,7 @@ export function RobotHero({
   return (
     <section
       ref={containerRef}
-      className="relative w-full h-dvh min-h-[600px] overflow-hidden"
+      className={`robot-hero-scene relative w-full h-dvh min-h-[600px] overflow-hidden${sceneReady ? " is-scene-ready" : ""}`}
       style={{
         background: `linear-gradient(to bottom, ${entorno.fondoArriba} 0%, ${entorno.fondoArriba} 55%, ${entorno.fondoMedio} 65%, ${entorno.fondoAbajo} 100%)`,
       }}
@@ -898,12 +917,21 @@ export function RobotHero({
         </p>
       </div>
 
-      <div className="absolute inset-0 z-10">
+      <div className="robot-hero-canvas absolute inset-0 z-10">
+        <RobotSceneErrorBoundary>
+        <Suspense fallback={null}>
         <Canvas
           shadows={!reduceMotion}
           frameloop={reduceMotion ? "demand" : "always"}
           dpr={[1, reduceMotion ? 1 : 1.75]}
           camera={{ position: [0, 0.2, 6], fov: 40 }}
+          fallback={null}
+          onCreated={({ gl }) => {
+            if (gl.getContext()) {
+              // Context creation is diagnostic only; scene readiness still comes from SceneReady.
+              logHomepageStartupDiagnostic("robot WebGL context created");
+            }
+          }}
         >
           <SceneReady onReady={onSceneReady} />
           <ambientLight intensity={entorno.luzAmbiente} color="#ffffff" />
@@ -966,6 +994,8 @@ export function RobotHero({
             />
           </ResponsiveGroup>
         </Canvas>
+        </Suspense>
+        </RobotSceneErrorBoundary>
       </div>
 
       <div className="absolute inset-0 z-20 pointer-events-none flex flex-col">
