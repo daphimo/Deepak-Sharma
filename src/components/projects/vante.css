@@ -66,9 +66,12 @@
   .vante-root .vante-project-label { padding: 10px; flex-direction: column; gap: 4px; }
 }
 @media (max-width: 520px) {
-  .vante-root .hl { font-size: clamp(30px, 8vw, 40px); }
+  .vante-root .hl { font-size: clamp(36px, 10vw, 46px); }
+  .vante-root #cap { width: min(19em, 82vw); font-size: clamp(11px, 3vw, 13px); line-height: 1.45; }
+  .vante-root .vante-project-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .vante-root .vante-project-card img { aspect-ratio: 1.2; }
   .vante-root #l1 { top: calc(50% - 1.65em); }
   .vante-root #l2 { top: calc(50% + .5em); }
   .vante-root .vante-quote--intro { top: 18px; }
-  .vante-root .vante-projects { padding-right: 22px; padding-left: 22px; }
+  .vante-root .vante-projects { padding-right: 14px; padding-left: 14px; }
 }

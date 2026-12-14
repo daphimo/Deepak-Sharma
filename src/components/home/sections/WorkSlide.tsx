@@ -75,6 +75,7 @@ const STYLES = `
 .fm-card{position:absolute;transform-style:preserve-3d;backface-visibility:hidden;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px #0008,0 2px 8px #0005;cursor:pointer;will-change:transform;background:color-mix(in oklab,var(--color-foreground) 8%,var(--color-background));transition:box-shadow .2s;opacity:1}
 .fm-card:hover{box-shadow:0 25px 70px #000b,0 0 0 1px color-mix(in oklab,var(--color-foreground) 12%,transparent)}
 .fm-card-image{width:100%;height:100%;object-fit:cover;filter:saturate(.98) contrast(1.03);display:block;pointer-events:none;-webkit-user-drag:none;opacity:1}
+@media(max-width:760px){.work-slide{touch-action:pan-y pinch-zoom}}
 .fm-curtain-top{transform:translateY(-100%)}
 .fm-curtain-bot{transform:translateY(100%)}
 .fm-lightbox{visibility:hidden;pointer-events:none}
