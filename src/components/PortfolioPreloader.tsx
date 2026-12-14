@@ -15,7 +15,7 @@ export function InitialPageReady({ children }: { children: ReactNode }) {
 
 type PreloaderPhase = "waiting" | "exiting" | "done";
 
-export default function PortfolioPreloader() {
+export default function PortfolioPreloader({ onComplete }: { onComplete?: () => void }) {
   const host = document.getElementById("portfolio-preloader-root");
   const startedAt = useRef(Date.now());
   const restoreInteraction = useRef<() => void>(() => undefined);
@@ -78,8 +78,9 @@ export default function PortfolioPreloader() {
     if (phase === "done") {
       restoreInteraction.current();
       notifyPortfolioPreloaderComplete();
+      onComplete?.();
     }
-  }, [phase]);
+  }, [onComplete, phase]);
 
   const handleExitTransitionEnd = (event: TransitionEvent<HTMLDivElement>) => {
     if (phase === "exiting" && event.target === event.currentTarget && event.propertyName === "transform") {

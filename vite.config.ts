@@ -14,7 +14,10 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: "autoUpdate",
+      registerType: "prompt",
+      strategies: "injectManifest",
+      srcDir: "src",
+      filename: "sw.ts",
       includeAssets: ["files/favicon.ico", "robots.txt"],
       manifest: {
         name: "Deepak Sharma Portfolio",
@@ -38,55 +41,15 @@ export default defineConfig({
           },
         ],
       },
-      workbox: {
+      injectManifest: {
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        // Navigation HTML is deliberately not cached so prerendered pages stay current.
+        // Navigation HTML stays network-fresh, including all admin routes.
         globIgnores: [
           "**/index.html",
           "**/GlobeBackgroundDesktop-*.js",
           "**/three-*.js",
           "**/three.module-*.js",
           "**/Environment-*.js",
-        ],
-        navigateFallback: null,
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/api\.codenirmata\.com\/.*$/,
-            handler: "NetworkFirst",
-            options: {
-              cacheName: "api-cache",
-              expiration: {
-                maxEntries: 50,
-                maxAgeSeconds: 24 * 60 * 60, // 1 day
-              },
-              networkTimeoutSeconds: 10,
-            },
-          },
-          // Image caching
-          {
-            urlPattern: /\.(?:png|jpg|jpeg|svg|gif)$/,
-            handler: "NetworkFirst",
-            options: {
-              cacheName: "image-cache-v2",
-              expiration: {
-                maxEntries: 60,
-                maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
-              },
-              networkTimeoutSeconds: 3,
-            },
-          },
-          // Optional: Google Fonts caching
-          {
-            urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/i,
-            handler: "CacheFirst",
-            options: {
-              cacheName: "google-fonts-cache",
-              expiration: {
-                maxEntries: 20,
-                maxAgeSeconds: 365 * 24 * 60 * 60, // 1 year
-              },
-            },
-          },
         ],
       },
     }),
