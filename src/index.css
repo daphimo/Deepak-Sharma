@@ -174,8 +174,8 @@ html.light {
   color-scheme: light;
 }
 
-html.light .text-white {
-  color: #0f172a !important;
+html.light :where(.text-white):not(:is(button, a, [role="button"])) {
+  color: #0f172a;
 }
 
 html.light .text-gray-300 {
@@ -202,6 +202,11 @@ html.light .bg-dark {
 @keyframes technology-node-entrance {
   from { opacity: 0; scale: .82; }
   to { opacity: 1; scale: 1; }
+}
+
+@keyframes portfolio-preloader-progress {
+  from { transform: translate3d(-110%, 0, 0); }
+  to { transform: translate3d(390%, 0, 0); }
 }
 
 .technology-orbit-stage {
@@ -501,6 +506,10 @@ html.light .bg-dark {
   color: #fff !important;
   stroke: #fff !important;
 }
+.impact-navigation .impact-nav-button[aria-current="true"] svg {
+  color: #000 !important;
+  stroke: #000 !important;
+}
 
 
 .intro-name {
@@ -728,18 +737,17 @@ html.light .bg-dark {
 }
 
 .intro-tabs .intro-tab-inactive {
-  color: #f1efe8;
   border: 1px solid transparent;
-  background: rgb(255 255 255 / 5%);
+  background: transparent;
 }
 
 .intro-tabs .intro-tab-inactive:hover {
-  color: #fff;
-  border-color: rgb(198 255 61 / 35%);
-  background: rgb(198 255 61 / 8%);
+  color: #c6ff3d;
+  border-color: transparent;
+  background: transparent;
 }
 
-.intro-tabs .intro-tab-active { border: 1px solid #c6ff3d; }
+.intro-tabs .intro-tab-active { border: 1px solid #c6ff3d; color: #000; }
 
 @media (prefers-reduced-motion: reduce) {
   .intro-panel-slide.is-active { animation: none; }
@@ -1263,7 +1271,8 @@ html.light .bg-dark {
 @media(prefers-reduced-motion:reduce){.dashboard-shell *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
 /* Minimal fine-pointer cursor follower. */
-.cursor-follower-layer { position: fixed; inset: 0; z-index: 10000; pointer-events: none; }
+.cursor-follower-layer { position: fixed; inset: 0; z-index: 10000; pointer-events: none; opacity: 0; visibility: hidden; }
+.cursor-follower-layer[data-visible="true"] { opacity: 1; visibility: visible; }
 .cursor-follower-layer[data-text-entry="true"] { opacity: 0; }
 .cursor-follower-dot-position,
 .cursor-follower-ring-position { position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none; will-change: transform; }
@@ -1281,6 +1290,12 @@ html.has-cursor-follower input:not([type="button"]):not([type="submit"]):not([ty
 html.has-cursor-follower textarea,
 html.has-cursor-follower [contenteditable="true"] { cursor: text !important; }
 
+@media (hover: none), (pointer: coarse) {
+  .cursor-follower-layer { display: none !important; }
+  html.has-cursor-follower,
+  html.has-cursor-follower * { cursor: auto !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cursor-follower-layer { display: none !important; }
   html.has-cursor-follower,
@@ -1294,23 +1309,6 @@ html.has-cursor-follower [contenteditable="true"] { cursor: text !important; }
 @keyframes contact-globe-location-pulse{0%{opacity:.9;transform:translate(-50%,-50%) scale(.55)}80%,100%{opacity:0;transform:translate(-50%,-50%) scale(2.7)}}
 .contact-globe-copy :is(h1,h2,p,a,span){text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.72)}
 
-/* Requested flat controls and minimal light admin workspace. */
-button:not(.technology-node):not(.technology-orbit-center), input, textarea, select, [role="dialog"],
-[class*="rounded"]:not(.technology-node):not(.technology-orbit-center) { border-radius: 0 !important; }
-.dashboard-shell {
-  --a-bg: #fff;
-  --a-side: #fafaf8;
-  --a-card: #fff;
-  --a-surface: #f4f4f1;
-  --a-border: #e3e3df;
-  --a-blue: #1f2937;
-  --a-text: #171717;
-  --a-sub: #404040;
-  --a-muted: #737373;
-  color-scheme: light;
-  color: var(--a-text);
-  background: var(--a-bg);
-}
 .dashboard-shell .admin-sidebar,
 .dashboard-shell .admin-topbar,
 .dashboard-shell .admin-main,

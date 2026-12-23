@@ -84,10 +84,7 @@ async function selectRows(url, key, table, query) {
 
 const template = await readFile(join(DIST, "index.html"), "utf8");
 const { url, key } = await loadEnv();
-const [projects, blogs] = await Promise.all([
-  selectRows(url, key, "project", "select=*&order=created_at.desc&limit=1000"),
-  selectRows(url, key, "blog", "select=*&is_published=eq.true&order=date.desc&limit=1000"),
-]);
+const projects = await selectRows(url, key, "project", "select=*&order=created_at.desc&limit=1000");
 const sitemap = new Map();
 const record = (path, lastmod) => sitemap.set(path, lastmod ? String(lastmod).slice(0, 10) : null);
 const output = async (path, html) => { const file = pageFile(path); await mkdir(dirname(file), { recursive: true }); await writeFile(file, html); };
@@ -134,27 +131,53 @@ for (const project of projectRows) {
   record(path, project.updated_at);
 }
 
-const publishedBlogs = blogs.filter((item) => item.is_published === true && slugPattern.test(item.slug || ""));
-const blogCards = publishedBlogs.map((item) => `<article>${item.image && safeImage(item.image) ? `<img src="${esc(safeImage(item.image))}" alt="${esc(item.title)}" loading="lazy" />` : ""}<p>${esc(item.category || "Article")}</p><h2><a href="/blogs/${esc(encodeURIComponent(item.slug))}">${esc(item.title)}</a></h2>${paragraph(truncate(item.seo_description || strip(item.content), 240))}</article>`).join("");
-const blogsDescription = publishedBlogs.length
-  ? "Articles by Deepak Sharma about fullstack web development, ecommerce, frontend engineering, Shopify, and headless commerce."
-  : "There are no published articles at this time.";
-await output("blogs", withBody(metadata(template, { title: "Web Development & Ecommerce Articles | Deepak Sharma", description: publishedBlogs.length ? "Articles by Deepak Sharma about fullstack web development, ecommerce, React, Node.js, Shopify, WordPress, and headless commerce." : blogsDescription, path: "/blogs", schema: siteGraph({ "@type": "CollectionPage", url: `${SITE_URL}/blogs`, name: "Web Development & Ecommerce Articles | Deepak Sharma", description: blogsDescription }), robots: publishedBlogs.length ? "index, follow" : "noindex, follow" }), `<main><h1>Web development and ecommerce articles</h1><p>${esc(publishedBlogs.length ? blogsDescription : "There are no published articles at this time.")}</p><section>${blogCards}</section></main>`));
-if (publishedBlogs.length) record("/blogs");
-for (const blog of publishedBlogs) {
-  const path = `/blogs/${blog.slug}`;
-  const title = blog.seo_title?.trim() || `${blog.title} | Deepak Sharma`;
-  const description = truncate(blog.seo_description?.trim() || strip(blog.content) || `Read ${blog.title} by ${blog.author || "Deepak Sharma"}.`);
-  const image = safeImage(blog.image) || PROFILE_IMAGE;
-  const body = `<main><article><p><a href="/blogs">All articles</a></p><p>${esc(blog.category || "Article")}</p><h1>${esc(blog.title)}</h1>${paragraph(description)}${blog.image && safeImage(blog.image) ? `<img src="${esc(safeImage(blog.image))}" alt="${esc(blog.title)}" />` : ""}<div>${paragraph(strip(blog.content) || description)}</div><p>By ${esc(blog.author || "Deepak Sharma")}</p></article></main>`;
-  const schema = siteGraph({ "@type": "BlogPosting", "@id": `${SITE_URL}${path}#article`, headline: blog.title, description, datePublished: blog.date, ...(blog.updated_at ? { dateModified: blog.updated_at } : {}), image, author: { "@id": `${SITE_URL}/#person`, name: blog.author || "Deepak Sharma" }, mainEntityOfPage: new URL(path, SITE_URL).href }, { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Articles", item: `${SITE_URL}/blogs` }, { "@type": "ListItem", position: 3, name: blog.title, item: new URL(path, SITE_URL).href }] });
-  await output(path, withBody(metadata(template, { title, description, path, image, socialTitle: blog.social_title?.trim() || title, socialDescription: blog.social_description?.trim() || description, socialImage: safeImage(blog.social_image) || image, type: "article", schema }), body));
-  record(path, blog.updated_at);
+const blogEntries = JSON.parse((await readFile(join(ROOT, "src", "data", "blogs.json"), "utf8")).replace(/^\uFEFF/, ""));
+const blogCards = blogEntries.filter((entry) => slugPattern.test(entry.slug || "")).map((entry) => {
+  const path = `/blogs/${entry.slug}`;
+  const title = entry.title || entry.slug;
+  record(path);
+  return `<article><h2><a href="${esc(path)}">${esc(title)}</a></h2>${paragraph(entry.description || "Shopify development, migration, and storefront guidance by Deepak Sharma.")}</article>`;
+}).join("");
+const blogListingTitle = "Shopify Development, Design & Migration Guides | Deepak Sharma";
+const blogListingDescription = "Practical Shopify guides on store migrations, custom app and theme development, storefront design, and ongoing developer support.";
+const blogListingSchema = siteGraph({ "@type": "CollectionPage", "@id": `${SITE_URL}/blogs#collection`, url: `${SITE_URL}/blogs`, name: blogListingTitle, description: blogListingDescription });
+await output("blogs", withBody(metadata(template, { title: blogListingTitle, description: blogListingDescription, path: "/blogs", schema: blogListingSchema }), `<main><h1>Shopify development, design and migration guides</h1><p>${esc(blogListingDescription)}</p><section>${blogCards}</section></main>`));
+record("/blogs");
+
+function treeText(node) {
+  if (typeof node === "string") return node;
+  return (node.children || []).map(treeText).join(" ");
 }
+function findArticleSections(nodes, output = []) {
+  for (const node of nodes || []) {
+    if (typeof node === "string") continue;
+    if (node.tag === "section" && node.attrs?.id && node.attrs.class?.split(/\s+/).includes("article-section")) {
+      const heading = (node.children || []).find((child) => typeof child !== "string" && /^h[23]$/.test(child.tag));
+      const sectionText = treeText(node).trim();
+      output.push({ id: node.attrs.id, title: heading ? treeText(heading).trim() : sectionText.slice(0, 100), text: sectionText });
+    } else findArticleSections(node.children, output);
+  }
+  return output;
+}
+for (const entry of blogEntries) {
+  if (!slugPattern.test(entry.slug || "")) continue;
+  const path = `/blogs/${entry.slug}`;
+  let article = null;
+  try { article = JSON.parse(await readFile(join(ROOT, "src", "content", "blog-reference", `${entry.slug}.json`), "utf8")); } catch { /* Existing unmatched blogs remain available through the SPA route. */ }
+  const title = article?.title || entry.title || entry.slug;
+  const headline = article?.h1 || entry.title || entry.slug;
+  const description = article?.description || entry.description || "Shopify development guidance by Deepak Sharma.";
+  const sections = article ? findArticleSections(article.body) : [];
+  const navigation = sections.length ? `<nav aria-label="Article sections">${sections.map((section) => `<a href="#${esc(section.id)}">${esc(section.title)}</a>`).join("")}</nav>` : "";
+  const content = sections.map((section) => `<section id="${esc(section.id)}"><h2>${esc(section.title)}</h2>${paragraph(section.text)}</section>`).join("");
+  const schema = siteGraph({ "@type": "BlogPosting", "@id": `${SITE_URL}${path}#article`, headline, description, url: new URL(path, SITE_URL).href, author: { "@id": `${SITE_URL}/#person`, name: "Deepak Sharma" }, mainEntityOfPage: new URL(path, SITE_URL).href });
+  await output(path.slice(1), withBody(metadata(template, { title, description, path, type: "article", schema }), `<main><article><p><a href="/blogs">All guides</a></p><h1>${esc(headline)}</h1><p>${esc(description)}</p>${navigation}${content}</article></main>`));
+}
+
 
 const notFound = metadata(template, { title: "Page Not Found | Deepak Sharma", description: "This page could not be found.", path: "/404", schema: false, robots: "noindex, follow" }).replace(/<link rel="canonical" href="[^"]*"\s*\/>/i, "");
 await writeFile(join(DIST, "404.html"), withBody(notFound, "<main><h1>Page not found</h1><p>This page could not be found.</p><p><a href=\"/\">Return to the homepage</a></p></main>"));
 
 const urlEntries = [...sitemap].map(([path, lastmod]) => `  <url><loc>${esc(new URL(path, SITE_URL).href)}</loc>${lastmod ? `<lastmod>${esc(lastmod)}</lastmod>` : ""}</url>`).join("\n");
 await writeFile(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries}\n</urlset>\n`);
-console.log(`[seo] Prerendered homepage, projects, contact, ${projectRows.length} project pages, blogs, ${publishedBlogs.length} published articles; sitemap has ${sitemap.size} URLs.`);
+console.log(`[seo] Prerendered homepage, projects, contact, blog listing, ${blogEntries.length} blog pages, and ${projectRows.length} project pages; sitemap has ${sitemap.size} URLs.`);

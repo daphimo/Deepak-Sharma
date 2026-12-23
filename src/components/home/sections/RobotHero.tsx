@@ -446,7 +446,7 @@ function RobotPrototype({
   },
   bodyParams = { bodyBevelR: 0.21, bodyBevelY: 0.38, bodyBevelT: 0.015 },
   color = "#c4c4c4",
-  pantallaColor = "#00ffc6",
+  pantallaColor = "#c6ff3d",
   pantallaBrillo = 1.2,
   blinkCycle = 3.0,
   metalness = 0.0,
@@ -806,8 +806,8 @@ function AntennaNavbar({
 
               <div className="z-10 w-10 h-10 bg-white/10 border-2 border-white/20 backdrop-blur-md rounded-[12px] flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.3)] transition-all duration-300 group-hover:bg-white/20 group-hover:shadow-[0_4px_25px_rgba(255,255,255,0.15)]">
                 <div className="w-[70%] h-[60%] bg-[#0a0a0a] rounded-lg flex items-center justify-center gap-1.5 overflow-hidden shadow-[inset_0_2px_4px_rgba(0,0,0,0.8)]">
-                  <div className="w-1.5 h-3 bg-[#00ffc6] rounded-[2px] shadow-[0_0_8px_#00ffc6] transition-transform duration-200 group-hover:scale-y-[0.2]" />
-                  <div className="w-1.5 h-3 bg-[#00ffc6] rounded-[2px] shadow-[0_0_8px_#00ffc6] transition-transform duration-200 group-hover:scale-y-[0.2]" />
+                  <div className="w-1.5 h-3 bg-[#c6ff3d] rounded-[2px] shadow-[0_0_8px_#c6ff3d] transition-transform duration-200 group-hover:scale-y-[0.2]" />
+                  <div className="w-1.5 h-3 bg-[#c6ff3d] rounded-[2px] shadow-[0_0_8px_#c6ff3d] transition-transform duration-200 group-hover:scale-y-[0.2]" />
                 </div>
               </div>
             </div>
@@ -826,7 +826,7 @@ function AntennaNavbar({
             </a>
             <button
               onClick={onCtaClick}
-              className="px-5 sm:px-7 py-2.5 rounded-full bg-[#00ffc6] text-black text-xs sm:text-sm font-black hover:bg-[#00e5b2] transition-colors flex items-center gap-2 shadow-[0_0_20px_rgba(0,255,198,0.4)]"
+              className="px-5 sm:px-7 py-2.5 rounded-full bg-[#c6ff3d] text-black text-xs sm:text-sm font-black flex items-center gap-2 "
             >
               {ctaText}
               <ShoppingBag size={18} aria-hidden="true" />
@@ -859,7 +859,7 @@ export function RobotHero({
   onCtaClick,
   color = "#c4c4c4",
   scale = 1,
-  pantallaColor = "#00ffc6",
+  pantallaColor = "#c6ff3d",
   pantallaBrillo = 1.2,
   blinkCycle = 3.0,
   metalness = 0.0,

@@ -69,10 +69,12 @@ export default function CursorFollower() {
     };
 
     const animate = () => {
-      dotX += (targetX - dotX) * 0.38;
-      dotY += (targetY - dotY) * 0.38;
-      ringX += (targetX - ringX) * 0.2;
-      ringY += (targetY - ringY) * 0.2;
+      // Keep a little interpolation for polish without letting the follower trail
+      // far behind during quick direction changes.
+      dotX += (targetX - dotX) * 0.72;
+      dotY += (targetY - dotY) * 0.72;
+      ringX += (targetX - ringX) * 0.58;
+      ringY += (targetY - ringY) * 0.58;
       dotPosition.style.transform = `translate3d(${dotX}px, ${dotY}px, 0)`;
       ringPosition.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
       if (Math.abs(targetX - dotX) > 0.12 || Math.abs(targetY - dotY) > 0.12 || Math.abs(targetX - ringX) > 0.12 || Math.abs(targetY - ringY) > 0.12) {
@@ -94,6 +96,7 @@ export default function CursorFollower() {
         ringPosition.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
       }
       ring.dataset.visible = "true";
+      layer.dataset.visible = "true";
       setInteractive(event.target);
       if (!frame) frame = window.requestAnimationFrame(animate);
     };
@@ -108,19 +111,37 @@ export default function CursorFollower() {
     };
     const onWindowBlur = () => {
       ring.dataset.visible = "false";
+      layer.dataset.visible = "false";
       setInteractive(null);
+    };
+    const onWindowFocus = () => {
+      initialized = false;
+      ring.dataset.visible = "false";
+      layer.dataset.visible = "false";
+    };
+    const onPointerLeave = () => {
+      ring.dataset.visible = "false";
+      layer.dataset.visible = "false";
+      setInteractive(null);
+      initialized = false;
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
     };
 
     document.addEventListener("pointermove", onPointerMove, { passive: true });
     document.addEventListener("pointerover", onPointerOver, { passive: true });
     document.addEventListener("pointerout", onPointerOut, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onPointerLeave);
     window.addEventListener("blur", onWindowBlur);
+    window.addEventListener("focus", onWindowFocus);
 
     return () => {
       document.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerover", onPointerOver);
       document.removeEventListener("pointerout", onPointerOut);
+      document.documentElement.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("blur", onWindowBlur);
+      window.removeEventListener("focus", onWindowFocus);
       if (frame) window.cancelAnimationFrame(frame);
       document.documentElement.classList.remove("has-cursor-follower");
     };
@@ -129,7 +150,7 @@ export default function CursorFollower() {
   if (!enabled) return null;
 
   return (
-    <div ref={layerRef} className="cursor-follower-layer" data-text-entry="false" aria-hidden="true">
+    <div ref={layerRef} className="cursor-follower-layer" data-visible="false" data-text-entry="false" aria-hidden="true">
       <span ref={dotPositionRef} className="cursor-follower-dot-position"><span className="cursor-follower-dot" /></span>
       <span ref={ringPositionRef} className="cursor-follower-ring-position">
         <span ref={ringRef} className="cursor-follower-ring" data-visible="false" data-interactive="false" data-text-entry="false" />

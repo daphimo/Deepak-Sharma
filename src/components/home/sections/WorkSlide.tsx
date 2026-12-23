@@ -669,7 +669,7 @@ export default function Formations({
       <style>{STYLES}</style>
 
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[radial-gradient(ellipse_at_50%_48%,rgba(213,239,118,0.045),transparent_42%),radial-gradient(ellipse_at_50%_55%,#1b1e1b_0%,#151715_68%,#111310_100%)]" aria-hidden="true" />
-      <Link ref={ctaRef} data-fm-ui to="/projects" style={{ transform: "translateX(120vw)" }} className="fm-project-cta absolute left-[clamp(24px,7vw,110px)] bottom-[clamp(28px,9vh,86px)] z-[120] inline-flex min-h-12 items-center gap-3 rounded-sm bg-[#c6ff3d] px-6 py-3 text-sm font-semibold tracking-[-.02em] text-[#10110f] shadow-[0_8px_32px_#c6ff3d24] transition-[background,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-[#d3ff70] hover:shadow-[0_12px_38px_#c6ff3d38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Explore Projects <ArrowRight aria-hidden="true" className="size-4" /></Link>
+      <Link ref={ctaRef} data-fm-ui to="/projects" style={{ transform: "translateX(120vw)" }} className="fm-project-cta absolute left-[clamp(24px,7vw,110px)] bottom-[clamp(28px,9vh,86px)] z-[120] inline-flex min-h-12 items-center gap-3 rounded-sm bg-[#c6ff3d] px-6 py-3 text-sm font-semibold tracking-[-.02em] text-[#10110f] shadow-[0_8px_32px_#c6ff3d24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Explore Projects <ArrowRight aria-hidden="true" className="size-4" /></Link>
 
       {projectStatus !== "ready" && <p role="status" className="sr-only">{projectStatus === "loading" ? "Loading selected work…" : projectStatus === "error" ? "Project details are unavailable right now." : "No image ready projects are available yet."}</p>}
 
@@ -727,7 +727,7 @@ export default function Formations({
               "capitalize text-xs max-sm:text-[11px] font-medium tracking-[0.04em] px-4 py-1.5 max-sm:px-3 max-sm:py-[5px] rounded-sm border border-transparent cursor-pointer transition-all duration-200",
               mode === m
                 ? "bg-[#c6ff3d] text-[#10110f] shadow-[0_2px_12px_#c6ff3d55]"
-                : "bg-transparent text-[#f1efe8]/65 hover:bg-white/10 hover:text-[#f1efe8]"
+                : "bg-transparent text-[#c6ff3d] hover:bg-transparent hover:text-[#c6ff3d]"
             )}
           >
             {m}

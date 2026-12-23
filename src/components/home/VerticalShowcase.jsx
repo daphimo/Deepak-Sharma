@@ -69,12 +69,6 @@ export default function VerticalShowcase() {
     return () => window.removeEventListener('portfolio:navigate', navigate)
   }, [])
 
-  useEffect(() => {
-    const previous = document.body.style.overflow
-    if (!mobileViewport) document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = previous }
-  }, [mobileViewport])
-
   return (
     <main className={`relative isolate h-dvh min-h-svh w-full overflow-hidden bg-[#0b0c0b]${openingComplete ? ' is-opening-complete' : ''}`}>
       <Swiper
@@ -111,7 +105,7 @@ export default function VerticalShowcase() {
             <button
               key={label}
               type="button"
-              className={`group flex h-[42px] min-w-[42px] items-center justify-end rounded-sm border px-[11px] text-right shadow-[0_4px_18px_#0004] transition-[opacity,background-color,border-color,color] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d] max-[760px]:h-10 max-[760px]:min-w-10 max-[760px]:px-2.5${active ? ' border-[#c6ff3d] bg-[#c6ff3d] text-[#10110f] opacity-100' : ' border-white/20 bg-[#111b] text-white opacity-55 hover:border-[#c6ff3d]/45 hover:bg-[#1a1c17] hover:opacity-95'}`}
+              className={`group flex h-[42px] min-w-[42px] items-center justify-end rounded-sm border px-[11px] text-right shadow-[0_4px_18px_#0004] transition-[opacity,background-color,border-color,color] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d] max-[760px]:h-10 max-[760px]:min-w-10 max-[760px]:px-2.5${active ? ' border-[#c6ff3d] bg-[#c6ff3d] text-[#10110f] opacity-100' : ' border-[#c6ff3d]/35 bg-transparent text-[#c6ff3d] opacity-70 hover:border-[#c6ff3d]/60 hover:bg-transparent hover:text-[#c6ff3d] hover:opacity-100'}`}
               aria-label={`${String(index + 1).padStart(2, '0')} ${label}`}
               aria-current={active ? 'step' : undefined}
               onClick={() => swiperRef.current?.slideTo(slideIndex)}

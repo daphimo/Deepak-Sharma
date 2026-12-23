@@ -14,8 +14,6 @@ vi.mock("../src/lib/supabaseClient", () => ({
 }));
 vi.mock("../src/admin/Login", () => ({ default: () => <p>admin login route</p> }));
 vi.mock("../src/admin/Dashboard", () => ({ default: () => <p>admin dashboard route</p> }));
-vi.mock("../src/admin/BlogsList", () => ({ default: () => <p>admin blogs route</p> }));
-vi.mock("../src/admin/BlogEditor", () => ({ default: () => <p>admin blog editor route</p> }));
 vi.mock("../src/admin/ProjectsList", () => ({ default: () => <p>admin projects route</p> }));
 vi.mock("../src/admin/ProjectEditor", () => ({ default: () => <p>admin project editor route</p> }));
 vi.mock("../src/admin/ContentEditor", () => ({ default: () => <p>admin content route</p> }));

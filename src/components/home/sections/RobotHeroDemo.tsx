@@ -189,7 +189,7 @@ export default function RobotHeroDemo() {
                   document.getElementById(`intro-tab-${next}`)?.focus();
                 }
               }}
-              className={`intro-tab min-h-10 rounded-sm px-4 text-[9px] font-semibold uppercase tracking-[.12em] transition-[background,color,transform] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c6ff3d] ${selected ? "intro-tab-active bg-[#c6ff3d]" : "intro-tab-inactive hover:text-white"}`}
+              className={`intro-tab min-h-10 rounded-sm px-4 text-[9px] font-semibold uppercase tracking-[.12em] transition-[background,color,transform] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c6ff3d] ${selected ? "intro-tab-active bg-[#c6ff3d] text-black" : "intro-tab-inactive text-[#c6ff3d] hover:text-[#c6ff3d]"}`}
             >
               {label}
             </button>

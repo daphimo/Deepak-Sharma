@@ -91,7 +91,7 @@ function ContactSlide() {
       <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#080908]/75 via-[#080908]/55 to-[#080908]/20" />
       <div className="contact-slide-content relative z-[2] mx-auto grid h-full w-full max-w-[1500px] grid-cols-1 content-center gap-4 overflow-hidden px-6 py-5 pr-20 sm:px-10 sm:py-6 sm:pr-24 md:grid-cols-[1fr_0.88fr] md:items-center md:gap-8 md:px-16 md:py-6 md:pr-28 lg:gap-12 lg:px-20">
         <div className="contact-slide-copy flex flex-col justify-center">
-          <p className="mb-2 text-[10px] font-medium tracking-[0.24em] text-[#c4ff32] sm:mb-4">GET A FREE AUDIT</p>
+          <p className="mb-2 text-[10px] font-medium tracking-[0.24em] text-[#c6ff3d] sm:mb-4">GET A FREE AUDIT</p>
           <h2 className="max-w-[650px] text-[1.7rem] font-semibold leading-[0.98] tracking-[-0.06em] sm:text-4xl md:text-4xl lg:text-5xl xl:text-6xl">Let&apos;s find what&apos;s holding your website back.</h2>
           <p className="contact-slide-intro mt-3 max-w-[570px] text-xs leading-5 text-zinc-300 sm:mt-4 sm:text-sm sm:leading-6">I build web applications and ecommerce experiences, and review sites for usability, speed, and mobile performance.</p>
           <div className="contact-role-tags mt-3 flex flex-wrap gap-1.5 sm:mt-4">
@@ -100,11 +100,11 @@ function ContactSlide() {
           <div className="contact-details mt-4 flex flex-col gap-2 text-xs text-zinc-200 sm:flex-row sm:flex-wrap sm:gap-x-6 sm:text-sm" aria-busy={contactLoading}>
             {contactLoading && <p role="status" className="text-zinc-400">Loading contact details…</p>}
             {contactError && <p role="alert" className="basis-full text-amber-200">{contactError}</p>}
-            {contactInfo?.Email && emailHref && <a className="inline-flex min-w-0 items-center gap-2 transition hover:text-[#c4ff32]" href={emailHref}><Mail size={14} className="shrink-0" /><span className="break-all">{contactInfo.Email}</span></a>}
-            {contactInfo?.Phone && phoneHref && <a className="inline-flex items-center gap-2 transition hover:text-[#c4ff32]" href={phoneHref}><Phone size={14} />{contactInfo.Phone}</a>}
+            {contactInfo?.Email && emailHref && <a className="inline-flex min-w-0 items-center gap-2 transition hover:text-[#c6ff3d]" href={emailHref}><Mail size={14} className="shrink-0" /><span className="break-all">{contactInfo.Email}</span></a>}
+            {contactInfo?.Phone && phoneHref && <a className="inline-flex items-center gap-2 transition hover:text-[#c6ff3d]" href={phoneHref}><Phone size={14} />{contactInfo.Phone}</a>}
           </div>
           <div className="contact-socials relative z-10 mt-4 flex min-h-8 items-center gap-4">
-            {resume && resumeUrl && <a href={resumeUrl} onClick={handleResume} className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#c4ff32] transition hover:text-white"><ArrowDownToLine size={14} />Resume</a>}
+            {resume && resumeUrl && <a href={resumeUrl} onClick={handleResume} className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#c6ff3d]"><ArrowDownToLine size={14} />Resume</a>}
             <a href={linkedInUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-white/30 bg-black/75 text-white transition-colors hover:border-[#c6ff3d] hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d]"><FaLinkedin aria-hidden="true" size={17} /></a>
             <a href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-white/20 bg-black/75 text-white transition-colors hover:border-[#c6ff3d] hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d]"><FaGithub aria-hidden="true" size={17} /></a>
           </div>

@@ -1,5 +1,6 @@
 import VanteHero from "./VanteHero";
 import { SITE_URL, usePageSeo, siteStructuredData } from "@/lib/seo";
+import OversizedClosingFooter from "@/components/OversizedClosingFooter";
 
 export default function ProjectsListingPage() {
   usePageSeo({
@@ -12,6 +13,7 @@ export default function ProjectsListingPage() {
   return (
     <div className="portfolio-shell min-h-dvh min-w-[320px] overflow-x-hidden bg-[#0b0c0b] font-sans text-[#f1efe8] [color-scheme:dark] [font-synthesis:none] [text-rendering:optimizeLegibility] [&_*]:box-border [&_a]:cursor-pointer [&_a]:no-underline [&_button]:cursor-pointer [&_::selection]:bg-[#c6ff3d] [&_::selection]:text-[#10110f]">
       <VanteHero />
+      <OversizedClosingFooter />
     </div>
   );
 }

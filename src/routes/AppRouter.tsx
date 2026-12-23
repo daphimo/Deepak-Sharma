@@ -10,7 +10,9 @@ const HomePage = lazy(() => import("../components/home/HomePage"));
 const ProjectsListingPage = lazy(() => import("../components/projects/ProjectsListingPage"));
 const ContactPage = lazy(() => import("../components/contact/ContactPage"));
 const SupabaseProjectDetail = lazy(() => import("../projects/ProjectDetail.tsx"));
-const BlogsPage = lazy(() => import("../components/blogs/BlogsPage"));
+const ScopedLenisLayout = lazy(() => import("../components/ScopedLenisLayout"));
+const MainBlog = lazy(() => import("../pages/main-blog"));
+const BlogArticlePage = lazy(() => import("../pages/blog-article"));
 // Admin routes are handled separately in AdminRoutes
 
 const AppRouter = () => {
@@ -18,14 +20,14 @@ const AppRouter = () => {
     <Suspense fallback={<PageLoader />}>
       <Routes>
         {/* Main routes */}
-        <Route path="/" element={<HomePage />} />
-        <Route path="/projects" element={<InitialPageReady><ProjectsListingPage /></InitialPageReady>} />
+        <Route path="/" element={<InitialPageReady><HomePage /></InitialPageReady>} />
         <Route path="/contact" element={<InitialPageReady><ContactPage /></InitialPageReady>} />
-        <Route path="/blogs" element={<BlogsPage />} />
-        <Route path="/blogs/:slug" element={<BlogsPage />} />
-
-        {/* Project detail */}
-        <Route path="/projects/:slug" element={<InitialPageReady><SupabaseProjectDetail /></InitialPageReady>} />
+        <Route element={<ScopedLenisLayout />}>
+          <Route path="/projects" element={<InitialPageReady><ProjectsListingPage /></InitialPageReady>} />
+          <Route path="/projects/:slug" element={<InitialPageReady><SupabaseProjectDetail /></InitialPageReady>} />
+          <Route path="/blogs" element={<MainBlog />} />
+          <Route path="/blogs/:slug" element={<BlogArticlePage />} />
+        </Route>
 
         <Route path="*" element={<InitialPageReady><NotFoundPage /></InitialPageReady>} />
       </Routes>

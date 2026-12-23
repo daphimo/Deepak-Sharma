@@ -1,17 +1,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import { ChevronRight, ExternalLink, FilePenLine, FileText, FolderGit2, LayoutDashboard, LogOut, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun, X } from "lucide-react";
+import { ChevronRight, ExternalLink, FilePenLine, FolderGit2, LayoutDashboard, LogOut, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun, X } from "lucide-react";
 import { supabase } from "../lib/supabaseClient";
 import { getAdminTheme, saveAdminTheme, type AdminTheme } from "../lib/admin-theme";
 import { AdminAuthProvider, useRequireAuth } from "./useRequireAuth";
 
 const navItems = [
   { label: "Overview", path: "/admin/dashboard", icon: LayoutDashboard },
-  { label: "Blogs", path: "/admin/blogs", icon: FileText },
   { label: "Projects", path: "/admin/projects", icon: FolderGit2 },
   { label: "Site content", path: "/admin/content", icon: FilePenLine },
 ];
-const pageNames: Record<string, string> = { "/admin/dashboard": "Overview", "/admin/blogs": "Blogs", "/admin/blogs/blog-editor": "Blog editor", "/admin/projects": "Projects", "/admin/projects/project-editor": "Project editor", "/admin/content": "Site content" };
+const pageNames: Record<string, string> = { "/admin/dashboard": "Overview", "/admin/projects": "Projects", "/admin/projects/project-editor": "Project editor", "/admin/content": "Site content" };
 
 export default function AdminLayout() {
   const checkingAuth = useRequireAuth();
