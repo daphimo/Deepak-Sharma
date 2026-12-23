@@ -29,8 +29,6 @@ vi.mock("../src/lib/supabaseClient", () => ({
 }));
 
 vi.mock("../src/admin/Dashboard", () => ({ default: () => <p>Protected dashboard</p> }));
-vi.mock("../src/admin/BlogsList", () => ({ default: () => <p>Blogs</p> }));
-vi.mock("../src/admin/BlogEditor", () => ({ default: () => <p>Blog editor</p> }));
 vi.mock("../src/admin/ProjectsList", () => ({ default: () => <p>Projects</p> }));
 vi.mock("../src/admin/ProjectEditor", () => ({ default: () => <p>Project editor</p> }));
 vi.mock("../src/admin/ContentEditor", () => ({ default: () => <p>Content editor</p> }));

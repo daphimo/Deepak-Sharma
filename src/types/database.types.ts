@@ -14,78 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      blog: {
-        Row: {
-          author: string
-          category: string
-          content: string | null
-          created_at: string | null
-          date: string
-          id: string
-          image: string | null
-          is_published: boolean
-          reading_time: string
-          seo_description: string
-          seo_title: string
-          social_description: string | null
-          social_image: string | null
-          social_title: string | null
-          slug: string
-          status: string
-          subcategory: string
-          tags: string[] | null
-          title: string
-          updated_at: string | null
-          video: string | null
-        }
-        Insert: {
-          author: string
-          category: string
-          content?: string | null
-          created_at?: string | null
-          date: string
-          id?: string
-          image?: string | null
-          is_published?: boolean
-          reading_time: string
-          seo_description: string
-          seo_title: string
-          social_description?: string | null
-          social_image?: string | null
-          social_title?: string | null
-          slug: string
-          status: string
-          subcategory: string
-          tags?: string[] | null
-          title: string
-          updated_at?: string | null
-          video?: string | null
-        }
-        Update: {
-          author?: string
-          category?: string
-          content?: string | null
-          created_at?: string | null
-          date?: string
-          id?: string
-          image?: string | null
-          is_published?: boolean
-          reading_time?: string
-          seo_description?: string
-          seo_title?: string
-          social_description?: string | null
-          social_image?: string | null
-          social_title?: string | null
-          slug?: string
-          status?: string
-          subcategory?: string
-          tags?: string[] | null
-          title?: string
-          updated_at?: string | null
-          video?: string | null
-        }
-        Relationships: []
-      }
       Contents: {
         Row: {
           created_at: string
@@ -340,4 +268,4 @@ export const Constants = {
 } as const
 export type Testimonial = Tables<"project">;
 export type Service = Tables<"Contents">;
-export type BlogPost = Tables<"blog">;
+

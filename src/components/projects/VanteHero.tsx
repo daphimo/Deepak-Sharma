@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import Lenis from 'lenis';
 import { mountVante } from './vanteEngine';
 import { supabase } from '@/lib/supabaseClient';
 import { safeImageUrl } from '@/lib/portfolio-urls';
@@ -28,16 +27,7 @@ export default function VanteHero() {
     const oldOverflowX = shell?.style.overflowX ?? '';
     const oldOverflowY = shell?.style.overflowY ?? '';
     if (shell) { shell.style.overflowX = 'clip'; shell.style.overflowY = 'visible'; }
-    const lenis = new Lenis({ duration: 1.05, smoothWheel: true, syncTouch: false });
-    let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
     return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
       if (shell) { shell.style.overflowX = oldOverflowX; shell.style.overflowY = oldOverflowY; }
     };
   }, []);

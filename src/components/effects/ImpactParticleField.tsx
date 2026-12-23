@@ -23,8 +23,8 @@ const SETTINGS: ParticleFieldSettings = {
   bloomStrength: 0.35,
   bloomRadius: 0.08,
   bloomThreshold: 0.21,
-  colorA: "#ffdddd",
-  colorB: "#d9ffd2",
+  colorA: "#C6FF3D",
+  colorB: "#FFFFFF",
   autorotate: false,
 };
 

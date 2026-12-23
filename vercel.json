@@ -53,12 +53,11 @@
       ]
     }
   ],
+  "redirects": [],
   "rewrites": [
     { "source": "/projects", "destination": "/projects/index.html" },
     { "source": "/projects/:slug", "destination": "/projects/:slug/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },
-    { "source": "/blogs", "destination": "/blogs/index.html" },
-    { "source": "/blogs/:slug", "destination": "/blogs/:slug/index.html" },
     { "source": "/admin", "destination": "/index.html" },
     { "source": "/admin/:path*", "destination": "/index.html" },
     { "source": "/login", "destination": "/index.html" }

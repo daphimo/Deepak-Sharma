@@ -249,7 +249,7 @@ export default function ProjectMobileShowcase({ projectName, mobilePreviewImage,
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,#ffffff05,transparent_48%)]" />
       <header className="relative z-30 mx-auto w-full max-w-[1440px] px-5 pb-3 pt-6 text-center sm:pt-9 md:pb-7 md:pt-10">
         <p className="font-mono text-[9px] uppercase tracking-[.24em] text-[#c6ff3d]/80">Responsive experience</p>
-        <p className="mt-2 text-[11px] text-white/50">{projectName} <span className="px-1.5 text-white/20">/</span> interactive mobile preview</p>
+        <p className="mt-2 text-[11px] text-white/75">{projectName} <span className="px-1.5 text-white/45">/</span> interactive mobile preview</p>
       </header>
 
       <div className="project-showcase-runway">

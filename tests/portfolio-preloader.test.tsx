@@ -18,7 +18,7 @@ afterEach(() => {
 describe("portfolio preloader", () => {
   const finishExitTransition = () => {
     const event = new Event("transitionend", { bubbles: true });
-    Object.defineProperty(event, "propertyName", { value: "transform" });
+    Object.defineProperty(event, "propertyName", { value: "translate" });
     act(() => document.querySelector(".portfolio-preloader")?.dispatchEvent(event));
   };
 
@@ -52,6 +52,32 @@ describe("portfolio preloader", () => {
     expect(PRELOADER_CONFIG.minimumDisplayDuration).toBe(1200);
 
     finishExitTransition();
+    expect(screen.queryByRole("status", { name: "Loading portfolio" })).toBeNull();
+    expect(document.getElementById("root")?.inert).toBe(false);
+  });
+
+  it("removes the preloader if the exit transition event never fires", () => {
+    window.history.replaceState({}, "", "/");
+    render(<PortfolioPreloader />);
+    render(<InitialPageReady>Route ready</InitialPageReady>);
+
+    act(() => vi.advanceTimersByTime(PRELOADER_CONFIG.minimumDisplayDuration));
+    expect(screen.getByRole("status", { name: "Loading portfolio" })).toBeTruthy();
+    act(() => vi.advanceTimersByTime(PRELOADER_CONFIG.exitDuration + 100));
+
+    expect(screen.queryByRole("status", { name: "Loading portfolio" })).toBeNull();
+    expect(document.getElementById("root")?.inert).toBe(false);
+  });
+
+  it("uses the reduced-motion exit duration for the safety fallback", () => {
+    vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: true })));
+    window.history.replaceState({}, "", "/");
+    render(<PortfolioPreloader />);
+    render(<InitialPageReady>Route ready</InitialPageReady>);
+
+    act(() => vi.advanceTimersByTime(PRELOADER_CONFIG.minimumDisplayDuration));
+    act(() => vi.advanceTimersByTime(PRELOADER_CONFIG.reducedMotionExitDuration + 100));
+
     expect(screen.queryByRole("status", { name: "Loading portfolio" })).toBeNull();
     expect(document.getElementById("root")?.inert).toBe(false);
   });

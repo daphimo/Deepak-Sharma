@@ -10,6 +10,7 @@ import { EditorialBackLink, EditorialCta, EditorialDetailFrame, EditorialEyebrow
 import ProjectMobileShowcase from "./ProjectMobileShowcase";
 import { readProjectMetrics } from "../lib/project-metrics";
 import { PROFILE_IMAGE_URL, SITE_URL, siteStructuredData, usePageSeo } from "../lib/seo";
+import OversizedClosingFooter from "../components/OversizedClosingFooter";
 
 type Project = Tables<"project">;
 type RelatedProject = Pick<Project, "id" | "name" | "slug" | "image" | "desktop_image" | "mobile_image" | "date" | "category">;
@@ -30,8 +31,8 @@ function ProjectContent({ number, title, html }: { number: string; title: string
     <SectionReveal className="grid gap-5 border-t border-white/10 py-8 md:grid-cols-[100px_1fr] md:gap-10 md:py-12">
       <span className="font-mono text-sm tracking-widest text-[#c6ff3d]">{number}</span>
       <div className="grid gap-5 md:grid-cols-[minmax(180px,.65fr)_minmax(0,1.35fr)] md:gap-12">
-        <h2 className="text-2xl font-medium tracking-[-.035em] sm:text-3xl">{title}</h2>
-        <div className="editorial-richtext max-w-3xl text-[15px] leading-8 text-white/70" dangerouslySetInnerHTML={{ __html: html }} />
+        <h2 className="text-2xl font-medium tracking-[-.02em] sm:text-3xl">{title}</h2>
+        <div className="editorial-richtext max-w-3xl text-[15px] leading-8 text-white/85" dangerouslySetInnerHTML={{ __html: html }} />
       </div>
     </SectionReveal>
   );
@@ -90,7 +91,7 @@ export default function SupabaseProjectDetail() {
   const approach = useMemo(() => sanitizeProjectRichContent(project?.solutions), [project?.solutions]);
   const outcome = useMemo(() => sanitizeProjectRichContent(project?.results), [project?.results]);
   const canonicalPath = slug ? `/projects/${encodeURIComponent(slug)}` : "/projects";
-  const projectType = [project?.type, project?.category, project?.subcategory].filter(Boolean).join(" · ") || "Web development";
+  const projectType = [project?.type, project?.category, project?.subcategory].filter(Boolean).join(" Â· ") || "Web development";
   const defaultProjectTitle = project ? `${project.name} | ${projectType} Case Study by Deepak Sharma` : `${slug?.replace(/-/g, " ") || "Selected project"} | Deepak Sharma`;
   const projectSummary = [project?.solutions, project?.problems, project?.results].map(serializeRichContentToText).find(Boolean);
   const defaultProjectDescription = project ? `${project.name} is a ${projectType.toLowerCase()} case study by Deepak Sharma. ${projectSummary || `Explore the project work and implementation details for ${project.name}.`}`.slice(0, 300) : `Explore ${slug?.replace(/-/g, " ") || "this project"}: project details by Deepak Sharma.`;
@@ -134,8 +135,8 @@ export default function SupabaseProjectDetail() {
     structuredData: projectStructuredData,
   });
 
-  if (loading) return <EditorialDetailFrame syncScrollTrigger><div className="grid min-h-dvh place-items-center px-6 text-sm text-white/55">Loading project&#8230;</div></EditorialDetailFrame>;
-  if (error || !project) return <EditorialDetailFrame syncScrollTrigger><div className="grid min-h-dvh place-items-center px-6 text-center"><div><p className="text-white/65">{error || "Project not found."}</p><Link to="/projects" className="mt-5 inline-flex rounded-sm border border-white/15 px-4 py-2 text-sm text-white transition-colors hover:border-[#c6ff3d]/50 hover:text-[#c6ff3d]">Back to projects</Link></div></div></EditorialDetailFrame>;
+  if (loading) return <EditorialDetailFrame><div className="grid min-h-dvh place-items-center px-6 text-sm text-white/75">Loading project&#8230;</div></EditorialDetailFrame>;
+  if (error || !project) return <EditorialDetailFrame><div className="grid min-h-dvh place-items-center px-6 text-center"><div><p className="text-white/65">{error || "Project not found."}</p><Link to="/projects" className="mt-5 inline-flex rounded-sm border border-white/15 px-4 py-2 text-sm text-white transition-colors hover:border-[#c6ff3d]/50 hover:text-[#c6ff3d]">Back to projects</Link></div></div></EditorialDetailFrame>;
 
   const metadata = [
     ["Category", project.category], ["Subcategory", project.subcategory], ["Status", project.status],
@@ -144,16 +145,16 @@ export default function SupabaseProjectDetail() {
   ];
 
   return (
-    <EditorialDetailFrame syncScrollTrigger>
+    <EditorialDetailFrame>
       <main className="mx-auto w-full max-w-7xl px-5 pb-4 pt-7 sm:px-8 sm:pt-10 lg:px-10">
         <header>
         <div className="flex items-center justify-between gap-4"><EditorialBackLink to="/projects">All projects</EditorialBackLink>{projectUrl && <a href={projectUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm border border-white/15 px-3.5 py-2 text-xs text-white/75 transition-colors hover:border-[#c6ff3d]/60 hover:text-[#c6ff3d]">View live <FiExternalLink aria-hidden="true" /></a>}</div>
           <motion.div initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }} className="pb-8 pt-14 sm:pb-11 sm:pt-20 lg:pt-24">
             <EditorialEyebrow>{project.category || "Selected work"}{project.subcategory ? ` / ${project.subcategory}` : ""}</EditorialEyebrow>
-            <h1 className="mt-5 max-w-5xl text-5xl font-medium leading-[.98] tracking-[-.06em] sm:text-6xl md:text-7xl lg:text-[clamp(4.5rem,9vw,8.5rem)]">{project.name}</h1>
-            {project.seo_description && <p className="mt-6 max-w-2xl text-base leading-7 text-white/60 sm:text-lg sm:leading-8">{project.seo_description}</p>}
-            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-xs text-white/50">{project.date && <span>{dateLabel(project.date)}</span>}{project.type && <span>{project.type}</span>}{project.location && <span>{project.location}</span>}</div>
-            {!!project.tags?.length && <div className="mt-6 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="rounded-full border border-white/12 px-3 py-1.5 text-[11px] text-white/60">{tag}</span>)}</div>}
+            <h1 className="mt-5 max-w-5xl text-5xl font-medium leading-[.98]  sm:text-6xl md:text-7xl lg:text-[clamp(4.5rem,9vw,8.5rem)]">{project.name}</h1>
+            {project.seo_description && <p className="mt-6 max-w-2xl text-base leading-7 text-white/85 sm:text-lg sm:leading-8">{project.seo_description}</p>}
+            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-xs text-white/75">{project.date && <span>{dateLabel(project.date)}</span>}{project.type && <span>{project.type}</span>}{project.location && <span>{project.location}</span>}</div>
+            {!!project.tags?.length && <div className="mt-6 flex flex-wrap gap-2">{project.tags.map((tag) => <span key={tag} className="rounded-full border border-white/12 px-3 py-1.5 text-[11px] text-white/80">{tag}</span>)}</div>}
           </motion.div>
         </header>
 
@@ -164,25 +165,26 @@ export default function SupabaseProjectDetail() {
 
         <div className="grid gap-14 py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16 lg:py-28">
           <div className="min-w-0">
-            <div className="mb-6"><EditorialEyebrow>Behind the work</EditorialEyebrow><h2 className="mt-4 text-3xl font-medium tracking-[-.045em] sm:text-4xl">From first challenge to final experience.</h2></div>
+            <div className="mb-6"><EditorialEyebrow>Behind the work</EditorialEyebrow><h2 className="mt-4 text-3xl font-medium tracking-[-.025em] sm:text-4xl">From first challenge to final experience.</h2></div>
             {challenge && <ProjectContent number="01" title="The Challenge" html={challenge} />}
             {approach && <ProjectContent number="02" title="The Approach" html={approach} />}
             {outcome && <ProjectContent number="03" title="The Outcome" html={outcome} />}
           </div>
           <aside className="h-fit border-t border-white/10 pt-5 lg:sticky lg:top-8 lg:border-t-0 lg:pt-0">
             <EditorialEyebrow>Project details</EditorialEyebrow>
-            <dl className="mt-5 divide-y divide-white/10 border-y border-white/10">{metadata.map(([label, value]) => <div key={label} className="flex items-start justify-between gap-4 py-3.5 text-xs"><dt className="text-white/45">{label}</dt><dd className="max-w-[58%] text-right text-white/80">{value || "Not provided"}</dd></div>)}</dl>
-            {projectUrl && <a href={projectUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-between rounded-sm bg-[#c6ff3d] px-4 py-3 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5 motion-reduce:transition-none">Open project <FiArrowUpRight /></a>}
+            <dl className="mt-5 divide-y divide-white/10 border-y border-white/10">{metadata.map(([label, value]) => <div key={label} className="flex items-start justify-between gap-4 py-3.5 text-xs"><dt className="text-white/72">{label}</dt><dd className="max-w-[58%] text-right text-white/90">{value || "Not provided"}</dd></div>)}</dl>
+            {projectUrl && <a href={projectUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-between rounded-sm bg-[#c6ff3d] px-4 py-3 text-sm font-semibold text-black">Open project <FiArrowUpRight /></a>}
           </aside>
         </div>
 
-        {images.length > 0 && <section className="pb-16 sm:pb-20"><div className="mb-6 flex items-end justify-between gap-4"><div><EditorialEyebrow>More views</EditorialEyebrow><h2 className="mt-3 text-2xl font-medium tracking-tight sm:text-3xl">A closer look</h2></div><span className="font-mono text-[10px] text-white/35">{String(images.length).padStart(2, "0")} IMAGES</span></div><div className="grid items-start gap-4 sm:grid-cols-2">{images.map((src, index) => <figure key={src} className={`overflow-hidden rounded-xl border border-white/10 bg-[#111311] p-3 sm:p-4 ${index === 0 && images.length > 1 ? "sm:row-span-2" : ""}`}><img src={src} alt={`${project.name} additional view ${index + 1}`} loading="lazy" className="mx-auto max-h-[780px] w-full object-contain transition-transform duration-500 hover:scale-[1.015] motion-reduce:transition-none" /></figure>)}</div></section>}
+        {images.length > 0 && <section className="pb-16 sm:pb-20"><div className="mb-6 flex items-end justify-between gap-4"><div><EditorialEyebrow>More views</EditorialEyebrow><h2 className="mt-3 text-2xl font-medium tracking-tight sm:text-3xl">A closer look</h2></div><span className="font-mono text-[10px] text-white/65">{String(images.length).padStart(2, "0")} IMAGES</span></div><div className="grid items-start gap-4 sm:grid-cols-2">{images.map((src, index) => <figure key={src} className={`overflow-hidden rounded-xl border border-white/10 bg-[#111311] p-3 sm:p-4 ${index === 0 && images.length > 1 ? "sm:row-span-2" : ""}`}><img src={src} alt={`${project.name} additional view ${index + 1}`} loading="lazy" className="mx-auto max-h-[780px] w-full object-contain transition-transform duration-500 hover:scale-[1.015] motion-reduce:transition-none" /></figure>)}</div></section>}
 
         <ProjectMobileShowcase key={project.slug} projectName={project.name} mobilePreviewImage={mobilePreviewImage} metrics={projectMetrics} />
 
-        {related.length > 0 && <section className="border-t border-white/10 py-14 sm:py-20"><div className="mb-7 flex items-end justify-between gap-4"><div><EditorialEyebrow>Keep exploring</EditorialEyebrow><h2 className="mt-3 text-2xl font-medium tracking-tight sm:text-3xl">More selected work</h2></div><Link to="/projects" className="text-xs text-white/50 transition-colors hover:text-[#c6ff3d]">All projects ↗</Link></div><div className="grid gap-4 md:grid-cols-3">{related.map((item, index) => { const image = safeImageUrl(item.image) || safeImageUrl(item.desktop_image) || safeImageUrl(item.mobile_image) || "/files/fallback_desktop.png"; return <Link key={item.id} to={`/projects/${item.slug}`} className="group overflow-hidden rounded-sm border border-white/10 bg-[#111311] transition-colors hover:border-[#c6ff3d]/40"><div className="aspect-[1.45] overflow-hidden bg-[#0e100e] p-3"><img src={image} alt={item.name} loading="lazy" className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transition-none" /></div><div className="flex items-center justify-between gap-4 p-4"><div><p className="text-sm font-medium">{item.name}</p><p className="mt-1 text-[11px] text-white/45">{item.category || dateLabel(item.date, { month: "short", year: "numeric" }) || "Selected work"}</p></div><span className="text-white/40 transition-colors group-hover:text-[#c6ff3d]" aria-hidden="true">↗</span></div><span className="sr-only">Related project {index + 1}</span></Link>; })}</div></section>}
+        {related.length > 0 && <section className="border-t border-white/10 py-14 sm:py-20"><div className="mb-7 flex items-end justify-between gap-4"><div><EditorialEyebrow>Keep exploring</EditorialEyebrow><h2 className="mt-3 text-2xl font-medium tracking-tight sm:text-3xl">More selected work</h2></div><Link to="/projects" className="text-xs text-white/75 transition-colors hover:text-[#c6ff3d]">All projects â†—</Link></div><div className="grid gap-4 md:grid-cols-3">{related.map((item, index) => { const image = safeImageUrl(item.image) || safeImageUrl(item.desktop_image) || safeImageUrl(item.mobile_image) || "/files/fallback_desktop.png"; return <Link key={item.id} to={`/projects/${item.slug}`} className="group overflow-hidden rounded-sm border border-white/10 bg-[#111311] transition-colors hover:border-[#c6ff3d]/40"><div className="aspect-[1.45] overflow-hidden bg-[#0e100e] p-3"><img src={image} alt={item.name} loading="lazy" className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transition-none" /></div><div className="flex items-center justify-between gap-4 p-4"><div><p className="text-sm font-medium">{item.name}</p><p className="mt-1 text-[11px] text-white/70">{item.category || dateLabel(item.date, { month: "short", year: "numeric" }) || "Selected work"}</p></div><span className="text-white/65 transition-colors group-hover:text-[#c6ff3d]" aria-hidden="true">â†—</span></div><span className="sr-only">Related project {index + 1}</span></Link>; })}</div></section>}
       </main>
       <EditorialCta />
+      <OversizedClosingFooter />
     </EditorialDetailFrame>
   );
 }

@@ -1,13 +1,20 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Outlet, useLocation } from "react-router-dom";
 import AppRouter from "../src/routes/AppRouter";
 
 vi.mock("../src/components/home/HomePage", () => ({ default: () => "homepage-route" }));
 vi.mock("../src/components/projects/ProjectsListingPage", () => ({ default: () => "projects-listing-route" }));
 vi.mock("../src/projects/ProjectDetail.tsx", () => ({ default: () => "project-detail-route" }));
 vi.mock("../src/components/contact/ContactPage", () => ({ default: () => "contact-route" }));
-vi.mock("../src/components/blogs/BlogsPage", () => ({ default: () => "blog-route" }));
+vi.mock("../src/pages/main-blog", () => ({ default: () => "blogs-listing-route" }));
+vi.mock("../src/pages/blog-article", () => ({ default: () => "blog-article-route" }));
+vi.mock("../src/components/ScopedLenisLayout", () => ({ default: () => <div data-testid="lenis-route-layout"><Outlet /></div> }));
+
+function RouteLocation() {
+  const { pathname } = useLocation();
+  return <output aria-label="Current route">{pathname}</output>;
+}
 
 afterEach(() => cleanup());
 
@@ -16,9 +23,11 @@ describe("application route table", () => {
     ["/", "homepage-route"],
     ["/projects", "projects-listing-route"],
     ["/projects/example", "project-detail-route"],
+    ["/projects/example-two", "project-detail-route"],
+    ["/blogs", "blogs-listing-route"],
+    ["/blogs/shopify-migration-freelance-developer", "blog-article-route"],
+    ["/blogs/magento-to-shopify-migration", "blog-article-route"],
     ["/contact", "contact-route"],
-    ["/blogs", "blog-route"],
-    ["/blogs/example", "blog-route"],
   ])("maps %s to its existing page", async (path, expected) => {
     render(
       <MemoryRouter initialEntries={[path]}>
@@ -26,9 +35,12 @@ describe("application route table", () => {
       </MemoryRouter>,
     );
     expect(await screen.findByText(expected)).toBeTruthy();
+    if (path === "/projects" || path.startsWith("/projects/") || path === "/blogs" || path.startsWith("/blogs/")) {
+      expect(screen.getByTestId("lenis-route-layout")).toBeTruthy();
+    }
   });
 
-  it.each(["/downloads", "/new-updates/projects"])(
+  it.each(["/downloads", "/new-updates/projects", "/retired-content", "/retired-content/example"])(
     "shows not found for retired route %s",
     async (path) => {
       render(<MemoryRouter initialEntries={[path]}><AppRouter /></MemoryRouter>);

@@ -152,7 +152,7 @@ export default function ImpactSection({ isActive = true }: ImpactSectionProps) {
               <button
                 key={id}
                 type="button"
-                className={`impact-nav-button relative grid size-9 shrink-0 place-items-center rounded-full border transition-colors duration-300 sm:size-12 ${selected ? "border-[#C6FF3D]/60 bg-[#C6FF3D]/[.08] text-[#C6FF3D]" : "border-transparent bg-transparent text-white/65 hover:border-white/20 hover:text-white"}`}
+                className={`impact-nav-button relative grid size-9 shrink-0 place-items-center rounded-full border transition-colors duration-300 sm:size-12 ${selected ? "border-[#C6FF3D] bg-[#C6FF3D] text-black" : "border-transparent bg-transparent text-[#C6FF3D] hover:border-[#C6FF3D]/40 hover:bg-transparent hover:text-[#C6FF3D]"}`}
                 onClick={() => selectImpact(index)}
                 onPointerEnter={(event) => moveTooltip(event, label)}
                 onPointerMove={(event) => tooltip?.text === label && moveTooltip(event, label)}

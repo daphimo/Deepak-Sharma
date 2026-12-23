@@ -8,7 +8,6 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import ScrollToTop from "./assets/components/ScrollToTop";
 import PageLoader from "./assets/components/PageLoader";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
-import CursorFollower from "./components/ui/cursor-follower";
 import PortfolioPreloader from "./components/PortfolioPreloader";
 import PublicHeader from "./components/PublicHeader";
 import { getAdminTheme } from "./lib/admin-theme";
@@ -25,13 +24,31 @@ if (window.location.pathname.startsWith("/admin")) {
 
 const AppRouter = lazy(() => import("./routes/AppRouter"));
 const AdminRoutes = lazy(() => import("./routes/AdminRoutes"));
+const CursorFollower = lazy(() => import("./components/ui/cursor-follower"));
 
 const Root = () => {
   const location = useLocation();
   const [preloaderComplete, setPreloaderComplete] = useState(false);
+  const [cursorCapable, setCursorCapable] = useState(false);
   const completePreloader = useCallback(() => setPreloaderComplete(true), []);
   const isAdminRoute =
     location.pathname.startsWith("/admin") || location.pathname.startsWith("/login");
+  useEffect(() => {
+    if (isAdminRoute) {
+      setCursorCapable(false);
+      return;
+    }
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setCursorCapable(finePointer.matches && !reducedMotion.matches);
+    update();
+    finePointer.addEventListener("change", update);
+    reducedMotion.addEventListener("change", update);
+    return () => {
+      finePointer.removeEventListener("change", update);
+      reducedMotion.removeEventListener("change", update);
+    };
+  }, [isAdminRoute]);
   useEffect(() => {
     if (isAdminRoute) {
       document.documentElement.classList.remove("dark", "light");
@@ -47,7 +64,7 @@ const Root = () => {
   return (
     <>
       {!isAdminRoute && <PublicHeader />}
-      {!isAdminRoute && <CursorFollower />}
+      {!isAdminRoute && cursorCapable && <Suspense fallback={null}><CursorFollower /></Suspense>}
       {!isAdminRoute && !preloaderComplete && <PortfolioPreloader onComplete={completePreloader} />}
       <RouteErrorBoundary resetKey={location.key}>
         <Suspense fallback={isAdminRoute ? <div className="admin-loading-card" role="status">Loading admin…</div> : <PageLoader />}>

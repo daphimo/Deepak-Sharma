@@ -1,0 +1,14 @@
+const base='http://127.0.0.1:4173';
+const target=await fetch('http://127.0.0.1:9222/json/new?'+encodeURIComponent(base+'/projects'),{method:'PUT'}).then(r=>r.json());
+const ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise((ok,fail)=>{ws.onopen=ok;ws.onerror=fail});
+let id=0;const pending=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id)}};
+const send=(method,params={})=>new Promise(ok=>{const n=++id;pending.set(n,ok);ws.send(JSON.stringify({id:n,method,params}))});
+const ev=async expression=>(await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true})).result.result.value;
+const pause=ms=>new Promise(ok=>setTimeout(ok,ms));
+const wheel=async(delta=1800)=>{await send('Input.dispatchMouseEvent',{type:'mouseWheel',x:700,y:400,deltaY:delta,deltaX:0});await pause(1600)};
+const state=()=>ev(`({path:location.pathname,scrollY,scrollHeight:document.documentElement.scrollHeight,lenis:document.documentElement.classList.contains('lenis'),title:document.querySelector('h1')?.textContent.trim()})`);
+const clickCard=async(selector)=>{const point=await ev(`(()=>{const a=[...document.querySelectorAll(${JSON.stringify(selector)})].find(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.top>=0&&r.bottom<=innerHeight});if(!a)return null;const r=a.getBoundingClientRect();return {href:a.getAttribute('href'),x:r.left+r.width/2,y:r.top+r.height/2}})()`);if(point){await send('Input.dispatchMouseEvent',{type:'mousePressed',x:point.x,y:point.y,button:'left',clickCount:1});await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:point.x,y:point.y,button:'left',clickCount:1})}return point?.href??null};
+await send('Page.enable');await send('Network.enable');await send('Network.setBypassServiceWorker',{bypass:true});await send('Page.reload',{ignoreCache:true});await pause(2500);await ev(`sessionStorage.removeItem('deepak-portfolio:scroll-positions:v1')`);await send('Page.reload',{ignoreCache:true});await pause(2500);
+await wheel(3300);const projectsBefore=await state();const projectHref=await clickCard('a[href^="/projects/"]');await pause(1600);const projectAfterClick=await state();
+const checks={projectClickStartsAtTop:!!projectHref&&projectAfterClick.path.startsWith('/projects/')&&projectAfterClick.scrollY<2};
+console.log(JSON.stringify({projectsBefore,projectHref,projectAfterClick,checks},null,2));ws.close();if(Object.values(checks).some(v=>!v))process.exitCode=1;

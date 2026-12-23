@@ -1,33 +1,21 @@
-import { FileText, FolderGit2, Shield } from "lucide-react";
+import { FolderGit2, Shield } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 import { useNavigate } from "react-router-dom";
 
 export default function Dashboard() {
-  const [blogCount, setBlogCount] = useState<number | null>(null);
   const [projectCount, setProjectCount] = useState<number | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
     const fetchCounts = async () => {
-      const [{ count: blogs }, { count: projects }] = await Promise.all([
-        supabase.from("blog").select("*", { count: "exact", head: true }),
-        supabase.from("project").select("*", { count: "exact", head: true }),
-      ]);
-      setBlogCount(blogs ?? 0);
+      const { count: projects } = await supabase.from("project").select("*", { count: "exact", head: true });
       setProjectCount(projects ?? 0);
     };
     fetchCounts();
   }, []);
 
   const cards = [
-    {
-      title: "Blogs",
-      value: blogCount === null ? "…" : blogCount,
-      icon: FileText,
-      color: "from-sky-500 to-blue-500",
-      href: "/admin/blogs",
-    },
     {
       title: "Projects",
       value: projectCount === null ? "…" : projectCount,
@@ -51,7 +39,7 @@ export default function Dashboard() {
         <p className="text-gray-600 mt-2">Quick overview of your admin space.</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4">
         {cards.map((card) => {
           const Icon = card.icon;
           return (

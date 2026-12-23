@@ -321,7 +321,7 @@ export class ParticleStudio {
       uniforms: {
         uTime: { value: 0 },
         uScale: { value: 1 },
-        uColor: { value: new THREE.Color("#9a9ab8") },
+        uColor: { value: new THREE.Color("#FFFFFF") },
         uOpacity: { value: 0.7 },
       },
       vertexShader: /* glsl */ `

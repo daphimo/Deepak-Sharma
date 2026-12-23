@@ -105,7 +105,7 @@ export default function FreeAuditForm({ layout }: FreeAuditFormProps) {
       <button
         type="submit"
         disabled={loading}
-        className="mt-2 inline-flex min-h-9 items-center gap-2 rounded-sm border border-[#C6FF3D] bg-[#C6FF3D] px-4 text-xs font-semibold text-[#0b0c0b] transition-[filter,transform,opacity] duration-200 hover:brightness-110 active:scale-[0.98] disabled:cursor-wait disabled:opacity-60 sm:mt-3 sm:min-h-10 sm:px-5 sm:text-sm"
+        className="mt-2 inline-flex min-h-9 items-center gap-2 rounded-sm border border-[#C6FF3D] bg-[#C6FF3D] px-4 text-xs font-semibold text-[#0b0c0b] transition-opacity duration-200 disabled:cursor-wait disabled:opacity-60 sm:mt-3 sm:min-h-10 sm:px-5 sm:text-sm"
       >
         {loading ? "Sending Request..." : "Get My Free Audit"}
         {!loading && <Send aria-hidden="true" className="size-3.5" />}

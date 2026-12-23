@@ -1,0 +1,135 @@
+[
+  {
+    "category": "Development",
+    "title": "Custom Shopify App Development built around your workflow.",
+    "slug": "custom-shopify-app-development",
+    "minToRead": 9,
+    "description": "A practical guide to custom Shopify app development, APIs, app architecture, Shopify Functions and development workflows by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Support",
+    "title": "Dedicated Shopify Developer Support ongoing Shopify development with direct communication.",
+    "description": "Continuous Shopify development support helps a live store stay maintainable while new features, theme changes, app updates and operational improvements are planned and tested. I work directly with merchants as a freelance full-stack developer. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience.",
+    "slug": "dedicated-shopify-partners-support",
+    "minToRead": 5
+  },
+  {
+    "category": "Migration",
+    "title": "Etsy to Shopify Migration build a brand beyond the marketplace.",
+    "description": "Moving Etsy listings into a Shopify store gives makers a place to present their products and brand on their own terms. I approach the project as a new direct-to-customer channel rather than simply copying a marketplace listing. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience.",
+    "slug": "etsy-to-shopify-migration",
+    "minToRead": 6
+  },
+  {
+    "category": "Migration",
+    "title": "GoDaddy to Shopify Migration move the store, keep the domain in control.",
+    "description": "A GoDaddy website or store migration means rebuilding the commerce experience on Shopify while managing domain and email dependencies carefully. The website, registrar and email provider may be separate systems even if they share a brand name. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience.",
+    "slug": "godaddy-to-shopify-migration",
+    "minToRead": 6
+  },
+  {
+    "category": "Migration",
+    "title": "Magento to Shopify Migration rebuild complex commerce without losing the logic.",
+    "slug": "magento-to-shopify-migration",
+    "minToRead": 6,
+    "description": "Magento Open Source and Adobe Commerce migrations involve more than catalog data. The work often includes custom product structures, store views, wholesale pricing, extensions and operational integrations. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Migration",
+    "title": "OpenCart to Shopify Migration move beyond legacy store architecture.",
+    "slug": "opencart-to-shopify-migration",
+    "minToRead": 5,
+    "description": "An OpenCart migration moves a self-hosted catalog and its operational workflows to Shopify. Product options, manufacturer records, extension-specific data and route-based URLs deserve particular attention. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Migration",
+    "title": "Shopify 2.0 Migration make the theme easier to edit and maintain.",
+    "slug": "shopify-2-0-migration",
+    "minToRead": 5,
+    "description": "Moving from a vintage Shopify theme to Online Store 2.0 is primarily a storefront code and content upgrade, not a transfer to a different commerce platform. The goal is a maintainable theme with more reusable and editable sections. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Development",
+    "title": "Shopify Custom Payment Gateway Integration plan supported payment experiences.",
+    "slug": "shopify-custom-payment-gateway-integration",
+    "minToRead": 6,
+    "description": "Payment integration starts with the merchant’s country, checkout requirements, available providers and operational needs. A custom storefront feature is not the same thing as adding an arbitrary new payment processor to Shopify checkout. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Development",
+    "title": "Shopify Custom Theme Development design a storefront that is yours to maintain.",
+    "slug": "shopify-custom-theme-development",
+    "minToRead": 6,
+    "description": "A custom Shopify theme is a storefront built around a merchant’s catalog, content and interaction needs, with a deliberate structure for the theme editor. It should make the shopping experience clear and the code easy to evolve. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Migration",
+    "title": "Shopify Data and Customer Migration make every imported record explainable.",
+    "slug": "shopify-data-and-customer-migration",
+    "minToRead": 6,
+    "description": "Data migration is a controlled transfer of commerce records into Shopify, whether from another platform or another Shopify store. The job is not complete when a file uploads; it is complete when the resulting records meet the agreed business and validation rules. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Support",
+    "title": "Shopify Migration Services a developer-led guide to moving to Shopify.",
+    "slug": "shopify-migration-freelance-developer",
+    "minToRead": 5,
+    "description": "Moving to Shopify is a replatforming project, not just a product export. The storefront, catalog, customer journeys, integrations, domains, SEO and business operations all need an agreed destination plan. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Migration",
+    "title": "Shopify Plus Migration prepare for more complex commerce operations.",
+    "slug": "shopify-plus-migration",
+    "minToRead": 5,
+    "description": "Shopify Plus migration can mean upgrading an existing Shopify store or rebuilding a store from another platform. The decision should reflect actual needs such as checkout, B2B, international operations, integrations and governance. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Design",
+    "title": "Shopify Store Design create a clearer path from discovery to checkout.",
+    "slug": "shopify-store-design",
+    "minToRead": 5,
+    "description": "Shopify store design combines visual brand identity, navigation, product information, mobile behavior and commerce configuration. A premium appearance is useful only when customers understand what they can buy and how to buy it. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Migration",
+    "title": "Shopify to Shopify Store Migration transfer a store without assuming it can be cloned.",
+    "slug": "shopify-to-shopify-store-migration",
+    "minToRead": 6,
+    "description": "A Shopify-to-Shopify migration transfers agreed data and storefront functionality between two separate Shopify stores. It is common for rebrands, mergers, international stores and business restructuring. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Migration",
+    "title": "Squarespace to Shopify Migration preserve the brand while rebuilding commerce.",
+    "slug": "squarespace-to-shopify-migration",
+    "minToRead": 5,
+    "description": "Migrating a Squarespace website or store to Shopify involves both content and a visual rebuild. The goal is to preserve the brand’s design language while choosing a storefront structure suited to its catalog and operations. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Migration",
+    "title": "Webflow to Shopify Migration recreate design as an editable commerce theme.",
+    "slug": "webflow-to-shopify-migration",
+    "minToRead": 5,
+    "description": "A Webflow migration rebuilds the site experience using Shopify’s theme and content architecture. Visual layouts, CMS relationships and interaction behavior need to be translated, not simply copied as static code. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Migration",
+    "title": "Wix to Shopify Migration move the catalog and build a more flexible storefront.",
+    "slug": "wix-to-shopify-migration",
+    "minToRead": 5,
+    "description": "A Wix Stores migration takes supported commerce and content data into a Shopify storefront. The visual layout and functionality need rebuilding, so it is also an opportunity to improve navigation, mobile shopping and maintainability. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Migration",
+    "title": "WooCommerce to Shopify Migration move commerce without carrying plugin dependencies forward.",
+    "slug": "woocommerce-to-shopify-migration",
+    "minToRead": 5,
+    "description": "A WooCommerce migration transfers products, customers, orders and content from WordPress commerce into Shopify. The biggest technical consideration is usually the behavior hidden inside plugins, custom fields and product variation logic. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  },
+  {
+    "category": "Migration",
+    "title": "WordPress to Shopify Migration protect content that brings people to the store.",
+    "slug": "wordpress-to-shopify-migration",
+    "minToRead": 6,
+    "description": "Moving a WordPress site to Shopify involves posts, pages, media, metadata and layout behavior in addition to any commerce data. This guide focuses on content-heavy sites rather than the catalog-specific details of WooCommerce. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+  }
+]

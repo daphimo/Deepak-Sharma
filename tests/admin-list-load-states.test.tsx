@@ -6,15 +6,13 @@ const api = vi.hoisted(() => ({ results: [] as unknown[], from: vi.fn() }));
 vi.mock("../src/lib/supabaseClient", () => ({ supabase: { from: (...args: unknown[]) => api.from(...args) } }));
 
 import ProjectsList from "../src/admin/ProjectsList";
-import BlogsList from "../src/admin/BlogsList";
 
 const cases = [
   { name: "projects", Component: ProjectsList, emptyText: "No projects available." },
-  { name: "blogs", Component: BlogsList, emptyText: "No blogs available." },
 ];
 
 function queue(...results: unknown[]) { api.results = [...results]; }
-function renderList(Component: typeof ProjectsList | typeof BlogsList) {
+function renderList(Component: typeof ProjectsList) {
   return render(<MemoryRouter><Component /></MemoryRouter>);
 }
 
