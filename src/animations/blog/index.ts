@@ -6,10 +6,14 @@ import DesignArt from "./categories/shopify-design/DesignArt";
 import GrowthReliabilityRetainersArt from "./categories/shopify-support/GrowthReliabilityRetainersArt";
 
 export const categoryAnimations: Record<BlogCategory, ComponentType<{ className?: string }>> = {
-  Migration: MigrationArt,
+  AI: DevelopmentArt,
   Development: DevelopmentArt,
-  Design: DesignArt,
-  Support: GrowthReliabilityRetainersArt,
+  Marketing: DevelopmentArt,
+  Shopify: DevelopmentArt,
+  "Shopify Design": DesignArt,
+  "Shopify Development": DevelopmentArt,
+  "Shopify Migration": MigrationArt,
+  "Shopify Support": GrowthReliabilityRetainersArt,
 };
 
 type LegacyAnimationKey = "shopify-migration" | "shopify-development" | "shopify-design" | "shopify-support";

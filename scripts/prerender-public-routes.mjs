@@ -1,6 +1,10 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { StaticRouter } from "react-router-dom";
+import { createServer } from "vite";
 
 const SITE_URL = "https://www.codenirmata.com";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
@@ -58,6 +62,9 @@ function metadata(template, { title, description, path, image = PROFILE_IMAGE, s
 function withBody(template, body) {
   const styles = `<style id="prerender-fallback-styles">[data-prerender-snapshot]{min-height:100dvh;background:#0b0c0b;color:#f1efe8;font-family:"Inter Tight",Inter,Arial,sans-serif;line-height:1.6}[data-prerender-snapshot] main{max-width:76rem;margin:0 auto;padding:clamp(3rem,8vw,7rem) clamp(1.25rem,5vw,4rem)}[data-prerender-snapshot] h1{max-width:18ch;margin:0 0 1.25rem;font-size:clamp(2.5rem,7vw,6rem);font-weight:500;letter-spacing:-.055em;line-height:.98}[data-prerender-snapshot] h2{margin:2.5rem 0 .75rem;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:500;letter-spacing:-.04em;line-height:1.08}[data-prerender-snapshot] p{max-width:68ch;color:#b8b9b2}[data-prerender-snapshot] a{color:#c6ff3d;text-decoration:none}[data-prerender-snapshot] nav{display:flex;flex-wrap:wrap;gap:1.25rem;margin:2rem 0}[data-prerender-snapshot] img{display:block;max-width:min(100%,32rem);height:auto;margin-top:2rem;border:1px solid #ffffff20;object-fit:cover}[data-prerender-snapshot] article{padding-block:1.5rem;border-top:1px solid #ffffff20}[data-prerender-snapshot] dl{display:flex;flex-wrap:wrap;gap:.5rem 1rem;color:#b8b9b2}</style>`;
   return template.replace("</head>", `${styles}\n  </head>`).replace('<div id="root"></div>', `<div id="root"><div data-prerender-snapshot>${body}</div></div>`);
+}
+function withReactBody(template, body) {
+  return template.replace('<div id="root"></div>', `<div id="root"><div data-prerender-snapshot>${body}</div></div>`);
 }
 function pageFile(path) { return join(DIST, ...path.split("/").filter(Boolean), "index.html"); }
 function paragraph(text) { return text ? `<p>${esc(text)}</p>` : ""; }
@@ -132,17 +139,37 @@ for (const project of projectRows) {
 }
 
 const blogEntries = JSON.parse((await readFile(join(ROOT, "src", "data", "blogs.json"), "utf8")).replace(/^\uFEFF/, ""));
-const blogCards = blogEntries.filter((entry) => slugPattern.test(entry.slug || "")).map((entry) => {
-  const path = `/blogs/${entry.slug}`;
-  const title = entry.title || entry.slug;
-  record(path);
-  return `<article><h2><a href="${esc(path)}">${esc(title)}</a></h2>${paragraph(entry.description || "Shopify development, migration, and storefront guidance by Deepak Sharma.")}</article>`;
-}).join("");
+const validBlogs = blogEntries.filter((entry) => slugPattern.test(entry.slug || ""));
+const blogSsr = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "silent", optimizeDeps: { noDiscovery: true, include: [] } });
+const { default: MainBlog } = await blogSsr.ssrLoadModule("/src/pages/main-blog.tsx");
+const { default: AllBlogsPage } = await blogSsr.ssrLoadModule("/src/pages/all-blogs.tsx");
+const renderBlogPage = (Component, path) => renderToStaticMarkup(createElement(StaticRouter, { location: path }, createElement(Component)));
 const blogListingTitle = "Shopify Development, Design & Migration Guides | Deepak Sharma";
 const blogListingDescription = "Practical Shopify guides on store migrations, custom app and theme development, storefront design, and ongoing developer support.";
 const blogListingSchema = siteGraph({ "@type": "CollectionPage", "@id": `${SITE_URL}/blogs#collection`, url: `${SITE_URL}/blogs`, name: blogListingTitle, description: blogListingDescription });
-await output("blogs", withBody(metadata(template, { title: blogListingTitle, description: blogListingDescription, path: "/blogs", schema: blogListingSchema }), `<main><h1>Shopify development, design and migration guides</h1><p>${esc(blogListingDescription)}</p><section>${blogCards}</section></main>`));
+await output("blogs", withReactBody(metadata(template, { title: blogListingTitle, description: blogListingDescription, path: "/blogs", schema: blogListingSchema }), renderBlogPage(MainBlog, "/blogs")));
 record("/blogs");
+
+const archivePageSize = 18;
+const archivePageCount = Math.max(1, Math.ceil(validBlogs.length / archivePageSize));
+const archiveDescription = "Explore every practical article and guide from Deepak Sharma, covering Shopify, ecommerce, design, development, migration, and store growth.";
+for (let page = 1; page <= archivePageCount; page += 1) {
+  const canonicalPath = `/all-blogs?page=${page}`;
+  const title = page === 1 ? "All Shopify Articles & Guides | Deepak Sharma" : `All Shopify Articles & Guides, Page ${page} | Deepak Sharma`;
+  const pageUrl = new URL(canonicalPath, SITE_URL).href;
+  const archiveSchema = siteGraph(
+    { "@type": "CollectionPage", "@id": `${pageUrl}#collection`, url: pageUrl, name: title, description: archiveDescription },
+    { "@type": "BreadcrumbList", "@id": `${pageUrl}#breadcrumb`, itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Articles", item: `${SITE_URL}/blogs` },
+      { "@type": "ListItem", position: 3, name: `All Articles, page ${page}`, item: pageUrl },
+    ] },
+  );
+  const filePath = page === 1 ? "all-blogs" : `all-blogs/page/${page}`;
+  await output(filePath, withReactBody(metadata(template, { title, description: archiveDescription, path: canonicalPath, schema: archiveSchema }), renderBlogPage(AllBlogsPage, canonicalPath)));
+  record(canonicalPath);
+}
+await blogSsr.close();
 
 function treeText(node) {
   if (typeof node === "string") return node;
@@ -162,6 +189,7 @@ function findArticleSections(nodes, output = []) {
 for (const entry of blogEntries) {
   if (!slugPattern.test(entry.slug || "")) continue;
   const path = `/blogs/${entry.slug}`;
+  record(path);
   let article = null;
   try { article = JSON.parse(await readFile(join(ROOT, "src", "content", "blog-reference", `${entry.slug}.json`), "utf8")); } catch { /* Existing unmatched blogs remain available through the SPA route. */ }
   const title = article?.title || entry.title || entry.slug;
