@@ -9,9 +9,9 @@
 }
 .reference-blog-root:before {content:"";position:absolute;inset:0 0 auto;height:740px;pointer-events:none;background:radial-gradient(ellipse at 76% 16%,rgba(198,255,61,.09),transparent 48%),linear-gradient(180deg,#171914 0%,var(--bg) 88%);z-index:-1
 }
-.reference-blog-root a {color:var(--lime);text-decoration:none
+.reference-blog-root a {text-decoration:none
 }
-.reference-blog-root a:hover {text-decoration:underline
+.reference-blog-root a:hover {text-decoration:none
 }
 .reference-blog-root button {font:inherit
 }
@@ -35,7 +35,7 @@
 }
 .reference-blog-root .toc nav {display:flex;flex-direction:column;gap:3px
 }
-.reference-blog-root .toc a {color:#aeb4a7;font-size:13px;line-height:1.45;padding:8px 10px;border-left:2px solid transparent;border-radius:0 7px 7px 0;transition:color .2s,background .2s,border-color .2s
+.reference-blog-root .toc a {color:#aeb4a7;font-size:13px;line-height:1.45;padding:2px 10px;border-left:2px solid transparent;border-radius:0 7px 7px 0;transition:color .2s,background .2s,border-color .2s
 }
 .reference-blog-root .toc a:hover {color:var(--text);text-decoration:none
 }

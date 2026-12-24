@@ -150,7 +150,7 @@ export default function SquarespaceToShopifyMigration() {
     </header>
     <main className={"article-shell [border-top:1px_solid_rgba(255,255,255,.045)] [padding:60px_0_90px] [background:linear-gradient(180deg,#151613,var(--bg)_300px)] max-[760px]:[padding:32px_0_62px]"}>
       <div className={"wrap article-layout [width:min(var(--max),calc(100%_-_56px))] [margin:auto] max-[760px]:[width:calc(100%_-_32px)] [display:grid] [grid-template-columns:250px_minmax(0,760px)] [gap:76px] [align-items:start] [justify-content:center] max-[1050px]:[grid-template-columns:210px_minmax(0,760px)] max-[1050px]:[gap:38px] max-[760px]:[display:block]"}>
-        <aside className={"toc [position:sticky] [top:78px] [border:1px_solid_var(--line)] [background:rgba(25,27,24,.9)] [backdrop-filter:blur(14px)] [border-radius:14px] [padding:20px_17px] [max-height:calc(100vh_-_56px)] [overflow:auto] [scrollbar-width:thin] [scrollbar-color:var(--line)_transparent] max-[760px]:[position:relative] max-[760px]:[top:auto] max-[760px]:[margin-bottom:36px] max-[760px]:[max-height:none]"}>
+        <aside className={"toc [position:sticky] [top:80px]  [border:1px_solid_var(--line)] [background:rgba(25,27,24,.9)] [backdrop-filter:blur(14px)] [border-radius:14px] [padding:20px_17px] [max-height:calc(100vh_-_56px)] [overflow:auto] [scrollbar-width:thin] [scrollbar-color:var(--line)_transparent] max-[760px]:[position:relative] max-[760px]:[top:auto] max-[760px]:[margin-bottom:36px] max-[760px]:[max-height:none]"}>
           <p className={"toc-head [font-size:12px] [font-weight:800] [letter-spacing:.1em] [text-transform:uppercase] [color:var(--muted)] [margin:0_0_14px]"}>
             {"On this page"}
           </p>

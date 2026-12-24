@@ -55,6 +55,11 @@
   ],
   "redirects": [],
   "rewrites": [
+    {
+      "source": "/all-blogs",
+      "has": [{ "type": "query", "key": "page", "value": "2" }],
+      "destination": "/all-blogs/page/2/index.html"
+    },
     { "source": "/projects", "destination": "/projects/index.html" },
     { "source": "/projects/:slug", "destination": "/projects/:slug/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },

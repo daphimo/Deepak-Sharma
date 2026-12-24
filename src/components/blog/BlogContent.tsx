@@ -23,6 +23,12 @@ const contentBySlug: Record<string, LazyExoticComponent<ComponentType>> = {
   "wix-to-shopify-migration": lazy(() => import("../../content/blogs/wix-to-shopify-migration")),
   "woocommerce-to-shopify-migration": lazy(() => import("../../content/blogs/woocommerce-to-shopify-migration")),
   "wordpress-to-shopify-migration": lazy(() => import("../../content/blogs/wordpress-to-shopify-migration")),
+  "shopify-seo-apps-ai-search-guide": lazy(() => import("../../content/blogs/shopify-seo-apps-ai-search-guide")),
+  "shopify-platform-comparison-migration-guide": lazy(() => import("../../content/blogs/shopify-platform-comparison-migration-guide")),
+  "shopify-dropshipping-supplier-guide": lazy(() => import("../../content/blogs/shopify-dropshipping-supplier-guide")),
+  "shopify-payments-pos-fulfillment-guide": lazy(() => import("../../content/blogs/shopify-payments-pos-fulfillment-guide")),
+  "shopify-pricing-store-setup-guide": lazy(() => import("../../content/blogs/shopify-pricing-store-setup-guide")),
+  "shopify-themes-dawn-design-mobile-ux-guide": lazy(() => import("../../content/blogs/shopify-themes-dawn-design-mobile-ux-guide")),
 };
 
 function ArticleFallback() {
