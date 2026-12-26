@@ -1,6 +1,3 @@
-// A waiting worker must ignore SKIP_WAITING messages. Tabs running the legacy
-// autoUpdate bundle send that message automatically; accepting it would
-// recreate the production reload loop during migration.
 import { cleanupOutdatedCaches, precacheAndRoute } from "workbox-precaching";
 import { registerRoute } from "workbox-routing";
 import { ExpirationPlugin } from "workbox-expiration";
@@ -16,17 +13,23 @@ type PortfolioWorker = {
   clients: { claim: () => Promise<void> };
 };
 const worker = self as unknown as PortfolioWorker;
+let activationRequested = false;
 
 worker.addEventListener("message", (event) => {
-  // Deliberately accept only our namespaced update signal, never generic
-  // SKIP_WAITING messages sent by already-open legacy tabs.
-  if (event.data?.type === "PORTFOLIO_ACTIVATE_UPDATE") {
+  // Accept the legacy autoUpdate signal and the current namespaced signal,
+  // but request activation only once per waiting worker.
+  if (
+    !activationRequested &&
+    (event.data?.type === "PORTFOLIO_ACTIVATE_UPDATE" || event.data?.type === "SKIP_WAITING")
+  ) {
+    activationRequested = true;
     event.waitUntil(worker.skipWaiting());
   }
 });
 
 worker.addEventListener("activate", (event) => {
-  event.waitUntil(worker.clients.claim());
+  // Delete only the known legacy HTML cache; preserve unrelated storage.
+  event.waitUntil(Promise.all([worker.clients.claim(), caches.delete("document-cache-v1")]));
 });
 
 // @ts-expect-error Workbox injects this manifest symbol into the service worker build.
