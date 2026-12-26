@@ -2,15 +2,17 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BookOpenText, BriefcaseBusiness, House, Mail } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
+import CertificatePaginationIcon from "@/components/certificates/CertificatePaginationIcon";
 
 const scrollOnThreshold = 88;
 const scrollOffThreshold = 54;
 
 const navigation = [
-  { to: "/", label: "Home", Icon: House, slide: 0, isActive: (path: string) => path === "/" },
-  { to: "/projects", label: "Projects", Icon: BriefcaseBusiness, isActive: (path: string) => path === "/projects" || path.startsWith("/projects/") },
-  { to: "/blogs", label: "Article", Icon: BookOpenText, isActive: (path: string) => path === "/blogs" || path.startsWith("/blogs/") || path.startsWith("/all-blogs") },
-  { to: "/contact", label: "Contact", Icon: Mail, isActive: (path: string) => path === "/contact" },
+  { to: "/", label: "Intro", Icon: House, slide: 0, isActive: (path: string) => path === "/" },
+  { to: "/projects", label: "Work", Icon: BriefcaseBusiness, isActive: (path: string) => path === "/projects" || path.startsWith("/projects/") },
+  { to: "/certificate", label: "Credentials", Icon: CertificatePaginationIcon, isActive: (path: string) => path === "/certificate" },
+  { to: "/blogs", label: "Journal", Icon: BookOpenText, isActive: (path: string) => path === "/blogs" || path.startsWith("/blogs/") || path.startsWith("/all-blogs") },
+  { to: "/contact", label: "Connect", Icon: Mail, isActive: (path: string) => path === "/contact" },
 ];
 
 export default function PublicHeader() {

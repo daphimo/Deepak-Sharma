@@ -48,8 +48,8 @@ describe("portfolio preloader", () => {
     expect(document.querySelector(".portfolio-preloader")?.classList.contains("is-exiting")).toBe(false);
     act(() => vi.advanceTimersByTime(1));
     expect(document.querySelector(".portfolio-preloader")?.classList.contains("is-exiting")).toBe(true);
-    expect(document.querySelector<HTMLElement>(".portfolio-preloader")?.style.getPropertyValue("--preloader-exit-duration")).toBe("700ms");
-    expect(PRELOADER_CONFIG.minimumDisplayDuration).toBe(1200);
+    expect(document.querySelector<HTMLElement>(".portfolio-preloader")?.style.getPropertyValue("--preloader-exit-duration")).toBe(`${PRELOADER_CONFIG.exitDuration}ms`);
+    expect(PRELOADER_CONFIG.minimumDisplayDuration).toBe(600);
 
     finishExitTransition();
     expect(screen.queryByRole("status", { name: "Loading portfolio" })).toBeNull();

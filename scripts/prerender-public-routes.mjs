@@ -107,6 +107,14 @@ const homeSchema = siteGraph({ "@type": "WebPage", "@id": `${SITE_URL}/#home`, u
 await output("", withBody(metadata(template, { title: homeTitle, description: homeDescription, path: "/", schema: homeSchema }), homeBody));
 record("/");
 
+const certificateTitle = "Certificates & Professional Credentials | Portfolio";
+const certificateDescription = "Explore Microsoft Learn achievements and professional learning credentials earned by Deepak Sharma.";
+const certificatePath = "/certificate";
+const certificateSchema = siteGraph({ "@type": "CollectionPage", "@id": `${SITE_URL}${certificatePath}#collection`, url: `${SITE_URL}${certificatePath}`, name: certificateTitle, description: certificateDescription });
+const certificateBody = `<main><section><p>PROFESSIONAL DEVELOPMENT</p><h1>Certified. Always Learning.</h1><p>${esc(certificateDescription)}</p></section><section><h2>Microsoft Learn achievements</h2><article><h3>Build agent-driven workflows using Microsoft Foundry</h3><img src="/certificates/previews/build-agent-driven-workflows-using-microsoft-foundry.webp" alt="Microsoft Learn achievement: Build agent-driven workflows using Microsoft Foundry" width="720" /><p><a href="/certificate">Explore all certificates</a></p></article></section></main>`;
+await output("certificate", withBody(metadata(template, { title: certificateTitle, description: certificateDescription, path: certificatePath, schema: certificateSchema }), certificateBody));
+record(certificatePath);
+
 const projectRows = projects.filter((item) => slugPattern.test(item.slug || ""));
 const projectCards = projectRows.map((item) => {
   const image = safeImage(item.desktop_image || item.image || item.mobile_image);
