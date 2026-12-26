@@ -1,5 +1,6 @@
 # Brand Color & Design Guide
 
+
 This guide records the styling implemented in the repository as inspected on 2026-12-26. It is a maintenance reference, not a replacement palette. The main public portfolio uses a dark charcoal/near-black foundation and vivid lime accent. Some reusable token defaults and several intentionally isolated page systems differ; those differences are called out below.
 
 ## Brand Color Palette
