@@ -9,6 +9,7 @@ import { safeExternalWebUrl, safeImageUrl } from "../lib/portfolio-urls";
 import { EditorialBackLink, EditorialCta, EditorialDetailFrame, EditorialEyebrow } from "../components/EditorialDetailFrame";
 import ProjectMobileShowcase from "./ProjectMobileShowcase";
 import { readProjectMetrics } from "../lib/project-metrics";
+import { withRequestRetry } from "../lib/request-timeout";
 import { PROFILE_IMAGE_URL, SITE_URL, siteStructuredData, usePageSeo } from "../lib/seo";
 import OversizedClosingFooter from "../components/OversizedClosingFooter";
 
@@ -55,15 +56,18 @@ export default function SupabaseProjectDetail() {
     const fetchProject = async () => {
       try {
         if (!slug) throw new Error("Project slug missing");
-        const { data, error: projectError } = await supabase.from("project").select("*").eq("slug", slug).single();
+        const { data, error: projectError } = await withRequestRetry(
+          () => supabase.from("project").select("*").eq("slug", slug).single(), 10000, "Project request",
+        );
         if (projectError) throw projectError;
         if (!active) return;
         setProject(data);
-        const { data: relatedData } = await supabase.from("project")
+        const { data: relatedData, error: relatedError } = await withRequestRetry(() => supabase.from("project")
           .select("id, name, slug, image, desktop_image, mobile_image, date, category")
           .neq("slug", slug)
           .order("created_at", { ascending: false })
-          .limit(3);
+          .limit(3), 8000, "Related projects request");
+        if (relatedError) console.warn("[portfolio] Related projects unavailable", relatedError.message);
         if (active) setRelated((relatedData ?? []) as RelatedProject[]);
       } catch (err) {
         if (active) setError(err instanceof Error ? err.message : "Failed to load project");

@@ -4,7 +4,14 @@ import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 import path from "path";
 
+const appBuildId = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12)
+  || process.env.VERCEL_DEPLOYMENT_ID
+  || process.env.GITHUB_SHA?.slice(0, 12)
+  || process.env.BUILD_ID
+  || "local";
+
 export default defineConfig({
+  define: { __PORTFOLIO_BUILD_ID__: JSON.stringify(appBuildId) },
   resolve: {
     dedupe: ["react", "react-dom"],
     alias: {

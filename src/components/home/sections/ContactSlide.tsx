@@ -6,6 +6,7 @@ import type { Tables } from "@/types/database.types";
 import FreeAuditForm from "@/components/contact/FreeAuditForm";
 import LunarGravityCard from "./LunarGravityCard";
 import { safeEmailHref, safeExternalWebUrl, safePhoneHref, safeWebUrl } from "@/lib/portfolio-urls";
+import { withRequestRetry } from "@/lib/request-timeout";
 
 type ContentItem = { name: string; file: string; storagePath?: string; kind?: string };
 type ContactInfo = Pick<Tables<"Contents">, "Email" | "Phone" | "Downloads">;
@@ -34,19 +35,13 @@ function ContactSlide() {
 
   useEffect(() => {
     let mounted = true;
-    let timeoutId: ReturnType<typeof setTimeout>;
-    const request = supabase.from("Contents").select("Email, Phone, Downloads").limit(1).maybeSingle();
-    const timeout = new Promise<never>((_, reject) => {
-      timeoutId = setTimeout(() => reject(new Error("Contact details request timed out")), 12000);
-    });
-    void Promise.race([request, timeout]).then(({ data, error }) => {
+    void withRequestRetry(() => supabase.from("Contents").select("Email, Phone, Downloads").limit(1).maybeSingle(), 10000, "Contact details request").then(({ data, error }) => {
       if (!mounted) return;
       if (data) setContactInfo({ Email: data.Email, Phone: data.Phone, Downloads: data.Downloads });
       if (error) setContactError("Contact details could not be loaded. Please use the form or social links below.");
     }).catch(() => {
       if (mounted) setContactError("Contact details could not be loaded. Please use the form or social links below.");
     }).finally(() => {
-      clearTimeout(timeoutId);
       if (mounted) setContactLoading(false);
     });
     return () => { mounted = false; };

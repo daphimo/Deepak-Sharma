@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import OrbitImages, { type OrbitImage } from "@/components/OrbitImages";
 import { supabase } from "@/lib/supabaseClient";
 import { safeImageUrl } from "@/lib/portfolio-urls";
+import { withRequestRetry } from "@/lib/request-timeout";
 
 const MAX_ORBIT_PROJECTS = 12;
 const PROJECT_QUERY_LIMIT = 48;
@@ -49,12 +50,12 @@ async function imageIsUsable(src: string): Promise<boolean> {
 }
 
 async function loadOrbitProjects(): Promise<OrbitProject[]> {
-  const { data, error } = await supabase
+  const { data, error } = await withRequestRetry(() => supabase
     .from("project")
     .select("id, name, slug, image, desktop_image, mobile_image, category, created_at, status")
     .eq("status", "Completed")
     .order("created_at", { ascending: false, nullsFirst: false })
-    .limit(PROJECT_QUERY_LIMIT);
+    .limit(PROJECT_QUERY_LIMIT), 10000, "Selected work request");
 
   if (error) throw error;
 

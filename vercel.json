@@ -62,6 +62,7 @@
     },
     { "source": "/projects", "destination": "/projects/index.html" },
     { "source": "/projects/:slug", "destination": "/projects/:slug/index.html" },
+    { "source": "/certificate", "destination": "/certificate/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },
     { "source": "/admin", "destination": "/index.html" },
     { "source": "/admin/:path*", "destination": "/index.html" },

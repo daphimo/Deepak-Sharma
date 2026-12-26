@@ -3,6 +3,7 @@ import { Component, type ErrorInfo, type ReactNode } from "react";
 type RouteErrorBoundaryProps = {
   children: ReactNode;
   resetKey?: string | number;
+  fallback?: ReactNode;
 };
 
 type RouteErrorBoundaryState = {
@@ -20,11 +21,13 @@ export default class RouteErrorBoundary extends Component<
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    if (import.meta.env.DEV) {
-      console.error("A route or portfolio section failed to render:", error, info.componentStack);
-    } else {
-      console.error("A route or portfolio section failed to render.", error.name);
-    }
+    console.error("[portfolio] Render failure", {
+      buildId: __PORTFOLIO_BUILD_ID__,
+      name: error.name,
+      message: error.message,
+      stack: import.meta.env.DEV ? error.stack : undefined,
+      componentStack: info.componentStack,
+    });
   }
 
   componentDidUpdate(previousProps: RouteErrorBoundaryProps) {
@@ -43,19 +46,20 @@ export default class RouteErrorBoundary extends Component<
 
   render() {
     if (!this.state.error) return this.props.children;
+    if (this.props.fallback !== undefined) return this.props.fallback;
 
     return (
       <section
         role="alert"
         aria-labelledby="route-error-title"
-        className="flex min-h-[60vh] w-full items-center justify-center bg-[var(--background)] px-5 py-12 text-[var(--foreground)]"
+        className="flex min-h-dvh w-full items-center justify-center bg-[#0b0c0b] px-5 py-12 text-[#f5f5f2]"
       >
         <div className="w-full max-w-xl rounded-2xl border border-white/15 bg-black/40 p-6 shadow-xl sm:p-8">
           <h1 id="route-error-title" className="text-2xl font-semibold tracking-tight">
-            This page couldn&apos;t load
+            Something didn&apos;t load correctly.
           </h1>
           <p className="mt-3 text-sm leading-6 opacity-75">
-            An unexpected error interrupted this page. You can try again or reload the site.
+            Please try again to continue exploring the portfolio.
           </p>
           {import.meta.env.DEV && (
             <details className="mt-5 rounded-lg border border-white/10 p-3 text-xs">
