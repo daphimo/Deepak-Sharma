@@ -7,6 +7,7 @@ import type { Topology, GeometryCollection, GeometryObject } from "topojson-spec
 import type { GeoPermissibleObjects } from "d3";
 import { Linkedin, Mail, Phone } from "lucide-react";
 import { supabase } from "@/lib/supabaseClient";
+import { withRequestRetry } from "@/lib/request-timeout";
 import type { Tables } from "@/types/database.types";
 import FreeAuditForm from "@/components/contact/FreeAuditForm";
 import { SITE_URL, usePageSeo, siteStructuredData } from "@/lib/seo";
@@ -714,9 +715,12 @@ export default function ContactWithGlobe() {
 
   useEffect(() => {
     let active = true;
-    void supabase.from("Contents").select("Email, Phone").limit(1).maybeSingle().then(({ data }) => {
-      if (active && data) setContactInfo({ Email: data.Email, Phone: data.Phone });
-    });
+    void withRequestRetry(() => supabase.from("Contents").select("Email, Phone").limit(1).maybeSingle(), 8000, "Contact details request")
+      .then(({ data, error }) => {
+        if (error) console.warn("[portfolio] Contact details unavailable", error.message);
+        if (active && data) setContactInfo({ Email: data.Email, Phone: data.Phone });
+      })
+      .catch((error: unknown) => console.warn("[portfolio] Contact details unavailable", error));
     return () => { active = false; };
   }, []);
 

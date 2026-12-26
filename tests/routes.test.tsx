@@ -1,20 +1,16 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { MemoryRouter, Outlet, useLocation } from "react-router-dom";
+import { MemoryRouter, Outlet } from "react-router-dom";
 import AppRouter from "../src/routes/AppRouter";
 
 vi.mock("../src/components/home/HomePage", () => ({ default: () => "homepage-route" }));
 vi.mock("../src/components/projects/ProjectsListingPage", () => ({ default: () => "projects-listing-route" }));
 vi.mock("../src/projects/ProjectDetail.tsx", () => ({ default: () => "project-detail-route" }));
 vi.mock("../src/components/contact/ContactPage", () => ({ default: () => "contact-route" }));
+vi.mock("../src/routes/CertificatesPage", () => ({ default: () => "certificates-route" }));
 vi.mock("../src/pages/main-blog", () => ({ default: () => "blogs-listing-route" }));
 vi.mock("../src/pages/blog-article", () => ({ default: () => "blog-article-route" }));
 vi.mock("../src/components/ScopedLenisLayout", () => ({ default: () => <div data-testid="lenis-route-layout"><Outlet /></div> }));
-
-function RouteLocation() {
-  const { pathname } = useLocation();
-  return <output aria-label="Current route">{pathname}</output>;
-}
 
 afterEach(() => cleanup());
 
@@ -24,6 +20,7 @@ describe("application route table", () => {
     ["/projects", "projects-listing-route"],
     ["/projects/example", "project-detail-route"],
     ["/projects/example-two", "project-detail-route"],
+    ["/certificate", "certificates-route"],
     ["/blogs", "blogs-listing-route"],
     ["/blogs/shopify-migration-freelance-developer", "blog-article-route"],
     ["/blogs/magento-to-shopify-migration", "blog-article-route"],
@@ -35,7 +32,7 @@ describe("application route table", () => {
       </MemoryRouter>,
     );
     expect(await screen.findByText(expected)).toBeTruthy();
-    if (path === "/projects" || path.startsWith("/projects/") || path === "/blogs" || path.startsWith("/blogs/")) {
+    if (path === "/projects" || path.startsWith("/projects/") || path === "/certificate" || path === "/blogs" || path.startsWith("/blogs/")) {
       expect(screen.getByTestId("lenis-route-layout")).toBeTruthy();
     }
   });

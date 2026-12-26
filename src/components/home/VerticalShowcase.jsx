@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { BookOpen, BriefcaseBusiness, Code2, House, Mail } from 'lucide-react'
+import CertificatePaginationIcon from '@/components/certificates/CertificatePaginationIcon'
 import { useReducedMotion } from 'framer-motion'
 import RouteErrorBoundary from '../RouteErrorBoundary'
 import { subscribeToPortfolioPreloaderComplete } from '@/lib/portfolio-preloader-lifecycle'
@@ -12,28 +13,33 @@ const ContactSlide = lazy(() => import('./sections/ContactSlide'))
 const OrbitalHeroDemo = lazy(() => import('./sections/OrbitalHeroDemo'))
 const StackFeatureSection = lazy(() => import('./sections/StackFeatureSection'))
 const WorkSlide = lazy(() => import('./sections/WorkSlide'))
+const CertificatesSlide = lazy(() => import('@/components/certificates/CertificatesSlide'))
 
 const slides = [
-  { label: 'Introduction', Slide: RobotHeroDemo },
-  { label: 'Projects', Slide: WorkSlide },
-  { label: 'Knowledge', Slide: OrbitalHeroDemo },
-  { label: 'Technologies', Slide: StackFeatureSection },
-  { label: 'Contact', Slide: ContactSlide },
+  { id: 'introduction', label: 'Introduction', Slide: RobotHeroDemo },
+  { id: 'projects', label: 'Projects', Slide: WorkSlide },
+  { id: 'certificates', label: 'Certificates', Slide: CertificatesSlide },
+  { id: 'knowledge', label: 'Knowledge', Slide: OrbitalHeroDemo },
+  { id: 'technologies', label: 'Technologies', Slide: StackFeatureSection },
+  { id: 'contact', label: 'Contact', Slide: ContactSlide },
 ]
 const sectionNavigation = [
-  { label: 'Introduction', Icon: House, slide: 0 },
-  { label: 'Projects', Icon: BriefcaseBusiness, slide: 1 },
-  { label: 'Knowledge', Icon: BookOpen, slide: 2 },
-  { label: 'Technologies', Icon: Code2, slide: 3 },
-  { label: 'Contact', Icon: Mail, slide: 4 },
+  { id: 'introduction', label: 'Introduction', Icon: House },
+  { id: 'projects', label: 'Projects', Icon: BriefcaseBusiness },
+  { id: 'certificates', label: 'Certificates', Icon: CertificatePaginationIcon },
+  { id: 'knowledge', label: 'Knowledge', Icon: BookOpen },
+  { id: 'technologies', label: 'Technologies', Icon: Code2 },
+  { id: 'contact', label: 'Contact', Icon: Mail },
 ]
+sectionNavigation.forEach((item) => { item.slide = slides.findIndex(({ id }) => id === item.id) })
+const certificatesSlideIndex = slides.findIndex(({ id }) => id === 'certificates')
 
-function ShowcaseSlide({ Slide, keepMounted = false }) {
+function ShowcaseSlide({ Slide, keepMounted = false, certificateShuffleEntrance, onCertificateShuffleComplete }) {
   const { isActive, isPrev, isNext } = useSwiperSlide()
   if (!keepMounted && !isActive && !isPrev && !isNext) return null
   return <RouteErrorBoundary resetKey={Slide}>
     <Suspense fallback={<div className="h-full min-h-full w-full bg-[#0b0c0b]" aria-hidden="true" />}>
-      <Slide embedded isActive={isActive} />
+      <Slide embedded isActive={isActive} certificateShuffleEntrance={certificateShuffleEntrance} onCertificateShuffleComplete={onCertificateShuffleComplete} />
     </Suspense>
   </RouteErrorBoundary>
 }
@@ -41,6 +47,8 @@ function ShowcaseSlide({ Slide, keepMounted = false }) {
 export default function VerticalShowcase() {
   const swiperRef = useRef(null)
   const [activeIndex, setActiveIndex] = useState(0)
+  const [certificateShuffleEntrance, setCertificateShuffleEntrance] = useState(false)
+  const certificateShufflePlayedRef = useRef(false)
   const [openingComplete, setOpeningComplete] = useState(false)
   const [mobileViewport, setMobileViewport] = useState(() => typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 760px)').matches)
   const reduceMotion = useReducedMotion()
@@ -76,6 +84,12 @@ export default function VerticalShowcase() {
         onSwiper={(swiper) => { swiperRef.current = swiper }}
         onSlideChange={(swiper) => {
           setActiveIndex(swiper.activeIndex)
+          if (openingComplete && swiper.activeIndex === certificatesSlideIndex && !certificateShufflePlayedRef.current) {
+            certificateShufflePlayedRef.current = true
+            setCertificateShuffleEntrance(true)
+          } else if (swiper.activeIndex !== certificatesSlideIndex && certificateShufflePlayedRef.current) {
+            setCertificateShuffleEntrance(false)
+          }
           window.dispatchEvent(new CustomEvent('portfolio:sectionchange', { detail: { index: swiper.activeIndex } }))
         }}
         className="relative z-10 h-full w-full overflow-hidden bg-transparent"
@@ -92,9 +106,14 @@ export default function VerticalShowcase() {
         resistanceRatio={0}
         aria-label="Portfolio sections"
       >
-        {slides.map(({ label, Slide, keepMounted }) => (
-          <SwiperSlide key={label} aria-label={label} className="flex h-full min-h-svh w-full items-stretch justify-stretch overflow-hidden bg-transparent [&>*]:h-full [&>*]:min-h-0 [&>*]:min-w-0 [&>*]:w-full">
-          <ShowcaseSlide Slide={Slide} keepMounted={keepMounted} />
+        {slides.map(({ id, label, Slide, keepMounted }) => (
+          <SwiperSlide key={id} aria-label={label} className="flex h-full min-h-svh w-full items-stretch justify-stretch overflow-hidden bg-transparent [&>*]:h-full [&>*]:min-h-0 [&>*]:min-w-0 [&>*]:w-full">
+          <ShowcaseSlide
+            Slide={Slide}
+            keepMounted={keepMounted}
+            certificateShuffleEntrance={certificateShuffleEntrance}
+            onCertificateShuffleComplete={() => setCertificateShuffleEntrance(false)}
+          />
           </SwiperSlide>
         ))}
       </Swiper>

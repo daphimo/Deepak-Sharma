@@ -8,18 +8,19 @@ vi.mock("../src/components/home/sections/OrbitalHeroDemo", () => ({ default: () 
 vi.mock("../src/components/home/sections/StackFeatureSection", () => ({ default: () => null }));
 vi.mock("../src/components/home/sections/ContactSlide", () => ({ default: () => null }));
 vi.mock("../src/components/home/sections/WorkSlide", () => ({ default: () => null }));
+vi.mock("../src/components/certificates/CertificatesSlide", () => ({ default: () => <div>Certificates slide</div> }));
 
 afterEach(() => cleanup());
 
 describe("portfolio slide navigation", () => {
-  it("keeps five labeled controls and updates the active slide when selected", async () => {
+  it("keeps six labeled controls and updates the active slide when selected", async () => {
     render(<VerticalShowcase />);
     const navigation = screen.getByRole("navigation", { name: "Portfolio slides" });
     expect(screen.getByRole("region", { name: "Portfolio sections" })).toBeTruthy();
     const buttons = within(navigation).getAllByRole("button");
-    const labels = ["Introduction", "Projects", "Knowledge", "Technologies", "Contact"];
+    const labels = ["Introduction", "Projects", "Certificates", "Knowledge", "Technologies", "Contact"];
 
-    expect(buttons).toHaveLength(5);
+    expect(buttons).toHaveLength(6);
     expect(buttons[0].getAttribute("aria-current")).toBe("step");
 
     for (const [index, label] of labels.entries()) {

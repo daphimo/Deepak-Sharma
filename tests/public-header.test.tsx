@@ -16,24 +16,33 @@ afterEach(() => {
 });
 
 describe("public navigation header", () => {
-  it("marks Projects active on a project detail route and renders real route links", () => {
+  it("renders the five labels in order and preserves the existing route destinations", () => {
     render(<MemoryRouter initialEntries={["/projects/example"]}><PublicHeader /></MemoryRouter>);
 
-    expect(screen.getByRole("navigation", { name: "Main navigation" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Projects" }).getAttribute("href")).toBe("/projects");
-    expect(screen.getByRole("link", { name: "Projects" }).getAttribute("aria-current")).toBe("page");
-    expect(screen.getByRole("link", { name: "Home" }).getAttribute("aria-current")).toBeNull();
-    expect(screen.getByRole("link", { name: "Contact" }).getAttribute("href")).toBe("/contact");
+    const navigation = screen.getByRole("navigation", { name: "Main navigation" });
+    const links = Array.from(navigation.querySelectorAll("a"));
+    expect(links.map((link) => link.textContent)).toEqual(["Intro", "Work", "Credentials", "Journal", "Connect"]);
+    expect(screen.getByRole("link", { name: "Work" }).getAttribute("href")).toBe("/projects");
+    expect(screen.getByRole("link", { name: "Work" }).getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("link", { name: "Intro" }).getAttribute("aria-current")).toBeNull();
+    expect(screen.getByRole("link", { name: "Credentials" }).getAttribute("href")).toBe("/certificate");
+    expect(screen.getByRole("link", { name: "Journal" }).getAttribute("href")).toBe("/blogs");
+    expect(screen.getByRole("link", { name: "Connect" }).getAttribute("href")).toBe("/contact");
   });
 
-  it("keeps Contact active when its direct URL has a trailing slash", () => {
+  it("marks Credentials active on the certificate route", () => {
+    render(<MemoryRouter initialEntries={["/certificate"]}><PublicHeader /></MemoryRouter>);
+    expect(screen.getByRole("link", { name: "Credentials" }).getAttribute("aria-current")).toBe("page");
+  });
+
+  it("keeps Connect active when its direct URL has a trailing slash", () => {
     render(<MemoryRouter initialEntries={["/contact/"]}><PublicHeader /></MemoryRouter>);
-    expect(screen.getByRole("link", { name: "Contact" }).getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("link", { name: "Connect" }).getAttribute("aria-current")).toBe("page");
   });
 
   it("changes into icon mode after the homepage advances and restores text mode on return", () => {
     render(<MemoryRouter initialEntries={["/"]}><PublicHeader /></MemoryRouter>);
-    const projectsLink = screen.getByRole("link", { name: "Projects" });
+    const projectsLink = screen.getByRole("link", { name: "Work" });
 
     act(() => window.dispatchEvent(new CustomEvent("portfolio:sectionchange", { detail: { index: 1 } })));
     expect(projectsLink.getAttribute("data-compact")).toBe("true");
@@ -44,7 +53,7 @@ describe("public navigation header", () => {
 
   it("uses hysteresis at the page scroll threshold without flickering", () => {
     render(<MemoryRouter initialEntries={["/projects"]}><PublicHeader /></MemoryRouter>);
-    const projectsLink = screen.getByRole("link", { name: "Projects" });
+    const projectsLink = screen.getByRole("link", { name: "Work" });
 
     act(() => { window.scrollY = 100; window.dispatchEvent(new Event("scroll")); });
     expect(projectsLink.getAttribute("data-compact")).toBe("true");

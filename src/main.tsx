@@ -1,4 +1,4 @@
-import { StrictMode, lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { StrictMode, lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, useLocation } from "react-router-dom";
 import { registerSW } from "virtual:pwa-register";
@@ -12,12 +12,31 @@ import PortfolioPreloader from "./components/PortfolioPreloader";
 import PublicHeader from "./components/PublicHeader";
 import { getAdminTheme } from "./lib/admin-theme";
 
-// autoUpdate activates a new worker immediately and forces controlled pages
-// to reload when it takes control. Keep updates waiting for a user initiated
-// page load so an active browsing session is not interrupted.
-registerSW({ immediate: true, onNeedRefresh: () => console.info("A site update is ready and will apply on the next page load.") });
+// The registration reports a waiting worker below. Activation uses an explicit
+// message understood by this worker so older clients cannot trigger a reload loop.
+let notifyUpdateAvailable: (() => void) | undefined;
+let hasWaitingUpdate = false;
+registerSW({ immediate: true, onNeedRefresh: () => {
+  hasWaitingUpdate = true;
+  notifyUpdateAvailable?.();
+} });
 // Clear the legacy offline navigation cache, which could surface stale HTML.
 if ("caches" in window) void window.caches.delete("document-cache-v1");
+document.documentElement.dataset.portfolioBuild = __PORTFOLIO_BUILD_ID__;
+console.info(`[portfolio] build ${__PORTFOLIO_BUILD_ID__}`);
+
+const chunkRecoveryKey = `portfolio:chunk-recovery:${__PORTFOLIO_BUILD_ID__}`;
+window.addEventListener("vite:preloadError", (event) => {
+  try {
+    if (sessionStorage.getItem(chunkRecoveryKey)) return;
+    sessionStorage.setItem(chunkRecoveryKey, "attempted");
+    event.preventDefault();
+    console.warn(`[portfolio] Recovering once from a failed lazy chunk on build ${__PORTFOLIO_BUILD_ID__}.`);
+    window.location.reload();
+  } catch (storageError) {
+    console.error("[portfolio] Chunk recovery could not access session storage", storageError);
+  }
+});
 if (window.location.pathname.startsWith("/admin")) {
   document.documentElement.dataset.adminTheme = getAdminTheme();
 }
@@ -28,11 +47,74 @@ const CursorFollower = lazy(() => import("./components/ui/cursor-follower"));
 
 const Root = () => {
   const location = useLocation();
+  const pageStartedAt = useRef(Date.now());
   const [preloaderComplete, setPreloaderComplete] = useState(false);
   const [cursorCapable, setCursorCapable] = useState(false);
+  const [updateAvailable, setUpdateAvailable] = useState(false);
+  const [updateApplying, setUpdateApplying] = useState(false);
   const completePreloader = useCallback(() => setPreloaderComplete(true), []);
   const isAdminRoute =
     location.pathname.startsWith("/admin") || location.pathname.startsWith("/login");
+  useEffect(() => {
+    notifyUpdateAvailable = () => setUpdateAvailable(true);
+    if (hasWaitingUpdate) setUpdateAvailable(true);
+    const reportError = (event: ErrorEvent) => console.error("[portfolio] Unhandled browser error", {
+      buildId: __PORTFOLIO_BUILD_ID__, message: event.message, source: event.filename, line: event.lineno,
+    });
+    const reportRejection = (event: PromiseRejectionEvent) => console.error("[portfolio] Unhandled promise rejection", {
+      buildId: __PORTFOLIO_BUILD_ID__, reason: event.reason instanceof Error ? event.reason.message : String(event.reason),
+    });
+    window.addEventListener("error", reportError);
+    window.addEventListener("unhandledrejection", reportRejection);
+    return () => {
+      notifyUpdateAvailable = undefined;
+      window.removeEventListener("error", reportError);
+      window.removeEventListener("unhandledrejection", reportRejection);
+    };
+  }, []);
+
+  const activateUpdate = useCallback(async () => {
+    if (!("serviceWorker" in navigator)) return;
+    setUpdateApplying(true);
+    try {
+      const registration = await navigator.serviceWorker.getRegistration();
+      if (!registration?.waiting) {
+        setUpdateApplying(false);
+        setUpdateAvailable(false);
+        return;
+      }
+      let reloaded = false;
+      const reloadAfterActivation = () => {
+        if (reloaded) return;
+        reloaded = true;
+        window.location.reload();
+      };
+      navigator.serviceWorker.addEventListener("controllerchange", reloadAfterActivation, { once: true });
+      registration.waiting.postMessage({ type: "PORTFOLIO_ACTIVATE_UPDATE" });
+      window.setTimeout(() => {
+        if (!reloaded) {
+          navigator.serviceWorker.removeEventListener("controllerchange", reloadAfterActivation);
+          setUpdateApplying(false);
+        }
+      }, 15000);
+    } catch (error) {
+      console.error("[portfolio] Could not activate the waiting service worker", error);
+      setUpdateApplying(false);
+    }
+  }, []);
+  useEffect(() => {
+    if (!updateAvailable || Date.now() - pageStartedAt.current > 15000) return;
+    const activationKey = `portfolio:sw-activation:${__PORTFOLIO_BUILD_ID__}`;
+    try {
+      if (sessionStorage.getItem(activationKey)) return;
+      sessionStorage.setItem(activationKey, "attempted");
+      // Apply an update discovered during a fresh visit automatically once.
+      // Updates found in a longer-running tab remain user initiated.
+      void activateUpdate();
+    } catch (error) {
+      console.warn("[portfolio] Automatic update activation is unavailable", error);
+    }
+  }, [activateUpdate, updateAvailable]);
   useEffect(() => {
     if (isAdminRoute) {
       setCursorCapable(false);
@@ -64,13 +146,21 @@ const Root = () => {
   return (
     <>
       {!isAdminRoute && <PublicHeader />}
-      {!isAdminRoute && cursorCapable && <Suspense fallback={null}><CursorFollower /></Suspense>}
+      {!isAdminRoute && cursorCapable && <RouteErrorBoundary fallback={null}><Suspense fallback={null}><CursorFollower /></Suspense></RouteErrorBoundary>}
       {!isAdminRoute && !preloaderComplete && <PortfolioPreloader onComplete={completePreloader} />}
       <RouteErrorBoundary resetKey={location.key}>
         <Suspense fallback={isAdminRoute ? <div className="admin-loading-card" role="status">Loading admin…</div> : <PageLoader />}>
           {isAdminRoute ? <AdminRoutes /> : <AppRouter />}
         </Suspense>
       </RouteErrorBoundary>
+      {updateAvailable && !isAdminRoute && (
+        <aside className="fixed bottom-4 right-4 z-[10001] flex max-w-[calc(100vw-2rem)] items-center gap-3 rounded-xl border border-white/15 bg-[#10110f] px-4 py-3 text-sm text-[#f5f5f2] shadow-2xl" role="status">
+          <span>{updateApplying ? "Applying site update…" : "A new version is ready."}</span>
+          <button type="button" onClick={() => void activateUpdate()} disabled={updateApplying} className="shrink-0 rounded-md bg-[#c6ff3d] px-3 py-1.5 font-semibold text-[#10110f] disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d]">
+            {updateApplying ? "Updating" : "Update site"}
+          </button>
+        </aside>
+      )}
       <SpeedInsights />
     </>
   );
@@ -80,9 +170,11 @@ export { Root };
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
-      <ScrollToTop />
-      <Root />
-    </BrowserRouter>
+    <RouteErrorBoundary>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Root />
+      </BrowserRouter>
+    </RouteErrorBoundary>
   </StrictMode>,
 );

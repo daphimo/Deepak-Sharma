@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { mountVante } from './vanteEngine';
 import { supabase } from '@/lib/supabaseClient';
 import { safeImageUrl } from '@/lib/portfolio-urls';
+import { withRequestRetry } from '@/lib/request-timeout';
 import './vante.css';
 
 type ProjectRow = {
@@ -46,11 +47,11 @@ export default function VanteHero() {
       const rows: ProjectRow[] = [];
       const pageSize = 1000;
       for (let from = 0; mounted; from += pageSize) {
-        const { data, error } = await supabase
+        const { data, error } = await withRequestRetry(() => supabase
           .from('project')
           .select('id, name, slug, image, desktop_image, mobile_image, category')
           .order('created_at', { ascending: false, nullsFirst: false })
-          .range(from, from + pageSize - 1);
+          .range(from, from + pageSize - 1), 10000, 'Selected projects request');
         if (!mounted) return;
         if (error) { setStatus('error'); return; }
         const page = (data ?? []) as ProjectRow[];
@@ -71,7 +72,10 @@ export default function VanteHero() {
       });
       setProjects(loaded);
       setStatus(loaded.length ? 'ready' : 'empty');
-    })();
+    })().catch((error: unknown) => {
+      console.error('[portfolio] Selected project data failed to load', error);
+      if (mounted) setStatus('error');
+    });
     return () => { mounted = false; };
   }, []);
 

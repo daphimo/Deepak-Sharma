@@ -104,7 +104,9 @@ const waitForFonts = async (font: string): Promise<void> => {
 
   try {
     await document.fonts.load(font);
-  } catch {}
+  } catch {
+    // Continue with the browser's fallback font if the requested face fails.
+  }
 
   await document.fonts.ready;
 };

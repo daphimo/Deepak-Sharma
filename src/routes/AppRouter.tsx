@@ -14,6 +14,7 @@ const ScopedLenisLayout = lazy(() => import("../components/ScopedLenisLayout"));
 const MainBlog = lazy(() => import("../pages/main-blog"));
 const AllBlogsPage = lazy(() => import("../pages/all-blogs"));
 const BlogArticlePage = lazy(() => import("../pages/blog-article"));
+const CertificatesPage = lazy(() => import("./CertificatesPage"));
 // Admin routes are handled separately in AdminRoutes
 
 const AppRouter = () => {
@@ -26,6 +27,7 @@ const AppRouter = () => {
         <Route element={<ScopedLenisLayout />}>
           <Route path="/projects" element={<InitialPageReady><ProjectsListingPage /></InitialPageReady>} />
           <Route path="/projects/:slug" element={<InitialPageReady><SupabaseProjectDetail /></InitialPageReady>} />
+          <Route path="/certificate" element={<InitialPageReady><CertificatesPage /></InitialPageReady>} />
           <Route path="/blogs" element={<MainBlog />} />
           <Route path="/all-blogs" element={<AllBlogsPage />} />
           <Route path="/blogs/:slug" element={<BlogArticlePage />} />

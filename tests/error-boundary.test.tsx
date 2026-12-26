@@ -15,7 +15,7 @@ describe("RouteErrorBoundary", () => {
     function Broken() { throw new Error("Test-only render failure"); }
     render(<RouteErrorBoundary><Broken /></RouteErrorBoundary>);
     expect(screen.getByRole("alert")).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "This page couldn't load" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Something didn't load correctly." })).toBeTruthy();
     expect(screen.getByText("Error details (development only)")).toBeTruthy();
     expect(log).toHaveBeenCalled();
   });
