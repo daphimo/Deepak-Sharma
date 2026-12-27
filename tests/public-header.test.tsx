@@ -35,6 +35,20 @@ describe("public navigation header", () => {
     expect(screen.getByRole("link", { name: "Credentials" }).getAttribute("aria-current")).toBe("page");
   });
 
+  it("keeps every menu item in icon-only mode at mobile widths", () => {
+    vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
+    render(<MemoryRouter initialEntries={["/"]}><PublicHeader /></MemoryRouter>);
+
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(6);
+    for (const link of links) {
+      expect(link.getAttribute("data-compact")).toBe("true");
+      expect(link.getAttribute("aria-label")).toBeTruthy();
+      expect(link.querySelector("svg")).not.toBeNull();
+    }
+    expect(links[0].querySelector("span")?.classList.contains("hidden")).toBe(true);
+  });
+
   it("keeps Connect active when its direct URL has a trailing slash", () => {
     render(<MemoryRouter initialEntries={["/contact/"]}><PublicHeader /></MemoryRouter>);
     expect(screen.getByRole("link", { name: "Connect" }).getAttribute("aria-current")).toBe("page");

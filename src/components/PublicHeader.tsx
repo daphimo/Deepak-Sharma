@@ -21,7 +21,17 @@ export default function PublicHeader() {
   const reduceMotion = useReducedMotion();
   const currentPath = pathname.replace(/\/+$/, "") || "/";
   const [compact, setCompact] = useState(() => window.scrollY > scrollOnThreshold);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia("(max-width: 639px)").matches);
   const compactRef = useRef(compact);
+  const iconOnly = compact || isMobile;
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 639px)");
+    const updateMobileState = () => setIsMobile(media.matches);
+    updateMobileState();
+    media.addEventListener("change", updateMobileState);
+    return () => media.removeEventListener("change", updateMobileState);
+  }, []);
 
   useLayoutEffect(() => {
     const next = window.scrollY > scrollOnThreshold;
@@ -69,7 +79,7 @@ export default function PublicHeader() {
   return (
     <header data-compact={compact ? "true" : "false"} className="fixed inset-x-0 top-0 z-[80] h-14 w-full text-[#f1efe8] transition-[background-color,backdrop-filter] duration-[320ms] data-[compact=true]:bg-[rgb(8_9_8_/_78%)] data-[compact=true]:backdrop-blur-[10px]">
       <nav aria-label="Main navigation" className="mx-auto flex h-full w-full max-w-7xl items-center justify-center px-4 sm:px-6 lg:px-8">
-        <ul className="flex items-center gap-4 sm:gap-6">
+        <ul className="flex items-center gap-2 sm:gap-6">
           {navigation.map(({ to, label, Icon, slide, isActive }) => {
             const active = isActive(currentPath);
             return (
@@ -84,13 +94,13 @@ export default function PublicHeader() {
                       goToSlide(slide);
                     }
                   }}
-                  data-compact={compact ? "true" : "false"}
-                  className="relative inline-flex h-10 min-w-0 items-center justify-center overflow-hidden border border-transparent p-0 text-[rgb(241_239_232_/_72%)] font-medium text-[10px] tracking-[0.16em] leading-none uppercase transition-[width_420ms_cubic-bezier(0.22,1,0.36,1),min-width_420ms_cubic-bezier(0.22,1,0.36,1),border-color_260ms_ease,color_260ms_ease] hover:text-[#c6ff3d] focus-visible:text-[#c6ff3d] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#c6ff3d] after:absolute after:inset-x-0 after:bottom-1 after:h-px after:w-0 after:bg-[#c6ff3d] after:content-[''] after:transition-[width] after:duration-[420ms] after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:after:w-full focus-visible:after:w-full aria-[current=page]:text-[#c6ff3d] aria-[current=page]:after:w-full data-[compact=true]:w-10 data-[compact=true]:min-w-10 data-[compact=true]:border-[rgb(241_239_232_/_20%)] data-[compact=true]:tracking-normal data-[compact=true]:after:w-0 data-[compact=true]:after:opacity-0 data-[compact=true]:hover:border-[#c6ff3d] data-[compact=true]:focus-visible:border-[#c6ff3d] data-[compact=true]:aria-[current=page]:border-[#c6ff3d]"
+                  data-compact={iconOnly ? "true" : "false"}
+                  className="relative inline-flex h-10 w-10 min-w-10 items-center justify-center overflow-hidden border border-[rgb(241_239_232_/_20%)] p-0 text-[rgb(241_239_232_/_72%)] font-medium text-[10px] tracking-normal leading-none uppercase transition-[width_420ms_cubic-bezier(0.22,1,0.36,1),min-width_420ms_cubic-bezier(0.22,1,0.36,1),border-color_260ms_ease,color_260ms_ease] hover:text-[#c6ff3d] focus-visible:text-[#c6ff3d] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#c6ff3d] after:absolute after:inset-x-0 after:bottom-1 after:h-px after:w-0 after:bg-[#c6ff3d] after:content-[''] after:transition-[width] after:duration-[420ms] after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:after:w-full focus-visible:after:w-full aria-[current=page]:text-[#c6ff3d] data-[compact=true]:after:w-0 data-[compact=true]:after:opacity-0 data-[compact=true]:hover:border-[#c6ff3d] data-[compact=true]:focus-visible:border-[#c6ff3d] data-[compact=true]:aria-[current=page]:border-[#c6ff3d] sm:w-auto sm:min-w-0 sm:border-transparent sm:tracking-[0.16em] sm:data-[compact=true]:w-10 sm:data-[compact=true]:min-w-10 sm:data-[compact=true]:border-[rgb(241_239_232_/_20%)] sm:data-[compact=true]:tracking-normal"
                 >
                   <motion.span
                     aria-hidden="true"
-                    className="inline-block overflow-hidden whitespace-nowrap"
-                    animate={{ opacity: compact ? 0 : 1, scale: compact ? 0.9 : 1, width: compact ? 0 : "auto" }}
+                    className="hidden overflow-hidden whitespace-nowrap sm:inline-block"
+                    animate={{ opacity: iconOnly ? 0 : 1, scale: iconOnly ? 0.9 : 1, width: iconOnly ? 0 : "auto" }}
                     transition={transition}
                   >
                     {label}
@@ -98,7 +108,7 @@ export default function PublicHeader() {
                   <motion.span
                     aria-hidden="true"
                     className="absolute inset-0 grid place-items-center text-current"
-                    animate={{ opacity: compact ? 1 : 0, scale: compact ? 1 : 0.76 }}
+                    animate={{ opacity: iconOnly ? 1 : 0, scale: iconOnly ? 1 : 0.76 }}
                     transition={transition}
                   >
                     <Icon size={17} strokeWidth={1.7} />

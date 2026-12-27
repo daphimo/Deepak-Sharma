@@ -12,6 +12,32 @@ const appBuildId = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12)
 
 export default defineConfig({
   define: { __PORTFOLIO_BUILD_ID__: JSON.stringify(appBuildId) },
+  optimizeDeps: {
+    // These dependencies sit behind lazy routes or a lazy WebGL engine. Pre-bundle
+    // them on startup so Vite does not replace the optimizer graph mid-navigation.
+    include: [
+      "lenis/react",
+      "motion/react",
+      "topojson-client",
+      "d3",
+      "@supabase/supabase-js",
+      "react-icons/fa",
+      "react-icons/si",
+      "react-icons/hi",
+      "react-icons/md",
+      "react-icons/ri",
+      "react-icons/tb",
+      "gsap",
+      "gsap/ScrollTrigger",
+      "three",
+      "three/examples/jsm/controls/OrbitControls.js",
+      "three/examples/jsm/postprocessing/EffectComposer.js",
+      "three/examples/jsm/postprocessing/RenderPass.js",
+      "three/examples/jsm/postprocessing/UnrealBloomPass.js",
+      "three/examples/jsm/postprocessing/ShaderPass.js",
+      "three/examples/jsm/postprocessing/OutputPass.js",
+    ],
+  },
   resolve: {
     dedupe: ["react", "react-dom"],
     alias: {
