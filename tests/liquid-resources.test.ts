@@ -47,7 +47,7 @@ describe("original Shopify Liquid resources", () => {
     expect(features).toContain("{{ block.shopify_attributes }}");
   });
 
-  it("keeps the section manifest complete and records the scoped license without claiming a real-theme test", () => {
+  it("keeps the section manifest complete and distinguishes Theme Check from Dawn compatibility testing", () => {
     const resource = DEVELOPER_RESOURCES.liquidSections;
     expect(resource.sections).toHaveLength(3);
     expect(resource.reviewedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -57,7 +57,8 @@ describe("original Shopify Liquid resources", () => {
       expect(section.sourcePath.endsWith(".liquid")).toBe(true);
       expect(section.preview).toBeTruthy();
       expect(section.install).toContain("Back up");
-      expect(section.testEvidence).toContain("have not been run");
+      expect(section.testEvidence).toContain("Shopify Theme Check passed");
+      expect(section.testEvidence).toContain("Real Dawn storefront compatibility testing remains pending");
     }
     for (const source of sources) {
       expect(source).toContain("Copyright (c) 2026 Deepak Sharma (CodeNirmata)");

@@ -115,7 +115,7 @@ export default function ShopifyLiquidSectionsPage() {
 
       <section className="mt-12 border-t border-white/15 pt-8">
         <h2 className="text-2xl font-medium">Compatibility and checks</h2>
-        <p className="mt-3 max-w-3xl leading-7 text-white/70">The files use section schema, presets and blocks intended for Online Store 2.0 JSON templates. Theme behavior can vary. Local JSON schema checks and Shopify Theme Check status are recorded in the review report; these sources have not been inserted into an authorized development theme, so storefront compatibility remains unverified.</p>
+        <p className="mt-3 max-w-3xl leading-7 text-white/70">Shopify Theme Check passed for the three section files in a temporary theme fixture. Real Dawn storefront compatibility testing remains pending because the files have not been installed in an authorized Dawn development theme. The browser previews are simulations and do not execute Liquid.</p>
         <ul className="mt-4 flex flex-col gap-2 text-sm text-white/65">
           <li><a className="underline underline-offset-4 hover:text-[#c6ff3d]" href="https://shopify.dev/docs/storefronts/themes/architecture/sections" rel="noreferrer" target="_blank">Shopify sections and JSON templates</a></li>
           <li><a className="underline underline-offset-4 hover:text-[#c6ff3d]" href="https://shopify.dev/docs/storefronts/themes/architecture/blocks/section-blocks" rel="noreferrer" target="_blank">Shopify section blocks</a></li>
