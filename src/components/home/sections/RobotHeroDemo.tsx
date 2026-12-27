@@ -142,22 +142,24 @@ export default function RobotHeroDemo() {
       </div>
 
       <div className="intro-content absolute z-30">
-        <h1 className="sr-only">Deepak Sharma, freelance Shopify and full-stack developer at CodeNirmata</h1>
+        <h1 className="sr-only">Deepak Sharma, freelance Shopify developer at CodeNirmata</h1>
         <div id="intro-panel" className="intro-panel-window" role="tabpanel" aria-labelledby={`intro-tab-${activeTab}`} tabIndex={0}>
           <div className={`intro-panel-track is-${activeTab} ${reducedMotion ? "motion-reduced" : ""}`}>
             <div className={`intro-content-inner intro-panel-slide ${activeTab === "why-me" ? "is-active" : ""}`} aria-hidden={activeTab !== "why-me"}>
               <div className="intro-why-me-layout">
-                <h2 className="intro-why-me-heading">Freelance Shopify and full-stack development.</h2>
+                <h2 className="intro-why-me-heading">Freelance Shopify development for real store workflows.</h2>
                 {/* <ul className="intro-why-me-points" aria-label="How I help brands">
                   <li><strong>Fast</strong><span>Performance-first</span></li>
                   <li><strong>Smart</strong><span>Conversion-focused</span></li>
                   <li><strong>Custom</strong><span>Built for growth</span></li>
                 </ul> */}
-                <p className="intro-why-me-support">I&apos;m Deepak Sharma at CodeNirmata. I build Shopify storefronts, React applications and Node.js integrations around real business workflows.</p>
+                <p className="intro-why-me-support">I&apos;m Deepak Sharma at CodeNirmata. I work directly with merchants on Shopify storefronts, theme improvements and platform integrations. My broader full-stack work includes React applications and Node.js services.</p>
                 <div className="flex flex-wrap items-center gap-4">
-                  <Link to="/projects" className="intro-why-me-link">View projects</Link>
-                  <Link to="/contact" className="text-xs font-medium text-white/75 transition-colors hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Get a free audit</Link>
+                  <Link to="/contact" className="intro-why-me-link">Discuss a project</Link>
+                  <Link to="/services/shopify-development" className="text-xs font-medium text-white/75 transition-colors hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Shopify development services</Link>
+                  <Link to="/projects" className="text-xs font-medium text-white/75 transition-colors hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">View portfolio</Link>
                 </div>
+                <p className="mt-4 text-xs leading-6 text-white/65">Shopify project examples: <Link className="underline underline-offset-4 hover:text-[#c6ff3d]" to="/projects/3-monkeys-publishing">3 Monkeys Publishing</Link>, <Link className="underline underline-offset-4 hover:text-[#c6ff3d]" to="/projects/majesty-fragrance">Majesty Fragrance</Link> and <Link className="underline underline-offset-4 hover:text-[#c6ff3d]" to="/projects/american-tile-depot">American Tile Depot</Link>.</p>
               </div>
             </div>
             <div className={`intro-content-inner intro-panel-slide ${activeTab === "introduction" ? "is-active" : ""}`} aria-hidden={activeTab !== "introduction"}>

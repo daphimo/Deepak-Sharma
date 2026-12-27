@@ -2,9 +2,9 @@ import ReferenceBlogArticle, { type ArticleMetadata } from '../blog-reference/Re
 
 const data =   {
     "slug": "shopify-store-design",
-    "title": "Shopify Store Design | Deepak Sharma",
-    "h1": "Shopify Store Design create a clearer path from discovery to checkout.",
-    "description": "Shopify store design combines visual brand identity, navigation, product information, mobile behavior and commerce configuration. A premium appearance is useful only when customers understand what they can buy and how to buy it. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "title": "Shopify store redesign checklist: navigation, product pages and mobile",
+    "h1": "Shopify store redesign checklist: navigation, product pages and mobile",
+    "description": "Review Shopify navigation, product information, mobile layouts and checkout paths before redesigning templates. Validate changes against customer tasks and available analytics."
   } satisfies ArticleMetadata;
 
 export default function ShopifyStoreDesign() {
@@ -15,9 +15,9 @@ export default function ShopifyStoreDesign() {
       <div className={"wrap hero-grid [width:min(var(--max),calc(100%_-_56px))] [margin:auto] max-[760px]:[width:calc(100%_-_32px)] [display:grid] [grid-template-columns:minmax(0,1.12fr)_minmax(0,.88fr)] [gap:55px] [align-items:center] max-[1050px]:[gap:30px] max-[760px]:[grid-template-columns:1fr] max-[760px]:[gap:28px]"}>
         <div className={"hero-copy"}>
           <h1>
-            {"Shopify Store Design "}
+            {"Shopify store redesign checklist: "}
             <em>
-              {"create a clearer path from discovery to checkout."}
+              {"navigation, product pages and mobile"}
             </em>
           </h1>
           <p>
@@ -32,7 +32,7 @@ export default function ShopifyStoreDesign() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer · 6+ years of experience"}
+                {"Freelance Full-Stack Developer"}
               </small>
             </div>
           </div>
@@ -933,7 +933,7 @@ export default function ShopifyStoreDesign() {
               </p>
             </div>
             <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
-              {"Claim Free Website Audit"}
+              {"Discuss a project"}
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12h14m-6-6 6 6-6 6"} />
               </svg>

@@ -2,9 +2,9 @@ import ReferenceBlogArticle, { type ArticleMetadata } from '../blog-reference/Re
 
 const data =   {
     "slug": "shopify-custom-theme-development",
-    "title": "Shopify Custom Theme Development | Deepak Sharma",
-    "h1": "Shopify Custom Theme Development design a storefront that is yours to maintain.",
-    "description": "A custom Shopify theme is a storefront built around a merchant’s catalog, content and interaction needs, with a deliberate structure for the theme editor. It should make the shopping experience clear and the code easy to evolve. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "title": "Custom Shopify Theme vs Premium Theme | Deepak Sharma",
+    "h1": "Custom Shopify theme vs premium theme: how to choose",
+    "description": "Compare a custom Shopify theme with customizing an existing or premium theme, including Liquid, Online Store 2.0 sections, accessibility, QA and handover."
   } satisfies ArticleMetadata;
 
 export default function ShopifyCustomThemeDevelopment() {
@@ -15,9 +15,9 @@ export default function ShopifyCustomThemeDevelopment() {
       <div className={"wrap hero-grid [width:min(var(--max),calc(100%_-_56px))] [margin:auto] max-[760px]:[width:calc(100%_-_32px)] [display:grid] [grid-template-columns:minmax(0,1.12fr)_minmax(0,.88fr)] [gap:55px] [align-items:center] max-[1050px]:[gap:30px] max-[760px]:[grid-template-columns:1fr] max-[760px]:[gap:28px]"}>
         <div className={"hero-copy"}>
           <h1>
-            {"Shopify Custom Theme Development "}
+            {"Custom Shopify theme vs premium theme: "}
             <em>
-              {"design a storefront that is yours to maintain."}
+              {"how to choose"}
             </em>
           </h1>
           <p>
@@ -32,7 +32,7 @@ export default function ShopifyCustomThemeDevelopment() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer · 6+ years of experience"}
+                {"Freelance Full-Stack Developer"}
               </small>
             </div>
           </div>
@@ -195,6 +195,16 @@ export default function ShopifyCustomThemeDevelopment() {
             </p>
             <p>
               {"The work spans responsive templates, reusable sections, structured product content and the code that powers the merchant and customer experience."}
+            </p>
+            <p>
+              {"For an Online Store 2.0 theme, compare the existing theme with a suitable paid theme before choosing a custom build. Sections, blocks and JSON templates can make repeated content editable; metafields can connect structured product information to the theme. The store's content model and editing needs should determine which parts become settings or reusable components."}
+            </p>
+            <p>
+              {"Shopify documents the standard theme structure, templates and sections in its "}
+              <a href={"https://shopify.dev/docs/storefronts/themes/architecture"} target={"_blank"} rel={"noopener noreferrer"}>
+                {"theme architecture guide"}
+              </a>
+              {". A project review should also cover preview testing, keyboard interactions, app compatibility, asset behavior and who owns the versioned code after handover."}
             </p>
             <div className={"callout [margin:26px_0_0] [padding:21px_22px] [border:1px_solid_rgba(198,255,61,.22)] [background:linear-gradient(120deg,rgba(198,255,61,.09),rgba(198,255,61,.025))] [border-radius:12px] [display:flex] [gap:15px] [align-items:flex-start] max-[420px]:[padding:16px]"}>
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
@@ -949,7 +959,7 @@ export default function ShopifyCustomThemeDevelopment() {
               </p>
             </div>
             <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
-              {"Claim Free Website Audit"}
+              {"Discuss a project"}
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12h14m-6-6 6 6-6 6"} />
               </svg>

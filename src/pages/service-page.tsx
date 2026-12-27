@@ -3,6 +3,7 @@ import OversizedClosingFooter from "../components/OversizedClosingFooter";
 import blogsData from "../data/blogs.json";
 import blogTopicsData from "../data/blog-topics.json";
 import { getService, services } from "../data/services";
+import { SHOPIFY_PAYMENTS_DOCS_LAST_REVIEWED } from "../data/editorial-review-dates";
 import { projectLabels } from "../data/project-labels";
 import { SITE_URL, siteStructuredData, usePageSeo } from "../lib/seo";
 
@@ -41,6 +42,8 @@ export default function ServicePage() {
       <p className="text-xs uppercase tracking-[0.22em] text-[#c6ff3d]">Shopify services - Deepak Sharma</p>
       <h1 className="mt-5 max-w-3xl text-4xl font-medium tracking-[-0.045em] sm:text-6xl">{service.title.replace(" | Deepak Sharma", "")}</h1>
       <p className="mt-6 max-w-2xl text-lg leading-8 text-white/70">{service.intro}</p>
+      <Link className="mt-7 inline-flex rounded-full bg-[#c6ff3d] px-5 py-3 font-medium text-[#10110f] transition-colors hover:bg-[#d7ff78] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]" to="/contact">Discuss this project</Link>
+      {service.eligibilityNote && <aside className="mt-8 max-w-3xl rounded-xl border border-[#c6ff3d]/25 bg-[#c6ff3d]/[0.04] p-5 leading-7 text-white/75"><h2 className="text-lg font-medium text-white">Payment eligibility comes first</h2><p className="mt-2">{service.eligibilityNote}</p><p className="mt-3 text-xs text-white/55">Shopify payment documentation last checked {SHOPIFY_PAYMENTS_DOCS_LAST_REVIEWED}.</p></aside>}
       <section className="mt-14 border-t border-white/15 pt-8">
         <h2 className="text-2xl font-medium">When this service fits</h2>
         <p className="mt-4 max-w-2xl leading-7 text-white/70">{service.fit}</p>
@@ -59,11 +62,27 @@ export default function ServicePage() {
         </ul>
       </section>
       <section className="mt-12 border-t border-white/15 pt-8">
+        <h2 className="text-2xl font-medium">Scope, handover and quote factors</h2>
+        <ul className="mt-5 grid gap-3">
+          {service.scopeAndHandover.map((item) => <li className="rounded-xl border border-white/10 bg-white/[0.025] p-4 leading-7 text-white/75" key={item}>{item}</li>)}
+        </ul>
+        <h3 className="mt-7 text-lg font-medium">What shapes the estimate</h3>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+          {service.quoteFactors.map((item) => <li className="border-l border-[#c6ff3d]/50 pl-4 leading-7 text-white/65" key={item}>{item}</li>)}
+        </ul>
+      </section>
+      <section className="mt-12 border-t border-white/15 pt-8">
         <h2 className="text-2xl font-medium">Technical focus</h2>
         <ul className="mt-5 flex flex-wrap gap-2">
           {service.technicalFocus.map((item) => <li className="rounded-full border border-white/15 px-3 py-2 text-sm text-white/75" key={item}>{item}</li>)}
         </ul>
       </section>
+      {service.officialResources?.length ? <section className="mt-12 border-t border-white/15 pt-8">
+        <h2 className="text-2xl font-medium">Relevant Shopify documentation</h2>
+        <ul className="mt-4 flex flex-col gap-3">
+          {service.officialResources.map((resource) => <li key={resource.href}><a className="text-[#c6ff3d] underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]" href={resource.href} target="_blank" rel="noreferrer">{resource.label}</a></li>)}
+        </ul>
+      </section> : null}
       <section className="mt-12 border-t border-white/15 pt-8">
         <h2 className="text-2xl font-medium">Related portfolio work</h2>
         {service.projectSlugs.length > 0 ? <ul className="mt-5 grid gap-3 sm:grid-cols-2">

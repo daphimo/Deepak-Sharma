@@ -2,9 +2,9 @@ import ReferenceBlogArticle, { type ArticleMetadata } from '../blog-reference/Re
 
 const data =   {
     "slug": "wix-to-shopify-migration",
-    "title": "Wix to Shopify Migration | Deepak Sharma",
-    "h1": "Wix to Shopify Migration move the catalog and build a more flexible storefront.",
-    "description": "A Wix Stores migration takes supported commerce and content data into a Shopify storefront. The visual layout and functionality need rebuilding, so it is also an opportunity to improve navigation, mobile shopping and maintainability. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "title": "Wix Stores to Shopify migration checklist",
+    "h1": "Wix Stores to Shopify migration checklist",
+    "description": "Review Wix product exports, customer data, page URLs and store features before rebuilding the storefront in Shopify and testing redirects and checkout."
   } satisfies ArticleMetadata;
 
 export default function WixToShopifyMigration() {
@@ -14,12 +14,7 @@ export default function WixToShopifyMigration() {
     <header className={"hero [padding:45px_0_82px] [position:relative] max-[760px]:[padding:38px_0_48px]"}>
       <div className={"wrap hero-grid [width:min(var(--max),calc(100%_-_56px))] [margin:auto] max-[760px]:[width:calc(100%_-_32px)] [display:grid] [grid-template-columns:minmax(0,1.12fr)_minmax(0,.88fr)] [gap:55px] [align-items:center] max-[1050px]:[gap:30px] max-[760px]:[grid-template-columns:1fr] max-[760px]:[gap:28px]"}>
         <div className={"hero-copy"}>
-          <h1>
-            {"Wix to Shopify Migration "}
-            <em>
-              {"move the catalog and build a more flexible storefront."}
-            </em>
-          </h1>
+          <h1>{"Wix Stores to Shopify migration checklist"}</h1>
           <p>
             {"A Wix Stores migration takes supported commerce and content data into a Shopify storefront. The visual layout and functionality need rebuilding, so it is also an opportunity to improve navigation, mobile shopping and maintainability."}
           </p>
@@ -32,7 +27,7 @@ export default function WixToShopifyMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer · 6+ years of experience"}
+                {"Freelance Full-Stack Developer"}
               </small>
             </div>
           </div>
@@ -973,7 +968,7 @@ export default function WixToShopifyMigration() {
               </p>
             </div>
             <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
-              {"Claim Free Website Audit"}
+              {"Discuss a project"}
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12h14m-6-6 6 6-6 6"} />
               </svg>

@@ -1,8 +1,8 @@
 {
     "slug": "godaddy-to-shopify-migration",
-    "title": "GoDaddy to Shopify Migration | Deepak Sharma",
-    "h1": "GoDaddy to Shopify Migration move the store, keep the domain in control.",
-    "description": "A GoDaddy website or store migration means rebuilding the commerce experience on Shopify while managing domain and email dependencies carefully. The website, registrar and email provider may be separate systems even if they share a brand name. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience.",
+    "title": "GoDaddy to Shopify migration: store, domain and email",
+    "h1": "GoDaddy to Shopify migration: store, domain and email",
+    "description": "Plan product transfer, domain records, email continuity and launch checks when moving commerce from GoDaddy to Shopify.",
     "body": [
         {
             "tag": "header",
@@ -74,7 +74,7 @@
                                                     "tag": "small",
                                                     "attrs": {},
                                                     "children": [
-                                                        "Freelance Full-Stack Developer · 6+ years of experience"
+                                                        "Freelance Full-Stack Developer"
                                                     ]
                                                 }
                                             ]

@@ -2,9 +2,9 @@ import ReferenceBlogArticle, { type ArticleMetadata } from '../blog-reference/Re
 
 const data =   {
     "slug": "custom-shopify-app-development",
-    "title": "Custom Shopify App Development | Deepak Sharma",
-    "h1": "Custom Shopify App Development built around your workflow.",
-    "description": "A practical guide to custom Shopify app development, APIs, app architecture, Shopify Functions and development workflows by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "title": "When to Build a Custom Shopify App | Deepak Sharma",
+    "h1": "When to build a custom Shopify app: use cases and tradeoffs",
+    "description": "Learn when to build a custom Shopify app, when an existing app is the better fit, and how distribution, APIs, testing and maintenance shape the decision."
   } satisfies ArticleMetadata;
 
 export default function CustomShopifyAppDevelopment() {
@@ -18,9 +18,9 @@ export default function CustomShopifyAppDevelopment() {
         <div className={"hero-copy"}>
           {"\n"}
           <h1>
-            {"Custom Shopify App Development "}
+            {"When to build a custom Shopify app: "}
             <em>
-              {"built around your workflow."}
+              {"use cases and tradeoffs"}
             </em>
           </h1>
           {"\n"}
@@ -37,7 +37,7 @@ export default function CustomShopifyAppDevelopment() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer · 6+ years of experience"}
+                {"Freelance Full-Stack Developer"}
               </small>
             </div>
           </div>
@@ -299,7 +299,7 @@ export default function CustomShopifyAppDevelopment() {
             </p>
             {"\n"}
             <p>
-              {"As a freelance full-stack developer with 6+ years of experience, I look at the complete workflow—from the merchant-facing interface to the backend, database, business logic and deployment—not just the feature that appears on the storefront."}
+              {"I look at the complete workflow—from the merchant-facing interface to the backend, database, business logic and deployment—not just the feature that appears on the storefront."}
             </p>
             {"\n"}
             <div className={"callout [margin:26px_0_0] [padding:21px_22px] [border:1px_solid_rgba(198,255,61,.22)] [background:linear-gradient(120deg,rgba(198,255,61,.09),rgba(198,255,61,.025))] [border-radius:12px] [display:flex] [gap:15px] [align-items:flex-start] max-[420px]:[padding:16px]"}>
@@ -824,11 +824,11 @@ export default function CustomShopifyAppDevelopment() {
             </div>
             {"\n"}
             <p style={{"marginTop":"18px"}}>
-              {"For platform capabilities and implementation options, refer to the "}
-              <a href={"https://shopify.dev/docs/apps"} target={"_blank"} rel={"noopener noreferrer"}>
-                {"Shopify app development documentation"}
+              {"Choose the app distribution model before implementation. Shopify recommends custom distribution for a specific merchant and public distribution for apps intended for multiple merchants. The choice cannot be changed later; public distribution requires Shopify review. See "}
+              <a href={"https://shopify.dev/docs/apps/launch/distribution"} target={"_blank"} rel={"noopener noreferrer"}>
+                {"Shopify's current app distribution requirements"}
               </a>
-              {" and verify the requirements against your store’s plan."}
+              {" and verify API, plan and review requirements against the intended app."}
             </p>
             {"\n"}
           </section>
@@ -1409,7 +1409,7 @@ export default function CustomShopifyAppDevelopment() {
               </p>
             </div>
             <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
-              {"Claim Free Website Audit"}
+              {"Discuss a project"}
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12h14m-6-6 6 6-6 6"} />
               </svg>

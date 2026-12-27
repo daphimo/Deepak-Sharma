@@ -2,9 +2,9 @@ import ReferenceBlogArticle, { type ArticleMetadata } from '../blog-reference/Re
 
 const data =   {
     "slug": "shopify-2-0-migration",
-    "title": "Shopify 2.0 Migration | Deepak Sharma",
-    "h1": "Shopify 2.0 Migration make the theme easier to edit and maintain.",
-    "description": "Moving from a vintage Shopify theme to Online Store 2.0 is primarily a storefront code and content upgrade, not a transfer to a different commerce platform. The goal is a maintainable theme with more reusable and editable sections. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "title": "Upgrade a Shopify theme to Online Store 2.0: what changes",
+    "h1": "Upgrade a Shopify theme to Online Store 2.0: what changes",
+    "description": "Plan a vintage-theme upgrade by reviewing templates, sections, app dependencies and content. Test the new theme and editor behavior before publishing."
   } satisfies ArticleMetadata;
 
 export default function ShopifyTwo0Migration() {
@@ -15,9 +15,9 @@ export default function ShopifyTwo0Migration() {
       <div className={"wrap hero-grid [width:min(var(--max),calc(100%_-_56px))] [margin:auto] max-[760px]:[width:calc(100%_-_32px)] [display:grid] [grid-template-columns:minmax(0,1.12fr)_minmax(0,.88fr)] [gap:55px] [align-items:center] max-[1050px]:[gap:30px] max-[760px]:[grid-template-columns:1fr] max-[760px]:[gap:28px]"}>
         <div className={"hero-copy"}>
           <h1>
-            {"Shopify 2.0 Migration "}
+            {"Upgrade a Shopify theme to Online Store 2.0: "}
             <em>
-              {"make the theme easier to edit and maintain."}
+              {"what changes"}
             </em>
           </h1>
           <p>
@@ -32,7 +32,7 @@ export default function ShopifyTwo0Migration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer · 6+ years of experience"}
+                {"Freelance Full-Stack Developer"}
               </small>
             </div>
           </div>
@@ -954,7 +954,7 @@ export default function ShopifyTwo0Migration() {
               </p>
             </div>
             <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
-              {"Claim Free Website Audit"}
+              {"Discuss a project"}
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12h14m-6-6 6 6-6 6"} />
               </svg>

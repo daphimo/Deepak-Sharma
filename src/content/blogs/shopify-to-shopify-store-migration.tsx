@@ -2,9 +2,9 @@ import ReferenceBlogArticle, { type ArticleMetadata } from '../blog-reference/Re
 
 const data =   {
     "slug": "shopify-to-shopify-store-migration",
-    "title": "Shopify to Shopify Store Migration | Deepak Sharma",
-    "h1": "Shopify to Shopify Store Migration transfer a store without assuming it can be cloned.",
-    "description": "A Shopify-to-Shopify migration transfers agreed data and storefront functionality between two separate Shopify stores. It is common for rebrands, mergers, international stores and business restructuring. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "title": "Shopify to Shopify migration: data, apps and store transfer",
+    "h1": "Shopify to Shopify migration: data, apps and store transfer",
+    "description": "Plan a Shopify-to-Shopify move by separating transferable records, theme work, app setup, metafields, order history and domain changes. Validate each workflow before cutover."
   } satisfies ArticleMetadata;
 
 export default function ShopifyToShopifyStoreMigration() {
@@ -15,9 +15,9 @@ export default function ShopifyToShopifyStoreMigration() {
       <div className={"wrap hero-grid [width:min(var(--max),calc(100%_-_56px))] [margin:auto] max-[760px]:[width:calc(100%_-_32px)] [display:grid] [grid-template-columns:minmax(0,1.12fr)_minmax(0,.88fr)] [gap:55px] [align-items:center] max-[1050px]:[gap:30px] max-[760px]:[grid-template-columns:1fr] max-[760px]:[gap:28px]"}>
         <div className={"hero-copy"}>
           <h1>
-            {"Shopify to Shopify Store Migration "}
+            {"Shopify to Shopify migration: "}
             <em>
-              {"transfer a store without assuming it can be cloned."}
+              {"data, apps and store transfer"}
             </em>
           </h1>
           <p>
@@ -32,7 +32,7 @@ export default function ShopifyToShopifyStoreMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer · 6+ years of experience"}
+                {"Freelance Full-Stack Developer"}
               </small>
             </div>
           </div>
@@ -968,7 +968,7 @@ export default function ShopifyToShopifyStoreMigration() {
               </p>
             </div>
             <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
-              {"Claim Free Website Audit"}
+              {"Discuss a project"}
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12h14m-6-6 6 6-6 6"} />
               </svg>

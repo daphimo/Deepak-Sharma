@@ -2,9 +2,9 @@ import ReferenceBlogArticle, { type ArticleMetadata } from '../blog-reference/Re
 
 const data =   {
     "slug": "squarespace-to-shopify-migration",
-    "title": "Squarespace to Shopify Migration | Deepak Sharma",
-    "h1": "Squarespace to Shopify Migration preserve the brand while rebuilding commerce.",
-    "description": "Migrating a Squarespace website or store to Shopify involves both content and a visual rebuild. The goal is to preserve the brand’s design language while choosing a storefront structure suited to its catalog and operations. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "title": "Squarespace to Shopify migration: content, products and redirects",
+    "h1": "Squarespace to Shopify migration: content, products and redirects",
+    "description": "Inventory Squarespace pages, products, media and URLs before rebuilding the storefront in Shopify. Map redirects and test content, checkout and domain behavior."
   } satisfies ArticleMetadata;
 
 export default function SquarespaceToShopifyMigration() {
@@ -15,9 +15,9 @@ export default function SquarespaceToShopifyMigration() {
       <div className={"wrap hero-grid [width:min(var(--max),calc(100%_-_56px))] [margin:auto] max-[760px]:[width:calc(100%_-_32px)] [display:grid] [grid-template-columns:minmax(0,1.12fr)_minmax(0,.88fr)] [gap:55px] [align-items:center] max-[1050px]:[gap:30px] max-[760px]:[grid-template-columns:1fr] max-[760px]:[gap:28px]"}>
         <div className={"hero-copy"}>
           <h1>
-            {"Squarespace to Shopify Migration "}
+            {"Squarespace to Shopify migration: "}
             <em>
-              {"preserve the brand while rebuilding commerce."}
+              {"content, products and redirects"}
             </em>
           </h1>
           <p>
@@ -32,7 +32,7 @@ export default function SquarespaceToShopifyMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer · 6+ years of experience"}
+                {"Freelance Full-Stack Developer"}
               </small>
             </div>
           </div>
@@ -951,7 +951,7 @@ export default function SquarespaceToShopifyMigration() {
               </p>
             </div>
             <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
-              {"Claim Free Website Audit"}
+              {"Discuss a project"}
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12h14m-6-6 6 6-6 6"} />
               </svg>

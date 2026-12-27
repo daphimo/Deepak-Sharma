@@ -2,9 +2,9 @@ import ReferenceBlogArticle, { type ArticleMetadata } from '../blog-reference/Re
 
 const data =   {
     "slug": "dedicated-shopify-partners-support",
-    "title": "Dedicated Shopify Developer Support | Deepak Sharma",
-    "h1": "Dedicated Shopify Developer Support ongoing Shopify development with direct communication.",
-    "description": "Continuous Shopify development support helps a live store stay maintainable while new features, theme changes, app updates and operational improvements are planned and tested. I work directly with merchants as a freelance full-stack developer. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "title": "How to choose ongoing Shopify developer support",
+    "h1": "How to choose ongoing Shopify developer support",
+    "description": "Compare ad hoc fixes, a retainer and in-house Shopify support. Use maintenance scope, escalation expectations, staging and reporting questions to assess fit."
   } satisfies ArticleMetadata;
 
 export default function DedicatedShopifyPartnersSupport() {
@@ -15,10 +15,7 @@ export default function DedicatedShopifyPartnersSupport() {
       <div className={"wrap hero-grid [width:min(var(--max),calc(100%_-_56px))] [margin:auto] max-[760px]:[width:calc(100%_-_32px)] [display:grid] [grid-template-columns:minmax(0,1.12fr)_minmax(0,.88fr)] [gap:55px] [align-items:center] max-[1050px]:[gap:30px] max-[760px]:[grid-template-columns:1fr] max-[760px]:[gap:28px]"}>
         <div className={"hero-copy"}>
           <h1>
-            {"Dedicated Shopify Developer Support "}
-            <em>
-              {"ongoing Shopify development with direct communication."}
-            </em>
+            {"How to choose ongoing Shopify developer support"}
           </h1>
           <p>
             {"Continuous Shopify development support helps a live store stay maintainable while new features, theme changes, app updates and operational improvements are planned and tested. I work directly with merchants as a freelance full-stack developer."}
@@ -32,7 +29,7 @@ export default function DedicatedShopifyPartnersSupport() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer · 6+ years of experience"}
+                {"Freelance Full-Stack Developer"}
               </small>
             </div>
           </div>
@@ -939,7 +936,7 @@ export default function DedicatedShopifyPartnersSupport() {
               </p>
             </div>
             <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
-              {"Claim Free Website Audit"}
+              {"Discuss a project"}
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12h14m-6-6 6 6-6 6"} />
               </svg>

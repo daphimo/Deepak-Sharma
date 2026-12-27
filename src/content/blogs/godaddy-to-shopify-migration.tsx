@@ -2,9 +2,9 @@ import ReferenceBlogArticle, { type ArticleMetadata } from '../blog-reference/Re
 
 const data =   {
     "slug": "godaddy-to-shopify-migration",
-    "title": "GoDaddy to Shopify Migration | Deepak Sharma",
-    "h1": "GoDaddy to Shopify Migration move the store, keep the domain in control.",
-    "description": "A GoDaddy website or store migration means rebuilding the commerce experience on Shopify while managing domain and email dependencies carefully. The website, registrar and email provider may be separate systems even if they share a brand name. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "title": "GoDaddy to Shopify migration: store, domain and email",
+    "h1": "GoDaddy to Shopify migration: store, domain and email",
+    "description": "Separate the GoDaddy site, domain and email services before moving commerce to Shopify. Plan product transfer, domain records, email continuity and launch testing."
   } satisfies ArticleMetadata;
 
 export default function GodaddyToShopifyMigration() {
@@ -15,9 +15,9 @@ export default function GodaddyToShopifyMigration() {
       <div className={"wrap hero-grid [width:min(var(--max),calc(100%_-_56px))] [margin:auto] max-[760px]:[width:calc(100%_-_32px)] [display:grid] [grid-template-columns:minmax(0,1.12fr)_minmax(0,.88fr)] [gap:55px] [align-items:center] max-[1050px]:[gap:30px] max-[760px]:[grid-template-columns:1fr] max-[760px]:[gap:28px]"}>
         <div className={"hero-copy"}>
           <h1>
-            {"GoDaddy to Shopify Migration "}
+            {"GoDaddy to Shopify migration: "}
             <em>
-              {"move the store, keep the domain in control."}
+              {"store, domain and email"}
             </em>
           </h1>
           <p>
@@ -32,7 +32,7 @@ export default function GodaddyToShopifyMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer · 6+ years of experience"}
+                {"Freelance Full-Stack Developer"}
               </small>
             </div>
           </div>
@@ -981,7 +981,7 @@ export default function GodaddyToShopifyMigration() {
               </p>
             </div>
             <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
-              {"Claim Free Website Audit"}
+              {"Discuss a project"}
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12h14m-6-6 6 6-6 6"} />
               </svg>

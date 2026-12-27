@@ -123,8 +123,8 @@ function projectSeo(path: string, project: SeoProject): RouteSeo {
 function staticRouteSeo(path: string): RouteSeo | undefined {
   const canonicalPath = path.split("#")[0] || "/";
   if (canonicalPath === "/") {
-    const title = "Freelance Shopify & Full-Stack Developer | Deepak Sharma, CodeNirmata";
-    const description = "Work with Deepak Sharma at CodeNirmata on Shopify storefronts, custom web applications, React interfaces, Node.js integrations and ecommerce migrations.";
+    const title = "Freelance Shopify Developer | Deepak Sharma at CodeNirmata";
+    const description = "Hire Deepak Sharma, a freelance Shopify developer, for storefront development, theme improvements and integrations. See portfolio work and discuss a project with CodeNirmata.";
     return { title, description, path: "/", structuredData: graph({ "@type": "WebPage", "@id": `${SITE_URL}/#home`, url: SITE_URL, name: title, description }) };
   }
   if (canonicalPath === "/about") {

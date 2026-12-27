@@ -1270,7 +1270,7 @@ export default function GuideArticle() {
                   <span
                     className="text-xs"
                   >
-                    Freelance Shopify Developer · 5+ Years of Experience
+                    Freelance Shopify Developer
                   </span>
                 </span>
               </span>
@@ -3744,7 +3744,7 @@ export default function GuideArticle() {
               <p
                 className="mb-6 text-[17px] leading-relaxed text-[#c3c8bd]"
               >
-                I’m Deepak Sharma, a freelance Shopify developer with 5+ years of experience. I can review your current storefront, migration requirements, SEO risks and integration dependencies so you can identify priorities before moving platforms.
+                Use the checklist above to review the relevant store setup and identify practical next steps.
               </p>
               <div
                 className="flex flex-wrap gap-3"
@@ -3753,7 +3753,7 @@ export default function GuideArticle() {
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#c6ff3d] px-5 py-3 text-sm font-bold text-[#121311] transition hover:bg-[#dcff83] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]"
                   href="/contact"
                 >
-                  Claim Free Website Audit{" "}
+                  Discuss a project{" "}
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 24 24"

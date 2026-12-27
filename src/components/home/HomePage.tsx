@@ -5,10 +5,10 @@ const shellClassName = "portfolio-shell min-h-dvh min-w-[320px] overflow-x-hidde
 
 export default function HomePage() {
   usePageSeo({
-    title: "Freelance Shopify & Full-Stack Developer | Deepak Sharma, CodeNirmata",
-    description: "Work with Deepak Sharma at CodeNirmata on Shopify storefronts, custom web applications, React interfaces, Node.js integrations and ecommerce migrations.",
+    title: "Freelance Shopify Developer | Deepak Sharma at CodeNirmata",
+    description: "Hire Deepak Sharma, a freelance Shopify developer, for storefront development, theme improvements and integrations. See portfolio work and discuss a project with CodeNirmata.",
     path: "/",
-    structuredData: siteStructuredData({ "@type": "WebPage", "@id": `${SITE_URL}/#home`, url: `${SITE_URL}/`, name: "Deepak Sharma | Fullstack Development & Shopify Solutions", description: "Fullstack web development and ecommerce solutions from frontend experiences to backend integrations." }),
+    structuredData: siteStructuredData({ "@type": "WebPage", "@id": `${SITE_URL}/#home`, url: `${SITE_URL}/`, name: "Freelance Shopify Developer | Deepak Sharma at CodeNirmata", description: "Freelance Shopify storefront development, theme improvements and integrations from Deepak Sharma at CodeNirmata, with broader React and Node.js development work." }),
   });
 
   return (

@@ -2,9 +2,9 @@ import ReferenceBlogArticle, { type ArticleMetadata } from '../blog-reference/Re
 
 const data =   {
     "slug": "woocommerce-to-shopify-migration",
-    "title": "WooCommerce to Shopify Migration | Deepak Sharma",
-    "h1": "WooCommerce to Shopify Migration move commerce without carrying plugin dependencies forward.",
-    "description": "A WooCommerce migration transfers products, customers, orders and content from WordPress commerce into Shopify. The biggest technical consideration is usually the behavior hidden inside plugins, custom fields and product variation logic. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "title": "WooCommerce to Shopify Migration Checklist | Deepak Sharma",
+    "h1": "WooCommerce to Shopify migration checklist: data, customers and URLs",
+    "description": "Plan WooCommerce to Shopify migration with source data checks, product and variation mapping, customer account limits, redirects and launch QA."
   } satisfies ArticleMetadata;
 
 export default function WoocommerceToShopifyMigration() {
@@ -15,9 +15,9 @@ export default function WoocommerceToShopifyMigration() {
       <div className={"wrap hero-grid [width:min(var(--max),calc(100%_-_56px))] [margin:auto] max-[760px]:[width:calc(100%_-_32px)] [display:grid] [grid-template-columns:minmax(0,1.12fr)_minmax(0,.88fr)] [gap:55px] [align-items:center] max-[1050px]:[gap:30px] max-[760px]:[grid-template-columns:1fr] max-[760px]:[gap:28px]"}>
         <div className={"hero-copy"}>
           <h1>
-            {"WooCommerce to Shopify Migration "}
+            {"WooCommerce to Shopify migration checklist: "}
             <em>
-              {"move commerce without carrying plugin dependencies forward."}
+              {"data, customers and URLs"}
             </em>
           </h1>
           <p>
@@ -32,7 +32,7 @@ export default function WoocommerceToShopifyMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer · 6+ years of experience"}
+                {"Freelance Full-Stack Developer"}
               </small>
             </div>
           </div>
@@ -199,7 +199,14 @@ export default function WoocommerceToShopifyMigration() {
               {"A WooCommerce migration transfers products, customers, orders and content from WordPress commerce into Shopify. The biggest technical consideration is usually the behavior hidden inside plugins, custom fields and product variation logic."}
             </p>
             <p>
-              {"I work through source data, storefront behavior and operational dependencies as separate tasks, then bring them together in a testable destination plan."}
+              {"I work through source data, storefront behavior and operational dependencies as separate tasks, then bring them together in a testable destination plan. Do not treat every record as CSV-portable: Shopify documents that customer passwords cannot be migrated, and historical orders cannot be imported with a CSV file. Account access needs its own plan."}
+            </p>
+            <p>
+              {"The source-platform guide also calls out additional handling for WordPress posts and pages, coupons, reviews and order history. Review Shopify's "}
+              <a href={"https://help.shopify.com/en/manual/migrating-to-shopify/migrating-from-woocommerce/"} target={"_blank"} rel={"noopener noreferrer"}>{"WooCommerce migration checklist"}</a>
+              {" while choosing CSV, an app or another supported transfer method. For customer accounts, use the current "}
+              <a href={"https://help.shopify.com/en/manual/customers/customer-accounts"} target={"_blank"} rel={"noopener noreferrer"}>{"Shopify customer account guidance"}</a>
+              {" to plan reauthentication or invitations for the account type in use."}
             </p>
             <div className={"callout [margin:26px_0_0] [padding:21px_22px] [border:1px_solid_rgba(198,255,61,.22)] [background:linear-gradient(120deg,rgba(198,255,61,.09),rgba(198,255,61,.025))] [border-radius:12px] [display:flex] [gap:15px] [align-items:flex-start] max-[420px]:[padding:16px]"}>
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
@@ -961,7 +968,7 @@ export default function WoocommerceToShopifyMigration() {
               </p>
             </div>
             <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
-              {"Claim Free Website Audit"}
+              {"Discuss a project"}
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12h14m-6-6 6 6-6 6"} />
               </svg>

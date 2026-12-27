@@ -2,9 +2,9 @@ import ReferenceBlogArticle, { type ArticleMetadata } from '../blog-reference/Re
 
 const data =   {
     "slug": "shopify-migration-freelance-developer",
-    "title": "Shopify Migration Services | Deepak Sharma",
-    "h1": "Shopify Migration Services a developer-led guide to moving to Shopify.",
-    "description": "Moving to Shopify is a replatforming project, not just a product export. The storefront, catalog, customer journeys, integrations, domains, SEO and business operations all need an agreed destination plan. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "title": "How to choose a Shopify migration developer",
+    "h1": "How to choose a Shopify migration developer",
+    "description": "Compare a freelance developer, agency and in-house team for a Shopify migration. Use scope, source-platform experience, communication and handover questions to assess fit."
   } satisfies ArticleMetadata;
 
 export default function ShopifyMigrationAgency() {
@@ -14,12 +14,7 @@ export default function ShopifyMigrationAgency() {
     <header className={"hero [padding:45px_0_82px] [position:relative] max-[760px]:[padding:38px_0_48px]"}>
       <div className={"wrap hero-grid [width:min(var(--max),calc(100%_-_56px))] [margin:auto] max-[760px]:[width:calc(100%_-_32px)] [display:grid] [grid-template-columns:minmax(0,1.12fr)_minmax(0,.88fr)] [gap:55px] [align-items:center] max-[1050px]:[gap:30px] max-[760px]:[grid-template-columns:1fr] max-[760px]:[gap:28px]"}>
         <div className={"hero-copy"}>
-          <h1>
-            {"Shopify Migration Services "}
-            <em>
-              {"a developer-led guide to moving to Shopify."}
-            </em>
-          </h1>
+          <h1>{"How to choose a Shopify migration developer"}</h1>
           <p>
             {"Moving to Shopify is a replatforming project, not just a product export. The storefront, catalog, customer journeys, integrations, domains, SEO and business operations all need an agreed destination plan."}
           </p>
@@ -32,7 +27,7 @@ export default function ShopifyMigrationAgency() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer · 6+ years of experience"}
+                {"Freelance Full-Stack Developer"}
               </small>
             </div>
           </div>
@@ -963,7 +958,7 @@ export default function ShopifyMigrationAgency() {
               </p>
             </div>
             <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
-              {"Claim Free Website Audit"}
+              {"Discuss a project"}
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12h14m-6-6 6 6-6 6"} />
               </svg>

@@ -1,4 +1,4 @@
-import { readFile, access } from "node:fs/promises";
+﻿import { readFile, access } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
@@ -92,7 +92,7 @@ for (const url of servicePages) {
   const parsedUrl = new URL(url);
   const document = new JSDOM(await readFile(join(dist, ...parsedUrl.pathname.split("/").filter(Boolean), "index.html"), "utf8")).window.document;
   const headings = [...document.querySelectorAll("h2")].map((heading) => heading.textContent?.trim());
-  for (const heading of ["Potential deliverables", "Technical focus", "Related portfolio work", "Related guides", "Frequently asked questions"]) {
+  for (const heading of ["Potential deliverables", "Scope, handover and quote factors", "Technical focus", "Related portfolio work", "Related guides", "Frequently asked questions"]) {
     if (!headings.includes(heading)) throw new Error(`Service page ${parsedUrl.pathname} is missing the ${heading} section.`);
   }
   if (!document.querySelector("main h1") || !document.querySelectorAll("details summary").length || !document.querySelector('a[href="/contact"]')) throw new Error(`Service page ${parsedUrl.pathname} is missing its FAQ, contact CTA or H1.`);
@@ -108,7 +108,34 @@ for (const url of servicePages) {
     if (![...projectDocument.querySelectorAll("a[href]")].some((anchor) => anchor.getAttribute("href") === `/services/${serviceSlug}`)) throw new Error(`Portfolio project ${projectSlug} does not link back to ${parsedUrl.pathname}.`);
   }
 }
+const editorialChecks = [
+  { slug: "custom-shopify-app-development", phrases: ["When to build a custom Shopify app", "distribution model", "public distribution requires Shopify review"], links: ["https://shopify.dev/docs/apps/launch/distribution"] },
+  { slug: "shopify-custom-theme-development", phrases: ["custom Shopify theme vs premium theme", "Online Store 2.0", "sections, blocks and JSON templates"], links: ["https://shopify.dev/docs/storefronts/themes/architecture"] },
+  { slug: "shopify-custom-payment-gateway-integration", phrases: ["Can you add a custom payment gateway to Shopify?", "approved Payments Partners", "eligible Shopify Plus merchants", "applications are paused until March 1, 2027", "not a guaranteed reopening date", "invitation-only", "28 December 2026", "merchant eligibility and provider availability"], links: ["https://shopify.dev/docs/apps/build/payments", "https://shopify.dev/docs/apps/build/payments/payments-extension-review", "https://shopify.dev/docs/api/functions/2026-04/payment-customization", "https://help.shopify.com/en/manual/payments/manual-payments/"] },
+  { slug: "woocommerce-to-shopify-migration", phrases: ["WooCommerce to Shopify migration checklist", "customer passwords cannot be migrated", "historical orders cannot be imported with a CSV file"], links: ["https://help.shopify.com/en/manual/migrating-to-shopify/migrating-from-woocommerce/", "https://help.shopify.com/en/manual/customers/customer-accounts"] },
+];
+for (const check of editorialChecks) {
+  const document = new JSDOM(await readFile(join(dist, "blogs", check.slug, "index.html"), "utf8")).window.document;
+  if (check.slug === "shopify-custom-payment-gateway-integration" && !document.querySelector('a[href="/services/shopify-payment-integration"]')) throw new Error("The payment article is missing its internal service link.");
+  const bodyText = (document.querySelector("main")?.textContent ?? "").replace(/\s+/g, " ").toLowerCase();
+  for (const phrase of check.phrases) if (!bodyText.includes(phrase.toLowerCase())) throw new Error(`P0 article ${check.slug} is missing verified content: ${phrase}.`);
+  if (/claim free website audit|\b[56]\+ years of experience/i.test(bodyText)) throw new Error(`Article ${check.slug} contains an unverified experience claim or free-audit offer.`);
+  for (const href of check.links) if (![...document.querySelectorAll("a[href]")].some((anchor) => anchor.href === href)) throw new Error(`P0 article ${check.slug} is missing its official source link: ${href}.`);
+  const schema = JSON.parse(document.getElementById("page-structured-data")?.textContent || "{}");
+  if (schema["@graph"]?.some((entity) => entity["@type"] === "FAQPage")) throw new Error(`P0 article ${check.slug} incorrectly advertises FAQ rich-result structured data.`);
+}
+for (const url of ["/services/shopify-development", "/services/shopify-theme-development", "/services/shopify-app-development", "/services/shopify-payment-integration", "/services/shopify-migration"]) {
+  const document = new JSDOM(await readFile(join(dist, url.slice(1), "index.html"), "utf8")).window.document;
+  if (!document.querySelector('a[href="/contact"]')) throw new Error(`P0 service page ${url} is missing a contact CTA.`);
+}
+const paymentService = new JSDOM(await readFile(join(dist, "services/shopify-payment-integration/index.html"), "utf8")).window.document.body.textContent.toLowerCase();
+for (const phrase of ["new payments partner applications are paused until march 1, 2027", "not a guaranteed reopening", "invitation-only", "28 december 2026", "eligible shopify plus merchants", "provider availability"]) if (!paymentService.includes(phrase)) throw new Error(`Payment service is missing current eligibility information: ${phrase}.`);
+const home = new JSDOM(await readFile(join(dist, "index.html"), "utf8")).window.document;
+if (!home.querySelector("h1")?.textContent?.toLowerCase().includes("freelance shopify") || !home.querySelector('a[href="/services/shopify-development"]')) throw new Error("Homepage is missing its freelance Shopify positioning or service link.");
 if (new Set(blogs.map((blog) => blog.seoTitle || blog.title)).size !== blogs.length) throw new Error("Article titles are not unique.");
+if (blogs.some((blog) => `${blog.title} ${blog.description} ${blog.seoDescription}`.includes("6+ years of experience"))) throw new Error("An unverified years-of-experience claim remains in blog metadata.");
+if (blogs.some((blog) => /A practical guide by Deepak Sharma|Claim Free Website Audit|[56]\+ years of experience/i.test(`${blog.description} ${blog.seoDescription}`))) throw new Error("Repeated author boilerplate or unsupported experience/audit language remains in article metadata.");
+if (blogs.some((blog) => (blog.seoDescription || blog.description).length > 160)) throw new Error("An article search description exceeds 160 characters.");
 
 const serviceUrls = Object.values(topics.articles).map((entry) => `${site}${entry.servicePath}`);
 if (!urlSet.has(`${site}/about`)) throw new Error("About page is missing from the sitemap.");

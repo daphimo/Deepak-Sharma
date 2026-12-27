@@ -2,9 +2,9 @@ import ReferenceBlogArticle, { type ArticleMetadata } from '../blog-reference/Re
 
 const data =   {
     "slug": "shopify-plus-migration",
-    "title": "Shopify Plus Migration | Deepak Sharma",
-    "h1": "Shopify Plus Migration prepare for more complex commerce operations.",
-    "description": "Shopify Plus migration can mean upgrading an existing Shopify store or rebuilding a store from another platform. The decision should reflect actual needs such as checkout, B2B, international operations, integrations and governance. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "title": "Shopify Plus migration checklist: plan, B2B and operations",
+    "h1": "Shopify Plus migration checklist: plan, B2B and operations",
+    "description": "Assess whether a Shopify Plus move fits checkout, B2B, international operations, integrations and governance needs before planning data and storefront work."
   } satisfies ArticleMetadata;
 
 export default function ShopifyPlusMigration() {
@@ -15,9 +15,9 @@ export default function ShopifyPlusMigration() {
       <div className={"wrap hero-grid [width:min(var(--max),calc(100%_-_56px))] [margin:auto] max-[760px]:[width:calc(100%_-_32px)] [display:grid] [grid-template-columns:minmax(0,1.12fr)_minmax(0,.88fr)] [gap:55px] [align-items:center] max-[1050px]:[gap:30px] max-[760px]:[grid-template-columns:1fr] max-[760px]:[gap:28px]"}>
         <div className={"hero-copy"}>
           <h1>
-            {"Shopify Plus Migration "}
+            {"Shopify Plus migration checklist: "}
             <em>
-              {"prepare for more complex commerce operations."}
+              {"plan, B2B and operations"}
             </em>
           </h1>
           <p>
@@ -32,7 +32,7 @@ export default function ShopifyPlusMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer · 6+ years of experience"}
+                {"Freelance Full-Stack Developer"}
               </small>
             </div>
           </div>
@@ -957,7 +957,7 @@ export default function ShopifyPlusMigration() {
               </p>
             </div>
             <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
-              {"Claim Free Website Audit"}
+              {"Discuss a project"}
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12h14m-6-6 6 6-6 6"} />
               </svg>

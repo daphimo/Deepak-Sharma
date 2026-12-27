@@ -1,10 +1,11 @@
 import ReferenceBlogArticle, { type ArticleMetadata } from '../blog-reference/ReferenceBlogArticle';
+import { SHOPIFY_PAYMENTS_DOCS_LAST_REVIEWED } from "../../data/editorial-review-dates";
 
 const data =   {
     "slug": "shopify-custom-payment-gateway-integration",
-    "title": "Shopify Custom Payment Gateway Integration | Deepak Sharma",
-    "h1": "Shopify Custom Payment Gateway Integration plan supported payment experiences.",
-    "description": "Payment integration starts with the merchant’s country, checkout requirements, available providers and operational needs. A custom storefront feature is not the same thing as adding an arbitrary new payment processor to Shopify checkout. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "title": "Can You Add a Payment Gateway to Shopify? | Deepak Sharma",
+    "h1": "Can you add a custom payment gateway to Shopify?",
+    "description": "Compare supported Shopify gateway setup, manual payments and checkout customization with restricted payment extensions. Recheck Shopify's current intake rules before extension work."
   } satisfies ArticleMetadata;
 
 export default function ShopifyCustomPaymentGatewayIntegration() {
@@ -15,7 +16,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
       <div className={"wrap hero-grid [width:min(var(--max),calc(100%_-_56px))] [margin:auto] max-[760px]:[width:calc(100%_-_32px)] [display:grid] [grid-template-columns:minmax(0,1.12fr)_minmax(0,.88fr)] [gap:55px] [align-items:center] max-[1050px]:[gap:30px] max-[760px]:[grid-template-columns:1fr] max-[760px]:[gap:28px]"}>
         <div className={"hero-copy"}>
           <h1>
-            {"Shopify Custom Payment Gateway Integration "}
+            {"Can you add a custom payment gateway to Shopify?"}
             <em>
               {"plan supported payment experiences."}
             </em>
@@ -32,7 +33,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer · 6+ years of experience"}
+                {"Freelance Full-Stack Developer"}
               </small>
             </div>
           </div>
@@ -190,6 +191,30 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
             </p>
             <p>
               {"I review the actual checkout, merchant eligibility and operational requirements before suggesting implementation. Configuration and custom business rules must fit supported checkout capabilities."}
+            </p>
+            <ol className={"[margin:20px_0] [padding-left:24px] [display:grid] [gap:12px] [line-height:1.7]"}>
+              <li>{"If the store can use an existing provider, confirm country availability, provider onboarding and test mode first."}</li>
+              <li>{"If the merchant accepts an offline method such as bank transfer or cash on delivery, configure a Shopify manual payment method and document how staff mark orders paid."}</li>
+              <li>{"If the request is to rename, reorder or hide eligible payment methods, assess a Payment Customization Function and its plan and checkout limitations."}</li>
+              <li>{"A new payment-processing extension is a separate project. Only approved Payments Partners can build extensions on Shopify's payments platform, and custom payment extensions are limited to eligible Shopify Plus merchants."}</li>
+            </ol>
+            <aside className={"callout [margin:20px_0] [padding:18px_20px] [border:1px_solid_rgba(198,255,61,.22)] [background:rgba(198,255,61,.04)] [border-radius:12px] [line-height:1.7]"}>
+              <strong>{"Payments Partner intake status"}</strong>
+              <p>{"Last checked "}{SHOPIFY_PAYMENTS_DOCS_LAST_REVIEWED}{": Shopify says new Payments Partner applications are paused until March 1, 2027, and the platform remains invitation-only. March 1 is a date to recheck application availability, not a guaranteed reopening date. Check Shopify's current review page before planning a new extension."}</p>
+              <p>{"Supported third-party gateway configuration, manual payment methods and permitted Payment Customization Functions are separate from creating a new payment-processing extension. All work depends on current Shopify rules, merchant eligibility and provider availability."}</p>
+            </aside>
+            <p>
+              {"Check Shopify's current "}
+              <a href={"https://shopify.dev/docs/apps/build/payments"} target={"_blank"} rel={"noopener noreferrer"}>{"payment extension eligibility"}</a>
+              {", "}
+              <a href={"https://shopify.dev/docs/apps/build/payments/payments-extension-review"} target={"_blank"} rel={"noopener noreferrer"}>{"approval requirements"}</a>
+              {", "}
+              <a href={"https://shopify.dev/docs/api/functions/2026-04/payment-customization"} target={"_blank"} rel={"noopener noreferrer"}>{"Payment Customization Function capabilities"}</a>
+              {" and "}
+              <a href={"https://help.shopify.com/en/manual/payments/manual-payments/"} target={"_blank"} rel={"noopener noreferrer"}>{"manual payment options"}</a>
+              {" before committing to a design. These are different platform routes, not interchangeable ways to add any processor. See the "}
+              <a href={"/services/shopify-payment-integration"}>{"Shopify payment integration service scope"}</a>
+              {" for supported configuration and testing work."}
             </p>
             <div className={"callout [margin:26px_0_0] [padding:21px_22px] [border:1px_solid_rgba(198,255,61,.22)] [background:linear-gradient(120deg,rgba(198,255,61,.09),rgba(198,255,61,.025))] [border-radius:12px] [display:flex] [gap:15px] [align-items:flex-start] max-[420px]:[padding:16px]"}>
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
@@ -893,7 +918,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                 <div className={"faq-panel [height:auto] [overflow:hidden] [transition:height_.35s_cubic-bezier(.2,.7,.2,1)]"} id={"faq-1-panel"} role={"region"} aria-labelledby={"faq-1-button"}>
                   <div className={"faq-content [padding:0_21px_20px] [color:#bfc5b8] max-[420px]:[padding:0_16px_16px]"}>
                     <p>
-                      {"No. Shopify checkout supports eligible providers and authorized payment app models; it is not an unrestricted custom gateway surface."}
+                      {"No. Shopify checkout supports eligible providers and authorized payment app models; it is not an unrestricted custom gateway surface. A new payment-processing extension requires an approved Payments Partner, and custom extensions are limited to eligible Shopify Plus merchants."}
                     </p>
                   </div>
                 </div>
@@ -902,7 +927,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                 <h3>
                   <button type={"button"} id={"faq-2-button"} aria-expanded={"false"} aria-controls={"faq-2-panel"}>
                     <span>
-                      {"What is Shopify custom payment gateway integration?"}
+                      {"Is Payments Partner application intake open?"}
                     </span>
                     <svg className={"faq-icon [width:22px] [height:22px] [flex:none] [color:var(--lime)]"} viewBox={"0 0 24 24"} fill={"none"} aria-hidden={"true"}>
                       <path className={"v"} d={"M12 5v14"} stroke={"currentColor"} strokeWidth={"1.8"} strokeLinecap={"round"} />
@@ -913,7 +938,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                 <div className={"faq-panel [height:auto] [overflow:hidden] [transition:height_.35s_cubic-bezier(.2,.7,.2,1)]"} id={"faq-2-panel"} role={"region"} aria-labelledby={"faq-2-button"}>
                   <div className={"faq-content [padding:0_21px_20px] [color:#bfc5b8] max-[420px]:[padding:0_16px_16px]"}>
                     <p>
-                      {"It involves configuring supported payment methods, integrating approved providers where applicable, and validating relevant checkout and order workflows."}
+                      {"As checked "}{SHOPIFY_PAYMENTS_DOCS_LAST_REVIEWED}{", Shopify says new Payments Partner applications are paused until March 1, 2027. The platform remains invitation-only; March 1 is a date to recheck intake availability, not a guaranteed reopening date."}
                     </p>
                   </div>
                 </div>
@@ -1010,8 +1035,8 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                 {"Share your store country, eligible provider and required checkout flow. I can help review technical options and plan testing."}
               </p>
             </div>
-            <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
-              {"Claim Free Website Audit"}
+                  <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
+              {"Discuss a payment setup"}
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12h14m-6-6 6 6-6 6"} />
               </svg>

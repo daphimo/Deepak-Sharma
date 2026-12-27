@@ -2,9 +2,9 @@ import ReferenceBlogArticle, { type ArticleMetadata } from '../blog-reference/Re
 
 const data =   {
     "slug": "opencart-to-shopify-migration",
-    "title": "OpenCart to Shopify Migration | Deepak Sharma",
-    "h1": "OpenCart to Shopify Migration move beyond legacy store architecture.",
-    "description": "An OpenCart migration moves a self-hosted catalog and its operational workflows to Shopify. Product options, manufacturer records, extension-specific data and route-based URLs deserve particular attention. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "title": "OpenCart to Shopify migration: products, options and URLs",
+    "h1": "OpenCart to Shopify migration: products, options and URLs",
+    "description": "Review OpenCart product options, manufacturer data, extension behavior and URL patterns before mapping supported records and testing the new Shopify store."
   } satisfies ArticleMetadata;
 
 export default function OpencartToShopifyMigration() {
@@ -15,9 +15,9 @@ export default function OpencartToShopifyMigration() {
       <div className={"wrap hero-grid [width:min(var(--max),calc(100%_-_56px))] [margin:auto] max-[760px]:[width:calc(100%_-_32px)] [display:grid] [grid-template-columns:minmax(0,1.12fr)_minmax(0,.88fr)] [gap:55px] [align-items:center] max-[1050px]:[gap:30px] max-[760px]:[grid-template-columns:1fr] max-[760px]:[gap:28px]"}>
         <div className={"hero-copy"}>
           <h1>
-            {"OpenCart to Shopify Migration "}
+            {"OpenCart to Shopify migration: "}
             <em>
-              {"move beyond legacy store architecture."}
+              {"products, options and URLs"}
             </em>
           </h1>
           <p>
@@ -32,7 +32,7 @@ export default function OpencartToShopifyMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer · 6+ years of experience"}
+                {"Freelance Full-Stack Developer"}
               </small>
             </div>
           </div>
@@ -978,7 +978,7 @@ export default function OpencartToShopifyMigration() {
               </p>
             </div>
             <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
-              {"Claim Free Website Audit"}
+              {"Discuss a project"}
               <svg className={""} viewBox={"0 0 24 24"} fill={"none"} stroke={"currentColor"} strokeWidth={"1.65"} strokeLinecap={"round"} strokeLinejoin={"round"} aria-hidden={"true"}>
                 <path d={"M5 12h14m-6-6 6 6-6 6"} />
               </svg>
