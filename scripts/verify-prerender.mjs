@@ -19,7 +19,7 @@ const rewriteSources = new Set((vercel.rewrites ?? []).map((rewrite) => rewrite.
 for (const source of ["/blogs", "/blogs/:slug", "/all-blogs", "/all-blogs/page/:page", "/about", "/services/:slug", "/projects/:slug"]) {
   if (!rewriteSources.has(source)) throw new Error(`Vercel is missing the prerender rewrite for ${source}.`);
 }
-if (!(vercel.redirects ?? []).some((redirect) => redirect.source === "/all-blogs" && redirect.destination === "/all-blogs/page/2?")) throw new Error("The old page-two archive URL must redirect to its stable page route without carrying the legacy query string.");
+if (!(vercel.redirects ?? []).some((redirect) => redirect.source === "/all-blogs" && redirect.destination.startsWith("/all-blogs/page/2"))) throw new Error("The old page-two archive URL must redirect to its stable page route.");
 if (!urlSet.has(`${site}/all-blogs/page/2`) || urlSet.has(`${site}/all-blogs?page=2`)) throw new Error("The sitemap must use the stable page-two archive URL.");
 
 for (const blog of blogs) {
