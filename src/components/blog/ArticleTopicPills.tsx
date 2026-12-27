@@ -29,10 +29,12 @@ export function ArticleTopicPills({ slug }: { slug: string }) {
   const relatedArticles = entry.relatedArticleSlugs
     .map((relatedSlug) => blogsData.find((blog) => blog.slug === relatedSlug))
     .filter((blog) => blog !== undefined);
+  const headingId = `article-topics-${slug}`;
 
   return (
-    <div className="mx-auto my-[clamp(2rem,5vw,4rem)] w-[min(var(--max),calc(100%_-_56px))] max-[760px]:w-[calc(100%_-_32px)]">
-      <ul aria-label="Topics covered in this article" className="flex list-none flex-wrap items-center gap-2 p-0" role="list">
+    <section aria-labelledby={headingId} className="mx-auto my-[clamp(2rem,5vw,4rem)] w-[min(var(--max),calc(100%_-_56px))] border-t border-white/10 pt-7 max-[760px]:w-[calc(100%_-_32px)]">
+      <h2 className="mb-4 text-[clamp(1.375rem,2.4vw,1.875rem)] font-semibold leading-tight tracking-[-0.035em] text-white" id={headingId}>Topics covered in this article</h2>
+      <ul aria-labelledby={headingId} className="flex list-none flex-wrap items-center gap-2 p-0" role="list">
         {entry.topics.map((topic) => (
           <li className="min-w-0 max-w-full" key={topic}>
             <span className="inline-flex min-h-8 max-w-full items-center rounded-full border border-white/20 bg-white/[0.035] px-3 py-1.5 text-[0.8125rem] leading-[1.35] break-words text-[#d2d3cb]">
@@ -48,7 +50,7 @@ export function ArticleTopicPills({ slug }: { slug: string }) {
           <Link className="underline decoration-white/25 underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]" key={blog.slug} to={blog.route}>{blog.title.replace(/\.$/, "")}</Link>
         ))}
       </nav>
-    </div>
+    </section>
   );
 }
 

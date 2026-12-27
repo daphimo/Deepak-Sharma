@@ -24,12 +24,13 @@ describe("article topic taxonomy", () => {
     }
   });
 
-  it("renders each article topic list in the initial markup without a visible block heading", () => {
+  it("renders each article topic section with a visible heading and all topic pills", () => {
     for (const [slug, entry] of Object.entries(topicDocument.articles)) {
       const html = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(ArticleTopicPills, { slug })));
       expect((html.match(/<li\b/g) ?? []).length).toBe(20);
-      expect(html).toContain('aria-label="Topics covered in this article"');
-      expect(html).not.toMatch(/<h[1-6][^>]*>.*topics/i);
+      expect(html).toContain(`id="article-topics-${slug}"`);
+      expect(html).toContain("Topics covered in this article");
+      expect(html).toContain(`aria-labelledby="article-topics-${slug}"`);
       for (const topic of entry.topics) expect(html).toContain(topic);
       for (const relatedSlug of entry.relatedArticleSlugs) expect(html).toContain(`/blogs/${relatedSlug}`);
       expect(html).toContain(entry.servicePath);

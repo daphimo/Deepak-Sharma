@@ -29,10 +29,13 @@ for (const blog of blogs) {
   const document = new JSDOM(bytes.toString("utf8")).window.document;
   const entry = topics.articles[blog.slug];
   const canonical = [...document.querySelectorAll('link[rel="canonical"]')];
-  const list = document.querySelector('ul[aria-label="Topics covered in this article"]');
+  const topicSection = document.querySelector("section[aria-labelledby^='article-topics-']");
+  const topicHeading = topicSection?.querySelector("h2");
+  const list = topicSection?.querySelector("ul[aria-labelledby]");
   if (!entry || !urlSet.has(`${site}${blog.route}`)) throw new Error(`Missing sitemap or topic mapping for ${blog.slug}.`);
   if (canonical.length !== 1 || canonical[0].href !== `${site}${blog.route}`) throw new Error(`Invalid canonical for ${blog.slug}.`);
   if (!document.querySelector("main") || document.querySelectorAll("h1").length !== 1) throw new Error(`Missing article landmark or unique H1 for ${blog.slug}.`);
+  if (topicHeading?.textContent?.trim() !== "Topics covered in this article") throw new Error(`Visible topic section is missing for ${blog.slug}.`);
   if ((list?.querySelectorAll("li").length ?? 0) !== entry.topics.length) throw new Error(`Topic list did not render all candidates for ${blog.slug}.`);
   if (!document.querySelector('nav[aria-label="Related reading, services, and author"]')) throw new Error(`Related navigation is missing for ${blog.slug}.`);
   if (bytes.byteLength < 15000) throw new Error(`Article initial HTML appears incomplete for ${blog.slug}.`);
