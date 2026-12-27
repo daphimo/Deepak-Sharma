@@ -32,7 +32,7 @@ export default function ShopifyPlusMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer Â· 6+ years of experience"}
+                {"Freelance Full-Stack Developer · 6+ years of experience"}
               </small>
             </div>
           </div>
@@ -62,7 +62,7 @@ export default function ShopifyPlusMigration() {
                 <g transform={"translate(81.5 45) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M10 20v-6h4v6"} />
                 </g>
-                <text x={"95.5"} y={"91.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"95.5"} y={"91.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Store model"}
                 </text>
               </g>
@@ -74,7 +74,7 @@ export default function ShopifyPlusMigration() {
                   <circle cx={"10"} cy={"8"} r={"4"} />
                   <path d={"M3 21v-2a7 7 0 0 1 14 0v2m2-14a3 3 0 0 1 0 6m0 3c2 0 3 2 3 5"} />
                 </g>
-                <text x={"260.0"} y={"91.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"260.0"} y={"91.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"B2B & checkout"}
                 </text>
               </g>
@@ -86,7 +86,7 @@ export default function ShopifyPlusMigration() {
                   <circle cx={"12"} cy={"12"} r={"9"} />
                   <path d={"M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"} />
                 </g>
-                <text x={"425.0"} y={"91.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"425.0"} y={"91.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Markets"}
                 </text>
               </g>
@@ -98,7 +98,7 @@ export default function ShopifyPlusMigration() {
             <circle cx={"151"} cy={"199"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"161"} cy={"199"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"171"} cy={"199"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"372"} y={"203"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"372"} y={"203"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Integration layer"}
             </text>
             <rect x={"151"} y={"224"} width={"218"} height={"17"} rx={"4"} fill={"#252c20"} stroke={"#394432"} />
@@ -488,7 +488,7 @@ export default function ShopifyPlusMigration() {
                 <g transform={"translate(90 40) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"m12 3 9 5v8l-9 5-9-5V8l9-5ZM3 8l9 5 9-5M12 13v8"} />
                 </g>
-                <text x={"104"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"104"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Store architecture"}
                 </text>
                 <circle className={"signal  [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"104"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -496,7 +496,7 @@ export default function ShopifyPlusMigration() {
                 <g transform={"translate(316 40) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"} />
                 </g>
-                <text x={"330"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"330"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"B2B & checkout"}
                 </text>
                 <circle className={"signal delayed [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"330"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -504,7 +504,7 @@ export default function ShopifyPlusMigration() {
                 <g transform={"translate(542 40) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M10 13a4 4 0 0 0 6 .4l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6-.4l-4 4a4 4 0 0 0 6 6l2-2"} />
                 </g>
-                <text x={"556"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"556"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Business systems"}
                 </text>
                 <circle className={"signal  [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"556"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -514,7 +514,7 @@ export default function ShopifyPlusMigration() {
                 <g transform={"translate(42 26) scale(1.0833)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"m12 3 9 5v8l-9 5-9-5V8l9-5ZM3 8l9 5 9-5M12 13v8"} />
                 </g>
-                <text x={"85"} y={"34"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"34"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"Store architecture"}
                 </text>
                 <path d={"M160 72V94"} stroke={"#C6FF3D"} strokeOpacity={".2"} strokeWidth={"2"} fill={"none"} />
@@ -523,7 +523,7 @@ export default function ShopifyPlusMigration() {
                 <g transform={"translate(42 114) scale(1.0833)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"} />
                 </g>
-                <text x={"85"} y={"122"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"122"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"B2B & checkout"}
                 </text>
                 <path d={"M160 160V182"} stroke={"#C6FF3D"} strokeOpacity={".2"} strokeWidth={"2"} fill={"none"} />
@@ -532,7 +532,7 @@ export default function ShopifyPlusMigration() {
                 <g transform={"translate(42 202) scale(1.0833)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M10 13a4 4 0 0 0 6 .4l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6-.4l-4 4a4 4 0 0 0 6 6l2-2"} />
                 </g>
-                <text x={"85"} y={"210"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"210"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"Business systems"}
                 </text>
               </svg>
@@ -967,7 +967,7 @@ export default function ShopifyPlusMigration() {
       </div>
     </main>
     <footer className={"footer-note [padding:0_0_38px] [color:#84897f] [font-size:12px] [text-align:center] max-[760px]:[padding-bottom:28px]"}>
-      {"Written by Deepak Sharma Â· Freelance Full-Stack Developer"}
+      {"Written by Deepak Sharma · Freelance Full-Stack Developer"}
     </footer>
       </>
     </ReferenceBlogArticle>

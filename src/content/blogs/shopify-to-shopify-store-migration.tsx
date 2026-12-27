@@ -32,7 +32,7 @@ export default function ShopifyToShopifyStoreMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer Â· 6+ years of experience"}
+                {"Freelance Full-Stack Developer · 6+ years of experience"}
               </small>
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function ShopifyToShopifyStoreMigration() {
             <circle cx={"27"} cy={"62"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"37"} cy={"62"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"47"} cy={"62"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"196"} y={"66"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"196"} y={"66"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Source Shopify"}
             </text>
             <rect x={"27"} y={"87"} width={"166"} height={"17"} rx={"4"} fill={"#252c20"} stroke={"#394432"} />
@@ -85,7 +85,7 @@ export default function ShopifyToShopifyStoreMigration() {
             <circle cx={"327"} cy={"62"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"337"} cy={"62"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"347"} cy={"62"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"496"} y={"66"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"496"} y={"66"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Target Shopify"}
             </text>
             <rect x={"327"} y={"87"} width={"166"} height={"17"} rx={"4"} fill={"#252c20"} stroke={"#394432"} />
@@ -112,7 +112,7 @@ export default function ShopifyToShopifyStoreMigration() {
                 <g transform={"translate(246.0 128) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M20 7v5h-5M4 17v-5h5M5 10a7 7 0 0 1 12-4l3 6M19 14a7 7 0 0 1-12 4l-3-6"} />
                 </g>
-                <text x={"260.0"} y={"167.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"260.0"} y={"167.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"ID map"}
                 </text>
               </g>
@@ -123,7 +123,7 @@ export default function ShopifyToShopifyStoreMigration() {
                 <g transform={"translate(246.0 296) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"m5 12 4 4L19 6"} />
                 </g>
-                <text x={"260.0"} y={"335.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"260.0"} y={"335.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Validated transfer"}
                 </text>
               </g>
@@ -312,7 +312,7 @@ export default function ShopifyToShopifyStoreMigration() {
               </li>
             </ul>
             <p>
-              {"Common projects include rebranding, new international stores, business acquisition, B2B and retail separation or an expansion store. The target storeâ€™s data model and commercial settings should be specified before import."}
+              {"Common projects include rebranding, new international stores, business acquisition, B2B and retail separation or an expansion store. The target store’s data model and commercial settings should be specified before import."}
             </p>
           </section>
           {"\n"}
@@ -499,7 +499,7 @@ export default function ShopifyToShopifyStoreMigration() {
                 <g transform={"translate(90 40) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M10 20v-6h4v6"} />
                 </g>
-                <text x={"104"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"104"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Source Shopify"}
                 </text>
                 <circle className={"signal  [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"104"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -507,7 +507,7 @@ export default function ShopifyToShopifyStoreMigration() {
                 <g transform={"translate(316 40) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M10 13a4 4 0 0 0 6 .4l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6-.4l-4 4a4 4 0 0 0 6 6l2-2"} />
                 </g>
-                <text x={"330"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"330"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"ID & field mapping"}
                 </text>
                 <circle className={"signal delayed [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"330"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -515,7 +515,7 @@ export default function ShopifyToShopifyStoreMigration() {
                 <g transform={"translate(542 40) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M10 20v-6h4v6"} />
                 </g>
-                <text x={"556"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"556"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"New Shopify"}
                 </text>
                 <circle className={"signal  [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"556"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -525,7 +525,7 @@ export default function ShopifyToShopifyStoreMigration() {
                 <g transform={"translate(42 26) scale(1.0833)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M10 20v-6h4v6"} />
                 </g>
-                <text x={"85"} y={"34"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"34"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"Source Shopify"}
                 </text>
                 <path d={"M160 72V94"} stroke={"#C6FF3D"} strokeOpacity={".2"} strokeWidth={"2"} fill={"none"} />
@@ -534,7 +534,7 @@ export default function ShopifyToShopifyStoreMigration() {
                 <g transform={"translate(42 114) scale(1.0833)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M10 13a4 4 0 0 0 6 .4l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6-.4l-4 4a4 4 0 0 0 6 6l2-2"} />
                 </g>
-                <text x={"85"} y={"122"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"122"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"ID & field mapping"}
                 </text>
                 <path d={"M160 160V182"} stroke={"#C6FF3D"} strokeOpacity={".2"} strokeWidth={"2"} fill={"none"} />
@@ -543,7 +543,7 @@ export default function ShopifyToShopifyStoreMigration() {
                 <g transform={"translate(42 202) scale(1.0833)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M10 20v-6h4v6"} />
                 </g>
-                <text x={"85"} y={"210"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"210"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"New Shopify"}
                 </text>
               </svg>
@@ -964,7 +964,7 @@ export default function ShopifyToShopifyStoreMigration() {
                 {"Moving to a different Shopify store?"}
               </h2>
               <p>
-                {"Letâ€™s review the data, theme, apps and settings that need transferring before planning the new store."}
+                {"Let’s review the data, theme, apps and settings that need transferring before planning the new store."}
               </p>
             </div>
             <a className={"btn [display:inline-flex] [align-items:center] [gap:10px] [border-radius:8px] [padding:13px_16px] [font-weight:750] [font-size:14px] [border:1px_solid_var(--lime)] [background:var(--lime)] [color:#11140d] [white-space:nowrap] [flex:none]"} href={"/contact"}>
@@ -978,7 +978,7 @@ export default function ShopifyToShopifyStoreMigration() {
       </div>
     </main>
     <footer className={"footer-note [padding:0_0_38px] [color:#84897f] [font-size:12px] [text-align:center] max-[760px]:[padding-bottom:28px]"}>
-      {"Written by Deepak Sharma Â· Freelance Full-Stack Developer"}
+      {"Written by Deepak Sharma · Freelance Full-Stack Developer"}
     </footer>
       </>
     </ReferenceBlogArticle>

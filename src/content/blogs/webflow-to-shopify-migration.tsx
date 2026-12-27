@@ -4,7 +4,7 @@ const data =   {
     "slug": "webflow-to-shopify-migration",
     "title": "Webflow to Shopify Migration | Deepak Sharma",
     "h1": "Webflow to Shopify Migration recreate design as an editable commerce theme.",
-    "description": "A Webflow migration rebuilds the site experience using Shopifyâ€™s theme and content architecture. Visual layouts, CMS relationships and interaction behavior need to be translated, not simply copied as static code. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "description": "A Webflow migration rebuilds the site experience using Shopify’s theme and content architecture. Visual layouts, CMS relationships and interaction behavior need to be translated, not simply copied as static code. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
   } satisfies ArticleMetadata;
 
 export default function WebflowToShopifyMigration() {
@@ -21,7 +21,7 @@ export default function WebflowToShopifyMigration() {
             </em>
           </h1>
           <p>
-            {"A Webflow migration rebuilds the site experience using Shopifyâ€™s theme and content architecture. Visual layouts, CMS relationships and interaction behavior need to be translated, not simply copied as static code."}
+            {"A Webflow migration rebuilds the site experience using Shopify’s theme and content architecture. Visual layouts, CMS relationships and interaction behavior need to be translated, not simply copied as static code."}
           </p>
           <div className={"author [display:flex] [align-items:center] [gap:12px] [margin-top:32px] max-[760px]:[margin-top:22px]"}>
             <span className={"author-mark [height:42px] [width:42px] [border:1px_solid_#444d38] [border-radius:50%] [color:var(--lime)] [background:var(--surface)] [display:grid] [place-items:center] [font-weight:750] [font-size:14px]"} aria-hidden={"true"}>
@@ -32,7 +32,7 @@ export default function WebflowToShopifyMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer Â· 6+ years of experience"}
+                {"Freelance Full-Stack Developer · 6+ years of experience"}
               </small>
             </div>
           </div>
@@ -63,7 +63,7 @@ export default function WebflowToShopifyMigration() {
             <circle cx={"21"} cy={"88"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"31"} cy={"88"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"41"} cy={"88"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"162"} y={"92"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"162"} y={"92"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Webflow"}
             </text>
             <rect x={"21"} y={"113"} width={"59.339999999999996"} height={"66.96000000000001"} rx={"6"} fill={"#3b472d"} stroke={"#596b37"} />
@@ -80,7 +80,7 @@ export default function WebflowToShopifyMigration() {
             <circle cx={"208"} cy={"102"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"218"} cy={"102"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"228"} cy={"102"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"336"} y={"106"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"336"} y={"106"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Liquid / CSS"}
             </text>
             <rect x={"208"} y={"127"} width={"125"} height={"99"} rx={"6"} fill={"#151814"} stroke={"#353d2d"} />
@@ -94,7 +94,7 @@ export default function WebflowToShopifyMigration() {
             <circle cx={"385"} cy={"88"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"395"} cy={"88"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"405"} cy={"88"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"502"} y={"92"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"502"} y={"92"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Sections"}
             </text>
             <rect x={"385"} y={"113"} width={"49.019999999999996"} height={"66.96000000000001"} rx={"6"} fill={"#3b472d"} stroke={"#596b37"} />
@@ -112,7 +112,7 @@ export default function WebflowToShopifyMigration() {
                 <g transform={"translate(256.0 279) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"} />
                 </g>
-                <text x={"270.0"} y={"318.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"270.0"} y={"318.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"CMS mapping"}
                 </text>
               </g>
@@ -196,7 +196,7 @@ export default function WebflowToShopifyMigration() {
               {"What Webflow to Shopify Migration involves"}
             </h2>
             <p className={"lead [font-size:19px] [line-height:1.7]"}>
-              {"A Webflow migration rebuilds the site experience using Shopifyâ€™s theme and content architecture. Visual layouts, CMS relationships and interaction behavior need to be translated, not simply copied as static code."}
+              {"A Webflow migration rebuilds the site experience using Shopify’s theme and content architecture. Visual layouts, CMS relationships and interaction behavior need to be translated, not simply copied as static code."}
             </p>
             <p>
               {"The work spans responsive templates, reusable sections, structured product content and the code that powers the merchant and customer experience."}
@@ -976,7 +976,7 @@ export default function WebflowToShopifyMigration() {
       </div>
     </main>
     <footer className={"footer-note [padding:0_0_38px] [color:#84897f] [font-size:12px] [text-align:center] max-[760px]:[padding-bottom:28px]"}>
-      {"Written by Deepak Sharma Â· Freelance Full-Stack Developer"}
+      {"Written by Deepak Sharma · Freelance Full-Stack Developer"}
     </footer>
       </>
     </ReferenceBlogArticle>

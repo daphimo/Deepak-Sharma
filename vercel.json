@@ -26,6 +26,13 @@
       ]
     },
     {
+      "source": "/project-snapshot.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, must-revalidate" },
+        { "key": "Content-Type", "value": "application/json; charset=utf-8" }
+      ]
+    },
+    {
       "source": "/robots.txt",
       "headers": [
         { "key": "Cache-Control", "value": "no-store, must-revalidate" }
@@ -60,10 +67,15 @@
       "has": [{ "type": "query", "key": "page", "value": "2" }],
       "destination": "/all-blogs/page/2/index.html"
     },
+    { "source": "/all-blogs", "destination": "/all-blogs/index.html" },
+    { "source": "/blogs", "destination": "/blogs/index.html" },
+    { "source": "/blogs/:slug", "destination": "/blogs/:slug/index.html" },
     { "source": "/projects", "destination": "/projects/index.html" },
     { "source": "/projects/:slug", "destination": "/projects/:slug/index.html" },
     { "source": "/certificate", "destination": "/certificate/index.html" },
+    { "source": "/about", "destination": "/about/index.html" },
     { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/services/:slug", "destination": "/services/:slug/index.html" },
     { "source": "/admin", "destination": "/index.html" },
     { "source": "/admin/:path*", "destination": "/index.html" },
     { "source": "/login", "destination": "/index.html" }

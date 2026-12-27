@@ -5,10 +5,10 @@ const shellClassName = "portfolio-shell min-h-dvh min-w-[320px] overflow-x-hidde
 
 export default function HomePage() {
   usePageSeo({
-    title: "Top Freelancer Web Developer to Hire in 2027 | Deepak Sharma",
-    description: "Hire Deepak Sharma, a fullstack web developer specializing in React, Node.js, Shopify, headless commerce and WordPress. Building high-performance websites and ecommerce experiences.",
+    title: "Deepak Sharma | Fullstack Development & Shopify Solutions",
+    description: "Fullstack web development and ecommerce solutions by Deepak Sharma, including custom web applications, Shopify storefronts and backend integrations.",
     path: "/",
-    structuredData: siteStructuredData({ "@type": "WebPage", "@id": `${SITE_URL}/#home`, url: `${SITE_URL}/`, name: "Top Freelancer Web Developer to Hire in 2027 | Deepak Sharma", description: "Fullstack web development and ecommerce solutions from frontend experiences to backend integrations." }),
+    structuredData: siteStructuredData({ "@type": "WebPage", "@id": `${SITE_URL}/#home`, url: `${SITE_URL}/`, name: "Deepak Sharma | Fullstack Development & Shopify Solutions", description: "Fullstack web development and ecommerce solutions from frontend experiences to backend integrations." }),
   });
 
   return (

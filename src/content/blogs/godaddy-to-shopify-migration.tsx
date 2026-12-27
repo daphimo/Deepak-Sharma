@@ -32,7 +32,7 @@ export default function GodaddyToShopifyMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer Â· 6+ years of experience"}
+                {"Freelance Full-Stack Developer · 6+ years of experience"}
               </small>
             </div>
           </div>
@@ -65,7 +65,7 @@ export default function GodaddyToShopifyMigration() {
                   <circle cx={"12"} cy={"12"} r={"9"} />
                   <path d={"M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"} />
                 </g>
-                <text x={"260.0"} y={"68.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"260.0"} y={"68.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Domain registrar"}
                 </text>
               </g>
@@ -76,7 +76,7 @@ export default function GodaddyToShopifyMigration() {
                 <g transform={"translate(246.0 139) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M10 13a4 4 0 0 0 6 .4l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6-.4l-4 4a4 4 0 0 0 6 6l2-2"} />
                 </g>
-                <text x={"260.0"} y={"178.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"260.0"} y={"178.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"DNS records"}
                 </text>
               </g>
@@ -87,7 +87,7 @@ export default function GodaddyToShopifyMigration() {
                 <g transform={"translate(105.0 260) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M10 20v-6h4v6"} />
                 </g>
-                <text x={"119.0"} y={"306.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"119.0"} y={"306.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Shopify storefront"}
                 </text>
               </g>
@@ -99,7 +99,7 @@ export default function GodaddyToShopifyMigration() {
                   <rect x={"3"} y={"5"} width={"18"} height={"14"} rx={"2"} />
                   <path d={"m3 7 9 6 9-6"} />
                 </g>
-                <text x={"399.5"} y={"306.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"399.5"} y={"306.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Existing email"}
                 </text>
               </g>
@@ -509,7 +509,7 @@ export default function GodaddyToShopifyMigration() {
                   <circle cx={"12"} cy={"12"} r={"9"} />
                   <path d={"M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"} />
                 </g>
-                <text x={"104"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"104"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Website content"}
                 </text>
                 <circle className={"signal  [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"104"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -517,7 +517,7 @@ export default function GodaddyToShopifyMigration() {
                 <g transform={"translate(316 40) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M10 20v-6h4v6"} />
                 </g>
-                <text x={"330"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"330"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Shopify storefront"}
                 </text>
                 <circle className={"signal delayed [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"330"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -526,7 +526,7 @@ export default function GodaddyToShopifyMigration() {
                   <rect x={"3"} y={"5"} width={"18"} height={"14"} rx={"2"} />
                   <path d={"m3 7 9 6 9-6"} />
                 </g>
-                <text x={"556"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"556"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"DNS & email"}
                 </text>
                 <circle className={"signal  [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"556"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -537,7 +537,7 @@ export default function GodaddyToShopifyMigration() {
                   <circle cx={"12"} cy={"12"} r={"9"} />
                   <path d={"M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"} />
                 </g>
-                <text x={"85"} y={"34"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"34"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"Website content"}
                 </text>
                 <path d={"M160 72V94"} stroke={"#C6FF3D"} strokeOpacity={".2"} strokeWidth={"2"} fill={"none"} />
@@ -546,7 +546,7 @@ export default function GodaddyToShopifyMigration() {
                 <g transform={"translate(42 114) scale(1.0833)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M10 20v-6h4v6"} />
                 </g>
-                <text x={"85"} y={"122"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"122"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"Shopify storefront"}
                 </text>
                 <path d={"M160 160V182"} stroke={"#C6FF3D"} strokeOpacity={".2"} strokeWidth={"2"} fill={"none"} />
@@ -556,7 +556,7 @@ export default function GodaddyToShopifyMigration() {
                   <rect x={"3"} y={"5"} width={"18"} height={"14"} rx={"2"} />
                   <path d={"m3 7 9 6 9-6"} />
                 </g>
-                <text x={"85"} y={"210"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"210"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"DNS & email"}
                 </text>
               </svg>
@@ -991,7 +991,7 @@ export default function GodaddyToShopifyMigration() {
       </div>
     </main>
     <footer className={"footer-note [padding:0_0_38px] [color:#84897f] [font-size:12px] [text-align:center] max-[760px]:[padding-bottom:28px]"}>
-      {"Written by Deepak Sharma Â· Freelance Full-Stack Developer"}
+      {"Written by Deepak Sharma · Freelance Full-Stack Developer"}
     </footer>
       </>
     </ReferenceBlogArticle>

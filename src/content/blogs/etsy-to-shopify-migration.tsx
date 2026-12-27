@@ -32,7 +32,7 @@ export default function EtsyToShopifyMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer Â· 6+ years of experience"}
+                {"Freelance Full-Stack Developer · 6+ years of experience"}
               </small>
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function EtsyToShopifyMigration() {
             <circle cx={"28"} cy={"47"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"38"} cy={"47"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"48"} cy={"47"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"175"} y={"51"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"175"} y={"51"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Etsy listings"}
             </text>
             <rect x={"28"} y={"72"} width={"61.92"} height={"70.74000000000001"} rx={"6"} fill={"#3b472d"} stroke={"#596b37"} />
@@ -78,7 +78,7 @@ export default function EtsyToShopifyMigration() {
             <circle cx={"349"} cy={"47"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"359"} cy={"47"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"369"} cy={"47"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"496"} y={"51"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"496"} y={"51"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Brand store"}
             </text>
             <rect x={"349"} y={"72"} width={"61.92"} height={"70.74000000000001"} rx={"6"} fill={"#3b472d"} stroke={"#596b37"} />
@@ -98,7 +98,7 @@ export default function EtsyToShopifyMigration() {
                 <g transform={"translate(246.0 250) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M20 7v5h-5M4 17v-5h5M5 10a7 7 0 0 1 12-4l3 6M19 14a7 7 0 0 1-12 4l-3-6"} />
                 </g>
-                <text x={"260.0"} y={"296.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"260.0"} y={"296.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Inventory sync"}
                 </text>
               </g>
@@ -231,7 +231,7 @@ export default function EtsyToShopifyMigration() {
                     {"Traffic and discovery"}
                   </strong>
                   <p>
-                    {"Etsyâ€™s built-in audience does not automatically transfer to a new store."}
+                    {"Etsy’s built-in audience does not automatically transfer to a new store."}
                   </p>
                 </div>
               </div>
@@ -291,7 +291,7 @@ export default function EtsyToShopifyMigration() {
               </div>
             </div>
             <p>
-              {"Build a traffic plan for the independent store. Product descriptions should explain benefits and details in the brandâ€™s voice instead of relying on marketplace search conventions."}
+              {"Build a traffic plan for the independent store. Product descriptions should explain benefits and details in the brand’s voice instead of relying on marketplace search conventions."}
             </p>
           </section>
           {"\n"}
@@ -950,7 +950,7 @@ export default function EtsyToShopifyMigration() {
       </div>
     </main>
     <footer className={"footer-note [padding:0_0_38px] [color:#84897f] [font-size:12px] [text-align:center] max-[760px]:[padding-bottom:28px]"}>
-      {"Written by Deepak Sharma Â· Freelance Full-Stack Developer"}
+      {"Written by Deepak Sharma · Freelance Full-Stack Developer"}
     </footer>
       </>
     </ReferenceBlogArticle>

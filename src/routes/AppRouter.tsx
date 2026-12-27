@@ -15,6 +15,8 @@ const MainBlog = lazy(() => import("../pages/main-blog"));
 const AllBlogsPage = lazy(() => import("../pages/all-blogs"));
 const BlogArticlePage = lazy(() => import("../pages/blog-article"));
 const CertificatesPage = lazy(() => import("./CertificatesPage"));
+const ServicePage = lazy(() => import("../pages/service-page"));
+const AboutPage = lazy(() => import("../pages/about-page"));
 // Admin routes are handled separately in AdminRoutes
 
 const AppRouter = () => {
@@ -24,6 +26,8 @@ const AppRouter = () => {
         {/* Main routes */}
         <Route path="/" element={<InitialPageReady><HomePage /></InitialPageReady>} />
         <Route path="/contact" element={<InitialPageReady><ContactPage /></InitialPageReady>} />
+          <Route path="/about" element={<InitialPageReady><AboutPage /></InitialPageReady>} />
+          <Route path="/services/:slug" element={<InitialPageReady><ServicePage /></InitialPageReady>} />
         <Route element={<ScopedLenisLayout />}>
           <Route path="/projects" element={<InitialPageReady><ProjectsListingPage /></InitialPageReady>} />
           <Route path="/projects/:slug" element={<InitialPageReady><SupabaseProjectDetail /></InitialPageReady>} />

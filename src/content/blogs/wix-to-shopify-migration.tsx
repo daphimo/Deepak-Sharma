@@ -32,7 +32,7 @@ export default function WixToShopifyMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer Â· 6+ years of experience"}
+                {"Freelance Full-Stack Developer · 6+ years of experience"}
               </small>
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function WixToShopifyMigration() {
             <circle cx={"30"} cy={"61"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"40"} cy={"61"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"50"} cy={"61"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"183"} y={"65"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"183"} y={"65"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Wix store"}
             </text>
             <rect x={"30"} y={"86"} width={"64.5"} height={"86.4"} rx={"6"} fill={"#3b472d"} stroke={"#596b37"} />
@@ -81,7 +81,7 @@ export default function WixToShopifyMigration() {
                 <g transform={"translate(245.0 124) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M10 13a4 4 0 0 0 6 .4l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6-.4l-4 4a4 4 0 0 0 6 6l2-2"} />
                 </g>
-                <text x={"259.0"} y={"170.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"259.0"} y={"170.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Field map"}
                 </text>
               </g>
@@ -91,7 +91,7 @@ export default function WixToShopifyMigration() {
             <circle cx={"341"} cy={"61"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"351"} cy={"61"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"361"} cy={"61"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"494"} y={"65"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"494"} y={"65"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Shopify theme"}
             </text>
             <rect x={"341"} y={"86"} width={"64.5"} height={"86.4"} rx={"6"} fill={"#3b472d"} stroke={"#596b37"} />
@@ -109,7 +109,7 @@ export default function WixToShopifyMigration() {
                 <g transform={"translate(246.5 285) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"m5 12 4 4L19 6"} />
                 </g>
-                <text x={"260.5"} y={"324.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"260.5"} y={"324.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"URL checks"}
                 </text>
               </g>
@@ -298,7 +298,7 @@ export default function WixToShopifyMigration() {
               </div>
             </div>
             <p>
-              {"Migrate important content and commerce functionality rather than copying the Wix editorâ€™s internal structure. Verify every essential template and shopping flow before connecting the live domain."}
+              {"Migrate important content and commerce functionality rather than copying the Wix editor’s internal structure. Verify every essential template and shopping flow before connecting the live domain."}
             </p>
           </section>
           {"\n"}
@@ -504,7 +504,7 @@ export default function WixToShopifyMigration() {
                 <g transform={"translate(90 40) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"m12 3 9 5v8l-9 5-9-5V8l9-5ZM3 8l9 5 9-5M12 13v8"} />
                 </g>
-                <text x={"104"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"104"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Wix catalog"}
                 </text>
                 <circle className={"signal  [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"104"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -512,7 +512,7 @@ export default function WixToShopifyMigration() {
                 <g transform={"translate(316 40) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"} />
                 </g>
-                <text x={"330"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"330"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Content & URL map"}
                 </text>
                 <circle className={"signal delayed [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"330"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -520,7 +520,7 @@ export default function WixToShopifyMigration() {
                 <g transform={"translate(542 40) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M10 20v-6h4v6"} />
                 </g>
-                <text x={"556"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"556"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Shopify storefront"}
                 </text>
                 <circle className={"signal  [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"556"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -530,7 +530,7 @@ export default function WixToShopifyMigration() {
                 <g transform={"translate(42 26) scale(1.0833)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"m12 3 9 5v8l-9 5-9-5V8l9-5ZM3 8l9 5 9-5M12 13v8"} />
                 </g>
-                <text x={"85"} y={"34"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"34"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"Wix catalog"}
                 </text>
                 <path d={"M160 72V94"} stroke={"#C6FF3D"} strokeOpacity={".2"} strokeWidth={"2"} fill={"none"} />
@@ -539,7 +539,7 @@ export default function WixToShopifyMigration() {
                 <g transform={"translate(42 114) scale(1.0833)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"} />
                 </g>
-                <text x={"85"} y={"122"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"122"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"Content & URL map"}
                 </text>
                 <path d={"M160 160V182"} stroke={"#C6FF3D"} strokeOpacity={".2"} strokeWidth={"2"} fill={"none"} />
@@ -548,7 +548,7 @@ export default function WixToShopifyMigration() {
                 <g transform={"translate(42 202) scale(1.0833)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M10 20v-6h4v6"} />
                 </g>
-                <text x={"85"} y={"210"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"210"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"Shopify storefront"}
                 </text>
               </svg>
@@ -895,7 +895,7 @@ export default function WixToShopifyMigration() {
                 <div className={"faq-panel [height:auto] [overflow:hidden] [transition:height_.35s_cubic-bezier(.2,.7,.2,1)]"} id={"faq-3-panel"} role={"region"} aria-labelledby={"faq-3-button"}>
                   <div className={"faq-content [padding:0_21px_20px] [color:#bfc5b8] max-[420px]:[padding:0_16px_16px]"}>
                     <p>
-                      {"Timing depends on catalog, design, content and app replacements. I estimate after checking exports and the existing siteâ€™s requirements."}
+                      {"Timing depends on catalog, design, content and app replacements. I estimate after checking exports and the existing site’s requirements."}
                     </p>
                   </div>
                 </div>
@@ -983,7 +983,7 @@ export default function WixToShopifyMigration() {
       </div>
     </main>
     <footer className={"footer-note [padding:0_0_38px] [color:#84897f] [font-size:12px] [text-align:center] max-[760px]:[padding-bottom:28px]"}>
-      {"Written by Deepak Sharma Â· Freelance Full-Stack Developer"}
+      {"Written by Deepak Sharma · Freelance Full-Stack Developer"}
     </footer>
       </>
     </ReferenceBlogArticle>

@@ -1,9 +1,10 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { StaticRouter } from "react-router-dom";
+import topicDocument from "../src/data/blog-topics.json" with { type: "json" };
+import { Route, Routes, StaticRouter } from "react-router-dom";
 import { createServer } from "vite";
 
 const SITE_URL = "https://www.codenirmata.com";
@@ -92,12 +93,14 @@ async function selectRows(url, key, table, query) {
 const template = await readFile(join(DIST, "index.html"), "utf8");
 const { url, key } = await loadEnv();
 const projects = await selectRows(url, key, "project", "select=*&order=created_at.desc&limit=1000");
+const publicProjects = projects.filter((item) => slugPattern.test(item.slug || "")).map((item) => ({ id: item.id, name: item.name, slug: item.slug, image: safeImage(item.desktop_image || item.image || item.mobile_image), category: item.category || "Project" })).filter((item) => item.image);
+await writeFile(join(DIST, "project-snapshot.json"), JSON.stringify(publicProjects));
 const sitemap = new Map();
 const record = (path, lastmod) => sitemap.set(path, lastmod ? String(lastmod).slice(0, 10) : null);
 const output = async (path, html) => { const file = pageFile(path); await mkdir(dirname(file), { recursive: true }); await writeFile(file, html); };
-const homeTitle = "Top Freelancer Web Developer to Hire in 2027 | Deepak Sharma";
-const homeDescription = "Hire Deepak Sharma, a fullstack web developer specializing in React, Node.js, Shopify, headless commerce and WordPress. Building high-performance websites and ecommerce experiences.";
-const homeBody = `<main><section><h1>Deepak Sharma, Fullstack Developer &amp; Ecommerce Solutions Specialist</h1><p>Fullstack web development for modern digital products, from frontend interfaces and backend integrations to launch.</p><p>I build web applications and ecommerce experiences with React, Node.js, Shopify, WordPress, and headless technologies. Shopify is one of my specializations within a broader fullstack practice.</p><nav><a href="/projects">Explore web and ecommerce projects</a><a href="/contact">Discuss a project</a></nav><img src="/files/my_profile.png" alt="Deepak Sharma, Fullstack Developer and Ecommerce Specialist" width="320" /></section><section><h2>Fullstack solutions for modern commerce</h2><p>Custom web applications, frontend engineering, backend integrations, and ecommerce storefronts shaped around each project.</p></section></main>`;
+const homeTitle = "Deepak Sharma | Fullstack Development & Shopify Solutions";
+const homeDescription = "Fullstack web development and ecommerce solutions by Deepak Sharma, including custom web applications, Shopify storefronts and backend integrations.";
+const homeBody = `<main><section><h1>Deepak Sharma, Fullstack Developer &amp; Ecommerce Solutions Specialist</h1><p>Fullstack web development for modern digital products, from frontend interfaces and backend integrations to launch.</p><p>I build web applications and ecommerce experiences with React, Node.js, Shopify, WordPress, and headless technologies. Shopify is one of my specializations within a broader fullstack practice.</p><nav><a href="/about">About Deepak</a><a href="/projects">Explore web and ecommerce projects</a><a href="/contact">Discuss a project</a></nav><img src="/files/my_profile.png" alt="Deepak Sharma, Fullstack Developer and Ecommerce Specialist" width="320" /></section><section><h2>Fullstack solutions for modern commerce</h2><p>Custom web applications, frontend engineering, backend integrations, and ecommerce storefronts shaped around each project.</p></section></main>`;
 const baseSiteGraph = [
   { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Deepak Sharma — Fullstack Developer", url: `${SITE_URL}/`, description: "Fullstack web development and ecommerce solutions by Deepak Sharma, including React, Node.js, Shopify, WordPress, and headless commerce.", publisher: { "@id": `${SITE_URL}/#person` } },
   { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Deepak Sharma", url: SITE_URL, image: PROFILE_IMAGE, description: "Fullstack developer specializing in modern web development, ecommerce solutions, custom storefronts, headless commerce, frontend engineering, and backend integrations.", jobTitle: "Fullstack Developer", knowsAbout: ["Fullstack Development", "Frontend Development", "Backend Development", "React", "Node.js", "Ecommerce Development", "Shopify", "Headless Commerce", "WordPress"], sameAs: ["https://www.linkedin.com/in/deepak-sharma-97954a211", "https://github.com/daphimo"] },
@@ -132,6 +135,26 @@ const contactSchema = siteGraph({ "@type": "Service", "@id": `${SITE_URL}/contac
 await output("contact", withBody(metadata(template, { title: contactTitle, description: contactDescription, path: "/contact", schema: contactSchema }), `<main><h1>Let's find what's holding your website back.</h1><p>Share your web application or ecommerce project and what you would like to improve. Discuss fullstack development, frontend and backend integrations, Shopify, WordPress, or headless commerce.</p><p><a href="mailto:deepakrajeshsharma987654321@gmail.com">Email Deepak Sharma</a></p><p><a href="https://www.linkedin.com/in/deepak-sharma-97954a211/">Connect on LinkedIn</a></p><p><a href="/projects">Review selected projects</a></p></main>`));
 record("/contact");
 
+const serviceSsr = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "silent", optimizeDeps: { noDiscovery: true, include: [] } });
+const { services } = await serviceSsr.ssrLoadModule("/src/data/services.ts");
+const { default: ServicePage } = await serviceSsr.ssrLoadModule("/src/pages/service-page.tsx");
+const { default: AboutPage } = await serviceSsr.ssrLoadModule("/src/pages/about-page.tsx");
+const aboutTitle = "About Deepak Sharma | Fullstack Developer";
+const aboutDescription = "Meet Deepak Sharma, a fullstack developer working across web applications, Shopify storefronts, ecommerce migrations and backend integrations.";
+const aboutSchema = siteGraph({ "@type": "AboutPage", "@id": `${SITE_URL}/about#about`, url: `${SITE_URL}/about`, name: aboutTitle, description: aboutDescription, mainEntity: { "@id": `${SITE_URL}/#person` } });
+const aboutBody = renderToStaticMarkup(createElement(StaticRouter, { location: "/about" }, createElement(AboutPage)));
+await output("about", withReactBody(metadata(template, { title: aboutTitle, description: aboutDescription, path: "/about", schema: aboutSchema }), aboutBody));
+record("/about");
+for (const service of services) {
+  const path = `/services/${service.slug}`;
+  const serviceUrl = new URL(path, SITE_URL).href;
+  const schema = siteGraph({ "@type": "Service", "@id": `${serviceUrl}#service`, name: service.title, description: service.description, provider: { "@id": `${SITE_URL}/#person` }, url: serviceUrl });
+  const body = renderToStaticMarkup(createElement(StaticRouter, { location: path }, createElement(Routes, null, createElement(Route, { path: "/services/:slug", element: createElement(ServicePage) }))));
+  await output(path.slice(1), withReactBody(metadata(template, { title: service.title, description: service.description, path, schema }), body));
+  record(path);
+}
+await serviceSsr.close();
+
 for (const project of projectRows) {
   const path = `/projects/${project.slug}`;
   const name = project.name || project.slug;
@@ -151,6 +174,9 @@ const validBlogs = blogEntries.filter((entry) => slugPattern.test(entry.slug || 
 const blogSsr = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "silent", optimizeDeps: { noDiscovery: true, include: [] } });
 const { default: MainBlog } = await blogSsr.ssrLoadModule("/src/pages/main-blog.tsx");
 const { default: AllBlogsPage } = await blogSsr.ssrLoadModule("/src/pages/all-blogs.tsx");
+const referenceStylesheet = (await readdir(join(DIST, "assets"))).find((file) => /^ReferenceBlogArticle-.*\.css$/.test(file));
+if (!referenceStylesheet) throw new Error("The shared article stylesheet was not emitted by the production build.");
+const articleTemplate = template.replace("</head>", `  <link rel="stylesheet" href="/assets/${referenceStylesheet}" />\n  </head>`);
 const renderBlogPage = (Component, path) => renderToStaticMarkup(createElement(StaticRouter, { location: path }, createElement(Component)));
 const blogListingTitle = "Shopify Development, Design & Migration Guides | Deepak Sharma";
 const blogListingDescription = "Practical Shopify guides on store migrations, custom app and theme development, storefront design, and ongoing developer support.";
@@ -177,38 +203,21 @@ for (let page = 1; page <= archivePageCount; page += 1) {
   await output(filePath, withReactBody(metadata(template, { title, description: archiveDescription, path: canonicalPath, schema: archiveSchema }), renderBlogPage(AllBlogsPage, canonicalPath)));
   record(canonicalPath);
 }
-await blogSsr.close();
 
-function treeText(node) {
-  if (typeof node === "string") return node;
-  return (node.children || []).map(treeText).join(" ");
-}
-function findArticleSections(nodes, output = []) {
-  for (const node of nodes || []) {
-    if (typeof node === "string") continue;
-    if (node.tag === "section" && node.attrs?.id && node.attrs.class?.split(/\s+/).includes("article-section")) {
-      const heading = (node.children || []).find((child) => typeof child !== "string" && /^h[23]$/.test(child.tag));
-      const sectionText = treeText(node).trim();
-      output.push({ id: node.attrs.id, title: heading ? treeText(heading).trim() : sectionText.slice(0, 100), text: sectionText });
-    } else findArticleSections(node.children, output);
-  }
-  return output;
-}
 for (const entry of blogEntries) {
   if (!slugPattern.test(entry.slug || "")) continue;
   const path = `/blogs/${entry.slug}`;
   record(path);
-  let article = null;
-  try { article = JSON.parse(await readFile(join(ROOT, "src", "content", "blog-reference", `${entry.slug}.json`), "utf8")); } catch { /* Existing unmatched blogs remain available through the SPA route. */ }
-  const title = article?.title || entry.title || entry.slug;
-  const headline = article?.h1 || entry.title || entry.slug;
-  const description = article?.description || entry.description || "Shopify development guidance by Deepak Sharma.";
-  const sections = article ? findArticleSections(article.body) : [];
-  const navigation = sections.length ? `<nav aria-label="Article sections">${sections.map((section) => `<a href="#${esc(section.id)}">${esc(section.title)}</a>`).join("")}</nav>` : "";
-  const content = sections.map((section) => `<section id="${esc(section.id)}"><h2>${esc(section.title)}</h2>${paragraph(section.text)}</section>`).join("");
+  const { default: ArticleComponent } = await blogSsr.ssrLoadModule(`/src/content/blogs/${entry.slug}.tsx`);
+  const articleBody = renderToStaticMarkup(createElement(StaticRouter, { location: path }, createElement(ArticleComponent)));
+  const title = entry.seoTitle || entry.title || entry.slug;
+  const headline = entry.title || entry.slug;
+  const description = entry.seoDescription || entry.description || "Shopify development guidance by Deepak Sharma.";
+  if (!topicDocument.articles[entry.slug]) throw new Error(`Missing topic taxonomy for ${entry.slug}`);
   const schema = siteGraph({ "@type": "BlogPosting", "@id": `${SITE_URL}${path}#article`, headline, description, url: new URL(path, SITE_URL).href, author: { "@id": `${SITE_URL}/#person`, name: "Deepak Sharma" }, mainEntityOfPage: new URL(path, SITE_URL).href });
-  await output(path.slice(1), withBody(metadata(template, { title, description, path, type: "article", schema }), `<main><article><p><a href="/blogs">All guides</a></p><h1>${esc(headline)}</h1><p>${esc(description)}</p>${navigation}${content}</article></main>`));
+  await output(path.slice(1), withBody(metadata(articleTemplate, { title, description, path, type: "article", schema }), `<main>${articleBody}</main><footer><a href="/contact">Discuss a project</a><a href="/projects">Selected work</a></footer>`));
 }
+await blogSsr.close();
 
 
 const notFound = metadata(template, { title: "Page Not Found | Deepak Sharma", description: "This page could not be found.", path: "/404", schema: false, robots: "noindex, follow" }).replace(/<link rel="canonical" href="[^"]*"\s*\/>/i, "");

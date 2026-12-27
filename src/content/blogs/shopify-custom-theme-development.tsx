@@ -4,7 +4,7 @@ const data =   {
     "slug": "shopify-custom-theme-development",
     "title": "Shopify Custom Theme Development | Deepak Sharma",
     "h1": "Shopify Custom Theme Development design a storefront that is yours to maintain.",
-    "description": "A custom Shopify theme is a storefront built around a merchantâ€™s catalog, content and interaction needs, with a deliberate structure for the theme editor. It should make the shopping experience clear and the code easy to evolve. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "description": "A custom Shopify theme is a storefront built around a merchant’s catalog, content and interaction needs, with a deliberate structure for the theme editor. It should make the shopping experience clear and the code easy to evolve. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
   } satisfies ArticleMetadata;
 
 export default function ShopifyCustomThemeDevelopment() {
@@ -21,7 +21,7 @@ export default function ShopifyCustomThemeDevelopment() {
             </em>
           </h1>
           <p>
-            {"A custom Shopify theme is a storefront built around a merchantâ€™s catalog, content and interaction needs, with a deliberate structure for the theme editor. It should make the shopping experience clear and the code easy to evolve."}
+            {"A custom Shopify theme is a storefront built around a merchant’s catalog, content and interaction needs, with a deliberate structure for the theme editor. It should make the shopping experience clear and the code easy to evolve."}
           </p>
           <div className={"author [display:flex] [align-items:center] [gap:12px] [margin-top:32px] max-[760px]:[margin-top:22px]"}>
             <span className={"author-mark [height:42px] [width:42px] [border:1px_solid_#444d38] [border-radius:50%] [color:var(--lime)] [background:var(--surface)] [display:grid] [place-items:center] [font-weight:750] [font-size:14px]"} aria-hidden={"true"}>
@@ -32,7 +32,7 @@ export default function ShopifyCustomThemeDevelopment() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer Â· 6+ years of experience"}
+                {"Freelance Full-Stack Developer · 6+ years of experience"}
               </small>
             </div>
           </div>
@@ -63,7 +63,7 @@ export default function ShopifyCustomThemeDevelopment() {
             <circle cx={"26"} cy={"103"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"36"} cy={"103"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"46"} cy={"103"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"131"} y={"107"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"131"} y={"107"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Theme code"}
             </text>
             <rect x={"26"} y={"128"} width={"102"} height={"100"} rx={"6"} fill={"#151814"} stroke={"#353d2d"} />
@@ -77,7 +77,7 @@ export default function ShopifyCustomThemeDevelopment() {
             <circle cx={"179"} cy={"67"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"189"} cy={"67"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"199"} cy={"67"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"350"} y={"71"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"350"} y={"71"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Storefront"}
             </text>
             <rect x={"179"} y={"92"} width={"72.24"} height={"84.78"} rx={"6"} fill={"#3b472d"} stroke={"#596b37"} />
@@ -96,7 +96,7 @@ export default function ShopifyCustomThemeDevelopment() {
                   <rect x={"3"} y={"4"} width={"18"} height={"16"} rx={"2"} />
                   <path d={"M3 9h18M9 9v11"} />
                 </g>
-                <text x={"448.5"} y={"178.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"448.5"} y={"178.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Settings"}
                 </text>
               </g>
@@ -107,7 +107,7 @@ export default function ShopifyCustomThemeDevelopment() {
                 <g transform={"translate(247.0 295) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"m5 12 4 4L19 6"} />
                 </g>
-                <text x={"261.0"} y={"334.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"261.0"} y={"334.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Preview"}
                 </text>
               </g>
@@ -191,7 +191,7 @@ export default function ShopifyCustomThemeDevelopment() {
               {"What Shopify Custom Theme Development involves"}
             </h2>
             <p className={"lead [font-size:19px] [line-height:1.7]"}>
-              {"A custom Shopify theme is a storefront built around a merchantâ€™s catalog, content and interaction needs, with a deliberate structure for the theme editor. It should make the shopping experience clear and the code easy to evolve."}
+              {"A custom Shopify theme is a storefront built around a merchant’s catalog, content and interaction needs, with a deliberate structure for the theme editor. It should make the shopping experience clear and the code easy to evolve."}
             </p>
             <p>
               {"The work spans responsive templates, reusable sections, structured product content and the code that powers the merchant and customer experience."}
@@ -831,7 +831,7 @@ export default function ShopifyCustomThemeDevelopment() {
                 <div className={"faq-panel [height:auto] [overflow:hidden] [transition:height_.35s_cubic-bezier(.2,.7,.2,1)]"} id={"faq-1-panel"} role={"region"} aria-labelledby={"faq-1-button"}>
                   <div className={"faq-content [padding:0_21px_20px] [color:#bfc5b8] max-[420px]:[padding:0_16px_16px]"}>
                     <p>
-                      {"Custom theme development creates or extends the storefront using Shopifyâ€™s theme architecture, with layouts and functionality designed around a particular store."}
+                      {"Custom theme development creates or extends the storefront using Shopify’s theme architecture, with layouts and functionality designed around a particular store."}
                     </p>
                   </div>
                 </div>
@@ -959,7 +959,7 @@ export default function ShopifyCustomThemeDevelopment() {
       </div>
     </main>
     <footer className={"footer-note [padding:0_0_38px] [color:#84897f] [font-size:12px] [text-align:center] max-[760px]:[padding-bottom:28px]"}>
-      {"Written by Deepak Sharma Â· Freelance Full-Stack Developer"}
+      {"Written by Deepak Sharma · Freelance Full-Stack Developer"}
     </footer>
       </>
     </ReferenceBlogArticle>

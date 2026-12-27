@@ -32,7 +32,7 @@ export default function DedicatedShopifyPartnersSupport() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer Â· 6+ years of experience"}
+                {"Freelance Full-Stack Developer · 6+ years of experience"}
               </small>
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function DedicatedShopifyPartnersSupport() {
             <circle cx={"43"} cy={"42"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"53"} cy={"42"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"63"} cy={"42"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"242"} y={"46"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"242"} y={"46"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Task backlog"}
             </text>
             <rect x={"43"} y={"67"} width={"196"} height={"17"} rx={"4"} fill={"#252c20"} stroke={"#394432"} />
@@ -89,7 +89,7 @@ export default function DedicatedShopifyPartnersSupport() {
                   <rect x={"3"} y={"4"} width={"18"} height={"16"} rx={"2"} />
                   <path d={"m7 9 3 3-3 3m6 0h4"} />
                 </g>
-                <text x={"396.5"} y={"95.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"396.5"} y={"95.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Theme preview"}
                 </text>
               </g>
@@ -101,7 +101,7 @@ export default function DedicatedShopifyPartnersSupport() {
                   <path d={"M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"} />
                   <path d={"m8 12 2.5 2.5L16 9"} />
                 </g>
-                <text x={"396.5"} y={"251.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"396.5"} y={"251.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Release review"}
                 </text>
               </g>
@@ -292,7 +292,7 @@ export default function DedicatedShopifyPartnersSupport() {
               </div>
             </div>
             <p>
-              {"Independent developer support is not the same as Shopifyâ€™s official platform support. For platform incidents or issues outside agreed access and scope, coordinate with the appropriate provider."}
+              {"Independent developer support is not the same as Shopify’s official platform support. For platform incidents or issues outside agreed access and scope, coordinate with the appropriate provider."}
             </p>
           </section>
           {"\n"}
@@ -901,7 +901,7 @@ export default function DedicatedShopifyPartnersSupport() {
                 <div className={"faq-panel [height:auto] [overflow:hidden] [transition:height_.35s_cubic-bezier(.2,.7,.2,1)]"} id={"faq-5-panel"} role={"region"} aria-labelledby={"faq-5-button"}>
                   <div className={"faq-content [padding:0_21px_20px] [color:#bfc5b8] max-[420px]:[padding:0_16px_16px]"}>
                     <p>
-                      {"Official Shopify Support addresses platform-specific issues. An independent developer focuses on the storeâ€™s theme, apps, custom features and workflows within the agreed scope."}
+                      {"Official Shopify Support addresses platform-specific issues. An independent developer focuses on the store’s theme, apps, custom features and workflows within the agreed scope."}
                     </p>
                   </div>
                 </div>
@@ -949,7 +949,7 @@ export default function DedicatedShopifyPartnersSupport() {
       </div>
     </main>
     <footer className={"footer-note [padding:0_0_38px] [color:#84897f] [font-size:12px] [text-align:center] max-[760px]:[padding-bottom:28px]"}>
-      {"Written by Deepak Sharma Â· Freelance Full-Stack Developer"}
+      {"Written by Deepak Sharma · Freelance Full-Stack Developer"}
     </footer>
       </>
     </ReferenceBlogArticle>

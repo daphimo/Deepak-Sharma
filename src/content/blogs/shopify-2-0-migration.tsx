@@ -32,7 +32,7 @@ export default function ShopifyTwo0Migration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer Â· 6+ years of experience"}
+                {"Freelance Full-Stack Developer · 6+ years of experience"}
               </small>
             </div>
           </div>
@@ -63,7 +63,7 @@ export default function ShopifyTwo0Migration() {
             <circle cx={"27"} cy={"60"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"37"} cy={"60"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"47"} cy={"60"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"141"} y={"64"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"141"} y={"64"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Liquid"}
             </text>
             <rect x={"27"} y={"85"} width={"111"} height={"75"} rx={"6"} fill={"#151814"} stroke={"#353d2d"} />
@@ -77,7 +77,7 @@ export default function ShopifyTwo0Migration() {
             <circle cx={"27"} cy={"196"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"37"} cy={"196"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"47"} cy={"196"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"141"} y={"200"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"141"} y={"200"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"App code"}
             </text>
             <rect x={"27"} y={"221"} width={"111"} height={"75"} rx={"6"} fill={"#151814"} stroke={"#353d2d"} />
@@ -91,7 +91,7 @@ export default function ShopifyTwo0Migration() {
             <circle cx={"215"} cy={"98"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"225"} cy={"98"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"235"} cy={"98"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"353"} y={"102"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"353"} y={"102"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"JSON sections"}
             </text>
             <rect x={"215"} y={"123"} width={"58.05"} height={"72.9"} rx={"6"} fill={"#3b472d"} stroke={"#596b37"} />
@@ -112,7 +112,7 @@ export default function ShopifyTwo0Migration() {
                   <rect x={"3"} y={"14"} width={"7"} height={"7"} rx={"1.5"} />
                   <rect x={"14"} y={"14"} width={"7"} height={"7"} rx={"1.5"} />
                 </g>
-                <text x={"455.0"} y={"191.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"455.0"} y={"191.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Editor"}
                 </text>
               </g>
@@ -964,7 +964,7 @@ export default function ShopifyTwo0Migration() {
       </div>
     </main>
     <footer className={"footer-note [padding:0_0_38px] [color:#84897f] [font-size:12px] [text-align:center] max-[760px]:[padding-bottom:28px]"}>
-      {"Written by Deepak Sharma Â· Freelance Full-Stack Developer"}
+      {"Written by Deepak Sharma · Freelance Full-Stack Developer"}
     </footer>
       </>
     </ReferenceBlogArticle>

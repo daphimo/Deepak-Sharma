@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { usePageSeo } from "../../lib/seo";
+import { ArticleTopicPills } from "../../components/blog/ArticleTopicPills";
 
 type GuideArticleProps = {
   slug: string;
@@ -30,13 +31,8 @@ export default function ImportedGuideArticle({ slug, title, description, styles,
   });
 
   useEffect(() => {
-    const style = document.createElement("style");
-    style.dataset.importedGuide = slug;
-    style.textContent = styles;
-    document.head.append(style);
-
     const root = rootRef.current;
-    if (!root) return () => style.remove();
+    if (!root) return;
     const select = <T extends Element>(selector: string) => [...root.querySelectorAll<T>(selector)];
     const one = <T extends Element>(selector: string) => root.querySelector<T>(selector);
     const progress = one<HTMLElement>("#reading-progress");
@@ -122,7 +118,6 @@ export default function ImportedGuideArticle({ slug, title, description, styles,
     root.addEventListener("click", onClick);
 
     return () => {
-      style.remove();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", updateReading);
       root.removeEventListener("input", onInput);
@@ -131,5 +126,5 @@ export default function ImportedGuideArticle({ slug, title, description, styles,
     };
   }, [slug, styles]);
 
-  return <div ref={rootRef} className="min-h-screen">{children}</div>;
+  return <><style data-imported-guide={slug}>{styles}</style><div ref={rootRef} className="min-h-screen">{children}<ArticleTopicPills slug={slug} /></div></>;
 }

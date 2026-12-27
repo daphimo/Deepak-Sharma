@@ -32,7 +32,7 @@ export default function WordpressToShopifyMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer Â· 6+ years of experience"}
+                {"Freelance Full-Stack Developer · 6+ years of experience"}
               </small>
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function WordpressToShopifyMigration() {
             <circle cx={"32"} cy={"52"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"42"} cy={"52"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"52"} cy={"52"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"185"} y={"56"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"185"} y={"56"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"WordPress"}
             </text>
             <rect x={"32"} y={"77"} width={"64.5"} height={"94.5"} rx={"6"} fill={"#3b472d"} stroke={"#596b37"} />
@@ -83,7 +83,7 @@ export default function WordpressToShopifyMigration() {
                 <g transform={"translate(266.0 110) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"} />
                 </g>
-                <text x={"280.0"} y={"156.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"280.0"} y={"156.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Content map"}
                 </text>
               </g>
@@ -93,7 +93,7 @@ export default function WordpressToShopifyMigration() {
             <circle cx={"378"} cy={"52"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"388"} cy={"52"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"398"} cy={"52"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"498"} y={"56"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"498"} y={"56"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Articles"}
             </text>
             <rect x={"378"} y={"77"} width={"50.31"} height={"94.5"} rx={"6"} fill={"#3b472d"} stroke={"#596b37"} />
@@ -113,7 +113,7 @@ export default function WordpressToShopifyMigration() {
                 <g transform={"translate(266.0 273) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M10 13a4 4 0 0 0 6 .4l4-4a4 4 0 0 0-6-6l-2 2m2 6a4 4 0 0 0-6-.4l-4 4a4 4 0 0 0 6 6l2-2"} />
                 </g>
-                <text x={"280.0"} y={"312.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"280.0"} y={"312.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"URL redirect"}
                 </text>
               </g>
@@ -540,7 +540,7 @@ export default function WordpressToShopifyMigration() {
                 <g transform={"translate(90 40) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"} />
                 </g>
-                <text x={"104"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"104"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Content archive"}
                 </text>
                 <circle className={"signal  [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"104"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -549,10 +549,10 @@ export default function WordpressToShopifyMigration() {
                   <rect x={"3"} y={"4"} width={"18"} height={"16"} rx={"2"} />
                   <path d={"M3 9h18M9 9v11"} />
                 </g>
-                <text x={"330"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"330"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Layout"}
                 </text>
-                <text x={"330"} y={"111"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"330"} y={"111"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"transformation"}
                 </text>
                 <circle className={"signal delayed [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"330"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -560,7 +560,7 @@ export default function WordpressToShopifyMigration() {
                 <g transform={"translate(542 40) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"} />
                 </g>
-                <text x={"556"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"556"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Shopify articles"}
                 </text>
                 <circle className={"signal  [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"556"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -570,7 +570,7 @@ export default function WordpressToShopifyMigration() {
                 <g transform={"translate(42 26) scale(1.0833)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"} />
                 </g>
-                <text x={"85"} y={"34"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"34"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"Content archive"}
                 </text>
                 <path d={"M160 72V94"} stroke={"#C6FF3D"} strokeOpacity={".2"} strokeWidth={"2"} fill={"none"} />
@@ -580,7 +580,7 @@ export default function WordpressToShopifyMigration() {
                   <rect x={"3"} y={"4"} width={"18"} height={"16"} rx={"2"} />
                   <path d={"M3 9h18M9 9v11"} />
                 </g>
-                <text x={"85"} y={"122"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"122"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"Layout transformation"}
                 </text>
                 <path d={"M160 160V182"} stroke={"#C6FF3D"} strokeOpacity={".2"} strokeWidth={"2"} fill={"none"} />
@@ -589,7 +589,7 @@ export default function WordpressToShopifyMigration() {
                 <g transform={"translate(42 202) scale(1.0833)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"} />
                 </g>
-                <text x={"85"} y={"210"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"210"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"Shopify articles"}
                 </text>
               </svg>
@@ -1024,7 +1024,7 @@ export default function WordpressToShopifyMigration() {
       </div>
     </main>
     <footer className={"footer-note [padding:0_0_38px] [color:#84897f] [font-size:12px] [text-align:center] max-[760px]:[padding-bottom:28px]"}>
-      {"Written by Deepak Sharma Â· Freelance Full-Stack Developer"}
+      {"Written by Deepak Sharma · Freelance Full-Stack Developer"}
     </footer>
       </>
     </ReferenceBlogArticle>

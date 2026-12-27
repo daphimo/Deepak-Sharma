@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { usePageSeo } from "../../lib/seo";
+import { ArticleTopicPills } from "../../components/blog/ArticleTopicPills";
 import "./blog-shared.css";
 import "./blogs-inner-complex.css";
 
@@ -31,6 +32,7 @@ export default function ReferenceBlogArticle({ data, children }: { data: Article
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(`.reference-blog-root[data-slug="${data.slug}"]`);
     if (!root) return;
+    root.classList.add("js");
     document.documentElement.classList.add("js");
     const article = root.querySelector<HTMLElement>(".article");
     const sections = [...root.querySelectorAll<HTMLElement>(".article-section")];
@@ -118,5 +120,5 @@ export default function ReferenceBlogArticle({ data, children }: { data: Article
     };
   }, [data.slug]);
 
-  return <div className="reference-blog-root js" data-slug={data.slug}>{children}</div>;
+  return <div className="reference-blog-root" data-slug={data.slug}>{children}<ArticleTopicPills slug={data.slug} /></div>;
 }

@@ -32,7 +32,7 @@ export default function ShopifyStoreDesign() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer Â· 6+ years of experience"}
+                {"Freelance Full-Stack Developer · 6+ years of experience"}
               </small>
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function ShopifyStoreDesign() {
             <circle cx={"44"} cy={"51"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"54"} cy={"51"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"64"} cy={"51"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"343"} y={"55"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"343"} y={"55"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Storefront / desktop"}
             </text>
             <rect x={"44"} y={"76"} width={"127.28"} height={"104.76"} rx={"6"} fill={"#3b472d"} stroke={"#596b37"} />
@@ -92,7 +92,7 @@ export default function ShopifyStoreDesign() {
                 <g transform={"translate(426.0 35) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M4 10v10h16V10M3 10l2-6h14l2 6M3 10c0 4 6 4 6 0 0 4 6 4 6 0 0 4 6 4 6 0M10 20v-6h4v6"} />
                 </g>
-                <text x={"440.0"} y={"74.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"440.0"} y={"74.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Shopping flow"}
                 </text>
               </g>
@@ -943,7 +943,7 @@ export default function ShopifyStoreDesign() {
       </div>
     </main>
     <footer className={"footer-note [padding:0_0_38px] [color:#84897f] [font-size:12px] [text-align:center] max-[760px]:[padding-bottom:28px]"}>
-      {"Written by Deepak Sharma Â· Freelance Full-Stack Developer"}
+      {"Written by Deepak Sharma · Freelance Full-Stack Developer"}
     </footer>
       </>
     </ReferenceBlogArticle>

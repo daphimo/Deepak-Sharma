@@ -18,11 +18,25 @@ type ProjectRow = {
 
 type VanteProject = { id: string; title: string; image: string; href: string; category: string };
 
+function supportsWebGL() {
+  if (typeof WebGLRenderingContext === "undefined" && typeof WebGL2RenderingContext === "undefined") return false;
+  try {
+    const probe = document.createElement("canvas");
+    const context = probe.getContext("webgl2") || probe.getContext("webgl");
+    if (!context) return false;
+    context.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export default function VanteHero() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [projects, setProjects] = useState<VanteProject[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'empty' | 'error'>('loading');
   const [quoteVisible, setQuoteVisible] = useState(false);
+  const [graphicsAvailable, setGraphicsAvailable] = useState(true);
   useEffect(() => {
     const shell = rootRef.current?.closest('.portfolio-shell') as HTMLElement | null;
     const oldOverflowX = shell?.style.overflowX ?? '';
@@ -44,6 +58,20 @@ export default function VanteHero() {
   useEffect(() => {
     let mounted = true;
     void (async () => {
+      try {
+        const response = await fetch("/project-snapshot.json", { cache: "no-store" });
+        if (response.ok) {
+          const snapshot = await response.json() as Array<{ id: string; name: string; slug: string; image: string; category: string }>;
+          const saved = snapshot.flatMap((project) => project.image ? [{ id: project.id, title: project.name, image: project.image, href: `/projects/${encodeURIComponent(project.slug)}`, category: project.category || "Project" }] : []);
+          if (mounted && saved.length) {
+            setProjects(saved);
+            setStatus("ready");
+            return;
+          }
+        }
+      } catch {
+        // The live data request below remains available if the build snapshot cannot be read.
+      }
       const rows: ProjectRow[] = [];
       const pageSize = 1000;
       for (let from = 0; mounted; from += pageSize) {
@@ -80,8 +108,17 @@ export default function VanteHero() {
   }, []);
 
   useEffect(() => {
-    if (!rootRef.current || status !== 'ready') return;
-    return mountVante(rootRef.current, projects);
+    if (!rootRef.current || status !== 'ready' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!supportsWebGL()) {
+      setGraphicsAvailable(false);
+      return;
+    }
+    try {
+      return mountVante(rootRef.current, projects);
+    } catch (error) {
+      console.warn('[portfolio] Project animation is unavailable; keeping the project list visible.', error);
+      setGraphicsAvailable(false);
+    }
   }, [projects, status]);
 
   useEffect(() => {
@@ -115,7 +152,7 @@ export default function VanteHero() {
         </div>
       </section>
 
-      <section className="vante-projects" aria-label="Selected projects">
+      <section className="vante-projects" aria-label="Selected projects" data-graphics-available={graphicsAvailable}>
         {status === 'loading' && <p className="vante-gallery-status" role="status">LOADING PROJECTS</p>}
         {status === 'error' && <p className="vante-gallery-status" role="status">PROJECTS UNAVAILABLE</p>}
         {status === 'empty' && <p className="vante-gallery-status" role="status">NO PROJECTS AVAILABLE</p>}

@@ -4,7 +4,7 @@ const data =   {
     "slug": "squarespace-to-shopify-migration",
     "title": "Squarespace to Shopify Migration | Deepak Sharma",
     "h1": "Squarespace to Shopify Migration preserve the brand while rebuilding commerce.",
-    "description": "Migrating a Squarespace website or store to Shopify involves both content and a visual rebuild. The goal is to preserve the brandâ€™s design language while choosing a storefront structure suited to its catalog and operations. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "description": "Migrating a Squarespace website or store to Shopify involves both content and a visual rebuild. The goal is to preserve the brand’s design language while choosing a storefront structure suited to its catalog and operations. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
   } satisfies ArticleMetadata;
 
 export default function SquarespaceToShopifyMigration() {
@@ -21,7 +21,7 @@ export default function SquarespaceToShopifyMigration() {
             </em>
           </h1>
           <p>
-            {"Migrating a Squarespace website or store to Shopify involves both content and a visual rebuild. The goal is to preserve the brandâ€™s design language while choosing a storefront structure suited to its catalog and operations."}
+            {"Migrating a Squarespace website or store to Shopify involves both content and a visual rebuild. The goal is to preserve the brand’s design language while choosing a storefront structure suited to its catalog and operations."}
           </p>
           <div className={"author [display:flex] [align-items:center] [gap:12px] [margin-top:32px] max-[760px]:[margin-top:22px]"}>
             <span className={"author-mark [height:42px] [width:42px] [border:1px_solid_#444d38] [border-radius:50%] [color:var(--lime)] [background:var(--surface)] [display:grid] [place-items:center] [font-weight:750] [font-size:14px]"} aria-hidden={"true"}>
@@ -32,7 +32,7 @@ export default function SquarespaceToShopifyMigration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer Â· 6+ years of experience"}
+                {"Freelance Full-Stack Developer · 6+ years of experience"}
               </small>
             </div>
           </div>
@@ -63,7 +63,7 @@ export default function SquarespaceToShopifyMigration() {
             <circle cx={"24"} cy={"66"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"34"} cy={"66"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"44"} cy={"66"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"185"} y={"70"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"185"} y={"70"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Squarespace"}
             </text>
             <rect x={"24"} y={"91"} width={"67.94"} height={"65.34"} rx={"6"} fill={"#3b472d"} stroke={"#596b37"} />
@@ -84,7 +84,7 @@ export default function SquarespaceToShopifyMigration() {
                   <rect x={"3"} y={"4"} width={"18"} height={"16"} rx={"2"} />
                   <path d={"M3 9h18M9 9v11"} />
                 </g>
-                <text x={"277.5"} y={"173.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"277.5"} y={"173.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Theme rebuild"}
                 </text>
               </g>
@@ -94,7 +94,7 @@ export default function SquarespaceToShopifyMigration() {
             <circle cx={"375"} cy={"101"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"385"} cy={"101"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"395"} cy={"101"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"503"} y={"105"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"503"} y={"105"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Shopify"}
             </text>
             <rect x={"375"} y={"126"} width={"53.75"} height={"76.68"} rx={"6"} fill={"#3b472d"} stroke={"#596b37"} />
@@ -112,7 +112,7 @@ export default function SquarespaceToShopifyMigration() {
                 <g transform={"translate(265.0 280) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"} />
                 </g>
-                <text x={"279.0"} y={"319.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"279.0"} y={"319.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Brand content"}
                 </text>
               </g>
@@ -193,7 +193,7 @@ export default function SquarespaceToShopifyMigration() {
               {"What Squarespace to Shopify Migration involves"}
             </h2>
             <p className={"lead [font-size:19px] [line-height:1.7]"}>
-              {"Migrating a Squarespace website or store to Shopify involves both content and a visual rebuild. The goal is to preserve the brandâ€™s design language while choosing a storefront structure suited to its catalog and operations."}
+              {"Migrating a Squarespace website or store to Shopify involves both content and a visual rebuild. The goal is to preserve the brand’s design language while choosing a storefront structure suited to its catalog and operations."}
             </p>
             <p>
               {"I approach the visual layout and technical implementation together, so the approved design also works as an editable and operational storefront."}
@@ -302,7 +302,7 @@ export default function SquarespaceToShopifyMigration() {
               </div>
             </div>
             <p>
-              {"Some brands need scheduling, membership or portfolio features as much as ecommerce. Compare their requirements with Shopifyâ€™s supported options; a hybrid setup may be worth evaluating."}
+              {"Some brands need scheduling, membership or portfolio features as much as ecommerce. Compare their requirements with Shopify’s supported options; a hybrid setup may be worth evaluating."}
             </p>
           </section>
           {"\n"}
@@ -961,7 +961,7 @@ export default function SquarespaceToShopifyMigration() {
       </div>
     </main>
     <footer className={"footer-note [padding:0_0_38px] [color:#84897f] [font-size:12px] [text-align:center] max-[760px]:[padding-bottom:28px]"}>
-      {"Written by Deepak Sharma Â· Freelance Full-Stack Developer"}
+      {"Written by Deepak Sharma · Freelance Full-Stack Developer"}
     </footer>
       </>
     </ReferenceBlogArticle>

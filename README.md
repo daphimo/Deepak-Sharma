@@ -26,9 +26,16 @@ pnpm dev
 pnpm test
 pnpm lint
 pnpm build
+pnpm verify:seo
 ```
 
 Preview a production build locally with `pnpm preview`.
+
+The production build prerenders the public portfolio, About, service and blog routes. It requires the public Supabase build credentials already used by the project. The build also writes `project-snapshot.json` into `dist` for the project archive's runtime fallback.
+
+## Blog and service content
+
+`src/data/blogs.json` is the public article inventory, and `src/data/blog-topics.json` is its companion taxonomy. Keep their article slugs aligned. Each topic entry holds 20 candidate labels; use only labels supported by the article when editing the reader-facing list, and keep related article slugs and service paths pointed at existing routes. The shared article wrappers render the topic list and related links. Add service copy and route data in `src/data/services.ts` so the prerenderer can include the page and sitemap entry. Use real author, date and project evidence from source records; do not invent missing publication dates or outcomes.
 
 ## Contact form email
 

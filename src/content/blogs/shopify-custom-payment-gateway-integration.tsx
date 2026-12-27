@@ -4,7 +4,7 @@ const data =   {
     "slug": "shopify-custom-payment-gateway-integration",
     "title": "Shopify Custom Payment Gateway Integration | Deepak Sharma",
     "h1": "Shopify Custom Payment Gateway Integration plan supported payment experiences.",
-    "description": "Payment integration starts with the merchantâ€™s country, checkout requirements, available providers and operational needs. A custom storefront feature is not the same thing as adding an arbitrary new payment processor to Shopify checkout. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
+    "description": "Payment integration starts with the merchant’s country, checkout requirements, available providers and operational needs. A custom storefront feature is not the same thing as adding an arbitrary new payment processor to Shopify checkout. A practical guide by Deepak Sharma, freelance full-stack developer with 6+ years of experience."
   } satisfies ArticleMetadata;
 
 export default function ShopifyCustomPaymentGatewayIntegration() {
@@ -21,7 +21,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
             </em>
           </h1>
           <p>
-            {"Payment integration starts with the merchantâ€™s country, checkout requirements, available providers and operational needs. A custom storefront feature is not the same thing as adding an arbitrary new payment processor to Shopify checkout."}
+            {"Payment integration starts with the merchant’s country, checkout requirements, available providers and operational needs. A custom storefront feature is not the same thing as adding an arbitrary new payment processor to Shopify checkout."}
           </p>
           <div className={"author [display:flex] [align-items:center] [gap:12px] [margin-top:32px] max-[760px]:[margin-top:22px]"}>
             <span className={"author-mark [height:42px] [width:42px] [border:1px_solid_#444d38] [border-radius:50%] [color:var(--lime)] [background:var(--surface)] [display:grid] [place-items:center] [font-weight:750] [font-size:14px]"} aria-hidden={"true"}>
@@ -32,7 +32,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer Â· 6+ years of experience"}
+                {"Freelance Full-Stack Developer · 6+ years of experience"}
               </small>
             </div>
           </div>
@@ -63,7 +63,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
             <circle cx={"34"} cy={"86"} r={"2.5"} fill={"#C6FF3D"} />
             <circle cx={"44"} cy={"86"} r={"2.5"} fill={"#8fae46"} />
             <circle cx={"54"} cy={"86"} r={"2.5"} fill={"#667a3c"} />
-            <text x={"169"} y={"90"} font-family={"system-ui,sans-serif"} font-size={"9"} font-weight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
+            <text x={"169"} y={"90"} fontFamily={"system-ui,sans-serif"} fontSize={"9"} fontWeight={"600"} textAnchor={"end"} fill={"#e6ebdf"}>
               {"Checkout"}
             </text>
             <rect x={"34"} y={"111"} width={"56.76"} height={"56.7"} rx={"6"} fill={"#3b472d"} stroke={"#596b37"} />
@@ -82,7 +82,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                   <rect x={"3"} y={"5"} width={"18"} height={"14"} rx={"2"} />
                   <path d={"M3 10h18M6 15h4"} />
                 </g>
-                <text x={"287.5"} y={"169.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"287.5"} y={"169.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Approved provider"}
                 </text>
               </g>
@@ -93,7 +93,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                 <g transform={"translate(433.0 121) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"m5 12 4 4L19 6"} />
                 </g>
-                <text x={"447.0"} y={"167.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"447.0"} y={"167.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Order status"}
                 </text>
               </g>
@@ -104,7 +104,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                 <g transform={"translate(264.5 267) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"} />
                 </g>
-                <text x={"278.5"} y={"306.0"} font-family={"system-ui,sans-serif"} font-size={"12.5"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"278.5"} y={"306.0"} fontFamily={"system-ui,sans-serif"} fontSize={"12.5"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Reconciliation"}
                 </text>
               </g>
@@ -186,7 +186,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
               {"What custom Shopify payment integration means"}
             </h2>
             <p className={"lead [font-size:19px] [line-height:1.7]"}>
-              {"Payment integration starts with the merchantâ€™s country, checkout requirements, available providers and operational needs. A custom storefront feature is not the same thing as adding an arbitrary new payment processor to Shopify checkout."}
+              {"Payment integration starts with the merchant’s country, checkout requirements, available providers and operational needs. A custom storefront feature is not the same thing as adding an arbitrary new payment processor to Shopify checkout."}
             </p>
             <p>
               {"I review the actual checkout, merchant eligibility and operational requirements before suggesting implementation. Configuration and custom business rules must fit supported checkout capabilities."}
@@ -200,7 +200,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                 <strong>
                   {"My approach:"}
                 </strong>
-                {" Choose providers and payment customizations that are supported for the specific store, country and plan. Do not collect card details in custom storefront scripts or bypass the platformâ€™s payment requirements."}
+                {" Choose providers and payment customizations that are supported for the specific store, country and plan. Do not collect card details in custom storefront scripts or bypass the platform’s payment requirements."}
               </p>
             </div>
           </section>
@@ -222,7 +222,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                     {"Unavailable methods"}
                   </strong>
                   <p>
-                    {"Check which payment methods are actually offered for the storeâ€™s markets and eligibility."}
+                    {"Check which payment methods are actually offered for the store’s markets and eligibility."}
                   </p>
                 </div>
               </div>
@@ -295,7 +295,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
               </div>
             </div>
             <p>
-              {"The provider and Shopify determine payment availability, requirements and settlement behavior. I would first review the storeâ€™s existing configuration and the relevant documentation; availability and fees can change."}
+              {"The provider and Shopify determine payment availability, requirements and settlement behavior. I would first review the store’s existing configuration and the relevant documentation; availability and fees can change."}
             </p>
           </section>
           {"\n"}
@@ -533,7 +533,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                   <rect x={"3"} y={"5"} width={"18"} height={"14"} rx={"2"} />
                   <path d={"M3 10h18M6 15h4"} />
                 </g>
-                <text x={"104"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"104"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Checkout methods"}
                 </text>
                 <circle className={"signal  [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"104"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -542,10 +542,10 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                   <path d={"M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"} />
                   <path d={"m8 12 2.5 2.5L16 9"} />
                 </g>
-                <text x={"330"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"330"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Authorized"}
                 </text>
-                <text x={"330"} y={"111"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"330"} y={"111"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"provider"}
                 </text>
                 <circle className={"signal delayed [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"330"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -553,10 +553,10 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                 <g transform={"translate(542 40) scale(1.1667)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"} />
                 </g>
-                <text x={"556"} y={"91"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"556"} y={"91"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"Order"}
                 </text>
-                <text x={"556"} y={"111"} font-family={"system-ui,sans-serif"} font-size={"17"} font-weight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
+                <text x={"556"} y={"111"} fontFamily={"system-ui,sans-serif"} fontSize={"17"} fontWeight={"600"} textAnchor={"middle"} fill={"#f7f8f4"}>
                   {"reconciliation"}
                 </text>
                 <circle className={"signal  [animation:pulse_2.5s_ease-in-out_infinite]"} cx={"556"} cy={"133"} r={"3"} fill={"#C6FF3D"} />
@@ -567,7 +567,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                   <rect x={"3"} y={"5"} width={"18"} height={"14"} rx={"2"} />
                   <path d={"M3 10h18M6 15h4"} />
                 </g>
-                <text x={"85"} y={"34"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"34"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"Checkout methods"}
                 </text>
                 <path d={"M160 72V94"} stroke={"#C6FF3D"} strokeOpacity={".2"} strokeWidth={"2"} fill={"none"} />
@@ -577,7 +577,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                   <path d={"M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"} />
                   <path d={"m8 12 2.5 2.5L16 9"} />
                 </g>
-                <text x={"85"} y={"122"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"122"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"Authorized provider"}
                 </text>
                 <path d={"M160 160V182"} stroke={"#C6FF3D"} strokeOpacity={".2"} strokeWidth={"2"} fill={"none"} />
@@ -586,7 +586,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                 <g transform={"translate(42 202) scale(1.0833)"} stroke={"#C6FF3D"} fill={"none"} strokeWidth={"1.55"} strokeLinecap={"round"} strokeLinejoin={"round"}>
                   <path d={"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"} />
                 </g>
-                <text x={"85"} y={"210"} font-family={"system-ui,sans-serif"} font-size={"15"} font-weight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
+                <text x={"85"} y={"210"} fontFamily={"system-ui,sans-serif"} fontSize={"15"} fontWeight={"600"} textAnchor={"start"} fill={"#f7f8f4"}>
                   {"Order reconciliation"}
                 </text>
               </svg>
@@ -618,7 +618,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
                     {"Check availability"}
                   </h3>
                   <p>
-                    {"Review eligible providers and the storeâ€™s plan before selecting an approach."}
+                    {"Review eligible providers and the store’s plan before selecting an approach."}
                   </p>
                 </div>
               </div>
@@ -1021,7 +1021,7 @@ export default function ShopifyCustomPaymentGatewayIntegration() {
       </div>
     </main>
     <footer className={"footer-note [padding:0_0_38px] [color:#84897f] [font-size:12px] [text-align:center] max-[760px]:[padding-bottom:28px]"}>
-      {"Written by Deepak Sharma Â· Freelance Full-Stack Developer"}
+      {"Written by Deepak Sharma · Freelance Full-Stack Developer"}
     </footer>
       </>
     </ReferenceBlogArticle>

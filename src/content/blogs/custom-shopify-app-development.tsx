@@ -37,7 +37,7 @@ export default function CustomShopifyAppDevelopment() {
                 {"Deepak Sharma"}
               </strong>
               <small>
-                {"Freelance Full-Stack Developer Â· 6+ years of experience"}
+                {"Freelance Full-Stack Developer · 6+ years of experience"}
               </small>
             </div>
           </div>
@@ -96,7 +96,7 @@ export default function CustomShopifyAppDevelopment() {
                 <path d={"M15 22h80v25H15z"} fill={"#C6FF3D"} fillOpacity={".11"} />
                 <path d={"M26 29h22v11H26zM54 30h31M54 36h24"} stroke={"#C6FF3D"} strokeWidth={"2.6"} strokeLinecap={"round"} />
                 {"\n"}
-                <text x={"55"} y={"65"} fill={"#d9ded2"} font-size={"11"} textAnchor={"middle"} font-family={"system-ui"}>
+                <text x={"55"} y={"65"} fill={"#d9ded2"} fontSize={"11"} textAnchor={"middle"} fontFamily={"system-ui"}>
                   {"Storefront"}
                 </text>
                 {"\n"}
@@ -113,7 +113,7 @@ export default function CustomShopifyAppDevelopment() {
                 <circle cx={"38"} cy={"35"} r={"3"} fill={"#C6FF3D"} />
                 <circle cx={"72"} cy={"35"} r={"3"} fill={"#C6FF3D"} className={"signal [animation:pulse_2.5s_ease-in-out_infinite]"} />
                 {"\n"}
-                <text x={"55"} y={"65"} fill={"#d9ded2"} font-size={"11"} textAnchor={"middle"} font-family={"system-ui"}>
+                <text x={"55"} y={"65"} fill={"#d9ded2"} fontSize={"11"} textAnchor={"middle"} fontFamily={"system-ui"}>
                   {"ERP / CRM"}
                 </text>
                 {"\n"}
@@ -130,7 +130,7 @@ export default function CustomShopifyAppDevelopment() {
               <circle cx={"163"} cy={"131"} r={"3.5"} fill={"#8fae46"} />
               <circle cx={"176"} cy={"131"} r={"3.5"} fill={"#667a3c"} />
               {"\n"}
-              <text x={"264"} y={"135"} fill={"#e5eadc"} font-size={"10"} font-family={"system-ui"} textAnchor={"middle"}>
+              <text x={"264"} y={"135"} fill={"#e5eadc"} fontSize={"10"} fontFamily={"system-ui"} textAnchor={"middle"}>
                 {"custom-app / server"}
               </text>
               {"\n"}
@@ -147,7 +147,7 @@ export default function CustomShopifyAppDevelopment() {
                 <path d={"M170 170h23M170 189h18M170 208h20M170 227h16"} />
               </g>
               {"\n"}
-              <g font-family={"monospace"} font-size={"10.5"}>
+              <g fontFamily={"monospace"} fontSize={"10.5"}>
                 {"\n"}
                 <text x={"218"} y={"173"} fill={"#C6FF3D"}>
                   {"async function sync() {"}
@@ -180,10 +180,10 @@ export default function CustomShopifyAppDevelopment() {
               {"\n"}
               <path d={"M20 16c0-3 14-3 14 0v16c0 3-14 3-14 0V16Zm0 0c0 3 14 3 14 0m-14 8c0 3 14 3 14 0"} stroke={"#C6FF3D"} strokeWidth={"1.5"} />
               {"\n"}
-              <text x={"45"} y={"25"} fill={"#ecf0e7"} font-size={"11"} font-family={"system-ui"}>
+              <text x={"45"} y={"25"} fill={"#ecf0e7"} fontSize={"11"} fontFamily={"system-ui"}>
                 {"Data & jobs"}
               </text>
-              <text x={"45"} y={"39"} fill={"#a5aaa0"} font-size={"9"} font-family={"system-ui"}>
+              <text x={"45"} y={"39"} fill={"#a5aaa0"} fontSize={"9"} fontFamily={"system-ui"}>
                 {"Sync / retries"}
               </text>
               {"\n"}
@@ -299,7 +299,7 @@ export default function CustomShopifyAppDevelopment() {
             </p>
             {"\n"}
             <p>
-              {"As a freelance full-stack developer with 6+ years of experience, I look at the complete workflowâ€”from the merchant-facing interface to the backend, database, business logic and deploymentâ€”not just the feature that appears on the storefront."}
+              {"As a freelance full-stack developer with 6+ years of experience, I look at the complete workflow—from the merchant-facing interface to the backend, database, business logic and deployment—not just the feature that appears on the storefront."}
             </p>
             {"\n"}
             <div className={"callout [margin:26px_0_0] [padding:21px_22px] [border:1px_solid_rgba(198,255,61,.22)] [background:linear-gradient(120deg,rgba(198,255,61,.09),rgba(198,255,61,.025))] [border-radius:12px] [display:flex] [gap:15px] [align-items:flex-start] max-[420px]:[padding:16px]"}>
@@ -466,7 +466,7 @@ export default function CustomShopifyAppDevelopment() {
                   {"Shopify Functions"}
                 </h3>
                 <p>
-                  {"Custom commerce logic such as discounts or eligible delivery and payment customizations, where supported by the storeâ€™s plan and app model."}
+                  {"Custom commerce logic such as discounts or eligible delivery and payment customizations, where supported by the store’s plan and app model."}
                 </p>
               </div>
               <div className={"feature-card [border:1px_solid_var(--line)] [border-radius:12px] [padding:22px] [background:var(--surface)] [min-width:0] [transition:border-color_.2s,transform_.2s] hover:[border-color:#66784a] hover:[transform:translateY(-2px)] max-[760px]:[padding:16px]"}>
@@ -542,72 +542,72 @@ export default function CustomShopifyAppDevelopment() {
                 {"\n"}
                 <g stroke={"#C6FF3D"} strokeWidth={"1.8"} strokeOpacity={".42"}>
                   {"\n"}
-                  <path d={"M198 101h58"} marker-end={"url(#arrow-end)"} />
-                  <path d={"M256 132h-58"} marker-end={"url(#arrow-end)"} />
+                  <path d={"M198 101h58"} markerEnd={"url(#arrow-end)"} />
+                  <path d={"M256 132h-58"} markerEnd={"url(#arrow-end)"} />
                   {"\n"}
-                  <path d={"M424 101h58"} marker-end={"url(#arrow-end)"} />
-                  <path d={"M482 132h-58"} marker-end={"url(#arrow-end)"} />
+                  <path d={"M424 101h58"} markerEnd={"url(#arrow-end)"} />
+                  <path d={"M482 132h-58"} markerEnd={"url(#arrow-end)"} />
                   {"\n"}
-                  <path d={"M340 158v52"} marker-end={"url(#arrow-end)"} />
+                  <path d={"M340 158v52"} markerEnd={"url(#arrow-end)"} />
                   {"\n"}
                 </g>
                 <g className={"flow [stroke-dasharray:6_8] [animation:flow_1.8s_linear_infinite]"} stroke={"#C6FF3D"} strokeWidth={"1.6"}>
                   <path d={"M201 101h49M429 101h48M340 162v43"} />
                 </g>
                 {"\n"}
-                <g font-family={"system-ui"} textAnchor={"middle"}>
+                <g fontFamily={"system-ui"} textAnchor={"middle"}>
                   {"\n"}
                   <g>
                     <rect x={"12"} y={"70"} width={"186"} height={"88"} rx={"11"} fill={"#20231e"} stroke={"#454e39"} />
-                    <text x={"105"} y={"104"} fill={"#f7f8f4"} font-size={"18"} font-weight={"700"}>
+                    <text x={"105"} y={"104"} fill={"#f7f8f4"} fontSize={"18"} fontWeight={"700"}>
                       {"Shopify"}
                     </text>
-                    <text x={"105"} y={"127"} fill={"#a5aaa0"} font-size={"12"}>
-                      {"Admin Â· Storefront"}
+                    <text x={"105"} y={"127"} fill={"#a5aaa0"} fontSize={"12"}>
+                      {"Admin · Storefront"}
                     </text>
                   </g>
                   {"\n"}
                   <g>
                     <rect x={"256"} y={"70"} width={"168"} height={"88"} rx={"11"} fill={"#292f21"} stroke={"#C6FF3D"} strokeOpacity={".7"} />
                     <path d={"m320 87-7 6 7 6m40-12 7 6-7 6m-12-15-10 18"} stroke={"#C6FF3D"} strokeWidth={"2"} strokeLinecap={"round"} />
-                    <text x={"340"} y={"124"} fill={"#f7f8f4"} font-size={"17"} font-weight={"700"}>
+                    <text x={"340"} y={"124"} fill={"#f7f8f4"} fontSize={"17"} fontWeight={"700"}>
                       {"App backend"}
                     </text>
-                    <text x={"340"} y={"142"} fill={"#a5aaa0"} font-size={"11"}>
-                      {"Logic Â· Authentication"}
+                    <text x={"340"} y={"142"} fill={"#a5aaa0"} fontSize={"11"}>
+                      {"Logic · Authentication"}
                     </text>
                   </g>
                   {"\n"}
                   <g>
                     <rect x={"482"} y={"70"} width={"186"} height={"88"} rx={"11"} fill={"#20231e"} stroke={"#454e39"} />
-                    <text x={"575"} y={"104"} fill={"#f7f8f4"} font-size={"16"} font-weight={"700"}>
+                    <text x={"575"} y={"104"} fill={"#f7f8f4"} fontSize={"16"} fontWeight={"700"}>
                       {"External systems"}
                     </text>
-                    <text x={"575"} y={"127"} fill={"#a5aaa0"} font-size={"12"}>
-                      {"ERP Â· CRM Â· Warehouse"}
+                    <text x={"575"} y={"127"} fill={"#a5aaa0"} fontSize={"12"}>
+                      {"ERP · CRM · Warehouse"}
                     </text>
                   </g>
                   {"\n"}
-                  <text x={"227"} y={"88"} fill={"#a5aaa0"} font-size={"10"}>
+                  <text x={"227"} y={"88"} fill={"#a5aaa0"} fontSize={"10"}>
                     {"API"}
                   </text>
-                  <text x={"227"} y={"148"} fill={"#a5aaa0"} font-size={"10"}>
+                  <text x={"227"} y={"148"} fill={"#a5aaa0"} fontSize={"10"}>
                     {"Events"}
                   </text>
-                  <text x={"453"} y={"88"} fill={"#a5aaa0"} font-size={"10"}>
+                  <text x={"453"} y={"88"} fill={"#a5aaa0"} fontSize={"10"}>
                     {"Sync"}
                   </text>
-                  <text x={"453"} y={"148"} fill={"#a5aaa0"} font-size={"10"}>
+                  <text x={"453"} y={"148"} fill={"#a5aaa0"} fontSize={"10"}>
                     {"Updates"}
                   </text>
                   {"\n"}
                   <g>
                     <rect x={"240"} y={"210"} width={"200"} height={"69"} rx={"11"} fill={"#20231e"} stroke={"#454e39"} />
-                    <text x={"340"} y={"237"} fill={"#f7f8f4"} font-size={"16"} font-weight={"700"}>
+                    <text x={"340"} y={"237"} fill={"#f7f8f4"} fontSize={"16"} fontWeight={"700"}>
                       {"Database & jobs"}
                     </text>
-                    <text x={"340"} y={"257"} fill={"#a5aaa0"} font-size={"12"}>
-                      {"State Â· Retry Â· Reconcile"}
+                    <text x={"340"} y={"257"} fill={"#a5aaa0"} fontSize={"12"}>
+                      {"State · Retry · Reconcile"}
                     </text>
                   </g>
                   {"\n"}
@@ -616,54 +616,54 @@ export default function CustomShopifyAppDevelopment() {
               {"\n"}
               <svg className={"diagram-mobile"} viewBox={"0 0 320 312"} role={"img"} aria-label={"Shopify and external systems connect to the custom app backend, which uses a database and job queue."} fill={"none"}>
                 {"\n"}
-                <g font-family={"system-ui"} textAnchor={"middle"}>
+                <g fontFamily={"system-ui"} textAnchor={"middle"}>
                   {"\n"}
                   <rect x={"6"} y={"10"} width={"146"} height={"68"} rx={"10"} fill={"#20231e"} stroke={"#454e39"} />
                   {"\n"}
-                  <text x={"79"} y={"38"} fill={"#f7f8f4"} font-size={"15"} font-weight={"700"}>
+                  <text x={"79"} y={"38"} fill={"#f7f8f4"} fontSize={"15"} fontWeight={"700"}>
                     {"Shopify"}
                   </text>
-                  <text x={"79"} y={"57"} fill={"#a5aaa0"} font-size={"11"}>
-                    {"Admin Â· Storefront"}
+                  <text x={"79"} y={"57"} fill={"#a5aaa0"} fontSize={"11"}>
+                    {"Admin · Storefront"}
                   </text>
                   {"\n"}
                   <rect x={"168"} y={"10"} width={"146"} height={"68"} rx={"10"} fill={"#20231e"} stroke={"#454e39"} />
-                  <text x={"241"} y={"38"} fill={"#f7f8f4"} font-size={"14"} font-weight={"700"}>
+                  <text x={"241"} y={"38"} fill={"#f7f8f4"} fontSize={"14"} fontWeight={"700"}>
                     {"External systems"}
                   </text>
-                  <text x={"241"} y={"57"} fill={"#a5aaa0"} font-size={"11"}>
-                    {"ERP Â· CRM Â· Warehouse"}
+                  <text x={"241"} y={"57"} fill={"#a5aaa0"} fontSize={"11"}>
+                    {"ERP · CRM · Warehouse"}
                   </text>
                   {"\n"}
                   <path d={"M79 78v43h81m81-43v43h-81v20"} stroke={"#C6FF3D"} strokeOpacity={".35"} strokeWidth={"1.8"} />
                   {"\n"}
                   <path className={"flow [stroke-dasharray:6_8] [animation:flow_1.8s_linear_infinite]"} d={"M79 78v43h81v20m81-63v43h-81"} stroke={"#C6FF3D"} strokeWidth={"1.8"} />
                   {"\n"}
-                  <text x={"92"} y={"101"} fill={"#a5aaa0"} font-size={"10"} textAnchor={"start"}>
+                  <text x={"92"} y={"101"} fill={"#a5aaa0"} fontSize={"10"} textAnchor={"start"}>
                     {"API / events"}
                   </text>
-                  <text x={"228"} y={"101"} fill={"#a5aaa0"} font-size={"10"} textAnchor={"end"}>
+                  <text x={"228"} y={"101"} fill={"#a5aaa0"} fontSize={"10"} textAnchor={"end"}>
                     {"Sync"}
                   </text>
                   {"\n"}
                   <rect x={"76"} y={"141"} width={"168"} height={"72"} rx={"10"} fill={"#292f21"} stroke={"#C6FF3D"} strokeOpacity={".7"} />
                   {"\n"}
-                  <text x={"160"} y={"170"} fill={"#f7f8f4"} font-size={"16"} font-weight={"700"}>
+                  <text x={"160"} y={"170"} fill={"#f7f8f4"} fontSize={"16"} fontWeight={"700"}>
                     {"App backend"}
                   </text>
-                  <text x={"160"} y={"190"} fill={"#a5aaa0"} font-size={"12"}>
-                    {"Logic Â· Authentication"}
+                  <text x={"160"} y={"190"} fill={"#a5aaa0"} fontSize={"12"}>
+                    {"Logic · Authentication"}
                   </text>
                   {"\n"}
                   <path d={"M160 213v28"} stroke={"#C6FF3D"} strokeOpacity={".35"} strokeWidth={"2"} />
                   <path className={"flow [stroke-dasharray:6_8] [animation:flow_1.8s_linear_infinite]"} d={"M160 213v28"} stroke={"#C6FF3D"} strokeWidth={"2"} />
                   {"\n"}
                   <rect x={"76"} y={"241"} width={"168"} height={"65"} rx={"10"} fill={"#20231e"} stroke={"#454e39"} />
-                  <text x={"160"} y={"267"} fill={"#f7f8f4"} font-size={"15"} font-weight={"700"}>
+                  <text x={"160"} y={"267"} fill={"#f7f8f4"} fontSize={"15"} fontWeight={"700"}>
                     {"Database & jobs"}
                   </text>
-                  <text x={"160"} y={"287"} fill={"#a5aaa0"} font-size={"12"}>
-                    {"State Â· Retry Â· Reconcile"}
+                  <text x={"160"} y={"287"} fill={"#a5aaa0"} fontSize={"12"}>
+                    {"State · Retry · Reconcile"}
                   </text>
                   {"\n"}
                 </g>
@@ -828,7 +828,7 @@ export default function CustomShopifyAppDevelopment() {
               <a href={"https://shopify.dev/docs/apps"} target={"_blank"} rel={"noopener noreferrer"}>
                 {"Shopify app development documentation"}
               </a>
-              {" and verify the requirements against your storeâ€™s plan."}
+              {" and verify the requirements against your store’s plan."}
             </p>
             {"\n"}
           </section>
@@ -858,7 +858,7 @@ export default function CustomShopifyAppDevelopment() {
                     {"Map the existing workflow, user roles, required data and failure scenarios. Confirm that a custom app is the right solution."}
                   </p>
                   <small>
-                    {"Requirements Â· Scope Â· Acceptance criteria"}
+                    {"Requirements · Scope · Acceptance criteria"}
                   </small>
                 </div>
               </div>
@@ -876,7 +876,7 @@ export default function CustomShopifyAppDevelopment() {
                     {"Select the app distribution model, APIs and extensions; plan authentication, storage, hosting and integration boundaries."}
                   </p>
                   <small>
-                    {"Data flow Â· Permissions Â· Estimate"}
+                    {"Data flow · Permissions · Estimate"}
                   </small>
                 </div>
               </div>
@@ -895,7 +895,7 @@ export default function CustomShopifyAppDevelopment() {
                     {"Design admin screens and merchant interactions around the people who will operate the app every day."}
                   </p>
                   <small>
-                    {"UI flows Â· Validation Â· Feedback"}
+                    {"UI flows · Validation · Feedback"}
                   </small>
                 </div>
               </div>
@@ -913,7 +913,7 @@ export default function CustomShopifyAppDevelopment() {
                     {"Build the interface, backend logic, integrations and background tasks in manageable increments with demonstrations."}
                   </p>
                   <small>
-                    {"Frontend Â· Backend Â· Integrations"}
+                    {"Frontend · Backend · Integrations"}
                   </small>
                 </div>
               </div>
@@ -932,7 +932,7 @@ export default function CustomShopifyAppDevelopment() {
                     {"Test on a development store, review edge cases, permissions, retries, app conflicts and relevant performance concerns."}
                   </p>
                   <small>
-                    {"QA Â· UAT Â· Error handling"}
+                    {"QA · UAT · Error handling"}
                   </small>
                 </div>
               </div>
@@ -950,7 +950,7 @@ export default function CustomShopifyAppDevelopment() {
                     {"Deploy safely, validate the live integration, document setup and ownership, and agree on monitoring and maintenance."}
                   </p>
                   <small>
-                    {"Launch Â· Documentation Â· Support"}
+                    {"Launch · Documentation · Support"}
                   </small>
                 </div>
               </div>
@@ -981,7 +981,7 @@ export default function CustomShopifyAppDevelopment() {
                 <div className={"faq-panel [height:auto] [overflow:hidden] [transition:height_.35s_cubic-bezier(.2,.7,.2,1)]"} id={"check-1-panel"} role={"region"} aria-labelledby={"check-1-button"}>
                   <div className={"faq-content [padding:0_21px_20px] [color:#bfc5b8] max-[420px]:[padding:0_16px_16px]"}>
                     <p>
-                      {"Use only the permissions required by the application. Keep credentials outside client-side code, validate requests, apply appropriate access controls and establish a data retention policy. Review the appâ€™s privacy and platform obligations."}
+                      {"Use only the permissions required by the application. Keep credentials outside client-side code, validate requests, apply appropriate access controls and establish a data retention policy. Review the app’s privacy and platform obligations."}
                     </p>
                   </div>
                 </div>
@@ -1056,7 +1056,7 @@ export default function CustomShopifyAppDevelopment() {
             </h2>
             {"\n"}
             <p>
-              {"Define a baseline before development. After release, compare the same indicators to understand if the app solves the original problemâ€”not just whether it works."}
+              {"Define a baseline before development. After release, compare the same indicators to understand if the app solves the original problem—not just whether it works."}
             </p>
             {"\n"}
             <div className={"metrics [display:grid] [grid-template-columns:repeat(2,minmax(0,1fr))] [gap:12px] [margin:24px_0]"}>
@@ -1154,7 +1154,7 @@ export default function CustomShopifyAppDevelopment() {
               </div>
             </div>
             <p>
-              {"These are measurement criteria, not promised outcomes. The right targets depend on the appâ€™s scope and the storeâ€™s baseline."}
+              {"These are measurement criteria, not promised outcomes. The right targets depend on the app’s scope and the store’s baseline."}
             </p>
           </section>
           {"\n"}
@@ -1291,7 +1291,7 @@ export default function CustomShopifyAppDevelopment() {
                 <div className={"faq-panel [height:auto] [overflow:hidden] [transition:height_.35s_cubic-bezier(.2,.7,.2,1)]"} id={"faq-1-panel"} role={"region"} aria-labelledby={"faq-1-button"}>
                   <div className={"faq-content [padding:0_21px_20px] [color:#bfc5b8] max-[420px]:[padding:0_16px_16px]"}>
                     <p>
-                      {"It means building software tailored to a Shopify store or a wider group of merchants. An app might automate back-office tasks, connect external systems or add storefront functionality using Shopifyâ€™s supported APIs and extensions."}
+                      {"It means building software tailored to a Shopify store or a wider group of merchants. An app might automate back-office tasks, connect external systems or add storefront functionality using Shopify’s supported APIs and extensions."}
                     </p>
                   </div>
                 </div>
@@ -1420,7 +1420,7 @@ export default function CustomShopifyAppDevelopment() {
       </div>
     </main>
     <footer className={"footer-note [padding:0_0_38px] [color:#84897f] [font-size:12px] [text-align:center] max-[760px]:[padding-bottom:28px]"}>
-      {"Written by Deepak Sharma Â· Freelance Full-Stack Developer"}
+      {"Written by Deepak Sharma · Freelance Full-Stack Developer"}
     </footer>
       </>
     </ReferenceBlogArticle>

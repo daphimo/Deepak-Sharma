@@ -17,6 +17,7 @@ export function mountVante(root: HTMLElement, projects: VanteProject[]) {
   const stage = $('stage');
   const controller = new AbortController();
   let rafId = 0;
+  let active = true;
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -176,9 +177,27 @@ const onPointerMove = (e: PointerEvent) => {
   if (hit) { nameEl.textContent = hit.title; nameEl.style.transform = `translate(${e.clientX + 14}px,${e.clientY + 16}px)`; }
 };
 stage.addEventListener('pointermove', onPointerMove);
+let dispose = () => {};
+const onContextLost = (event: Event) => {
+  event.preventDefault();
+  dispose();
+};
+dispose = () => {
+  if (!active) return;
+  active = false;
+  controller.abort();
+  cancelAnimationFrame(rafId);
+  stage.removeEventListener('pointermove', onPointerMove);
+  canvas.removeEventListener('webglcontextlost', onContextLost);
+  for (const c of cards) { c.tex.dispose(); c.geo.dispose(); c.mat.dispose(); scene.remove(c.mesh); }
+  renderer.dispose();
+};
+canvas.addEventListener('webglcontextlost', onContextLost);
 
 /* ---------- loop ---------- */
 function loop() {
+  if (!active) return;
+  try {
   // Lenis already smooths the document scroll. Sample it once for both tracks.
   const travel = Math.max(0, window.scrollY) / (H * 8);
   const convergence = INTRO_TITLE_CENTER_PROGRESS - INTRO_START_PROGRESS;
@@ -189,9 +208,13 @@ function loop() {
   canvas.style.opacity = String(span(flight, 0, .025));
   render(INTRO_START_PROGRESS + travel);
   rafId = requestAnimationFrame(loop);
+  } catch (error) {
+    console.warn('[portfolio] Project animation stopped after a renderer failure.', error);
+    dispose();
+  }
 }
 rafId = requestAnimationFrame(loop);
-return () => { controller.abort(); cancelAnimationFrame(rafId); stage.removeEventListener('pointermove', onPointerMove); for (const c of cards) { c.tex.dispose(); c.geo.dispose(); c.mat.dispose(); scene.remove(c.mesh); } renderer.dispose(); };
+return dispose;
 
 }
 

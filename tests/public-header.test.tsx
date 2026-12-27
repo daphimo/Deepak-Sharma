@@ -21,7 +21,7 @@ describe("public navigation header", () => {
 
     const navigation = screen.getByRole("navigation", { name: "Main navigation" });
     const links = Array.from(navigation.querySelectorAll("a"));
-    expect(links.map((link) => link.textContent)).toEqual(["Intro", "Work", "Credentials", "Journal", "Connect"]);
+    expect(links.map((link) => link.textContent)).toEqual(["Intro", "Work", "Credentials", "Services", "Journal", "Connect"]);
     expect(screen.getByRole("link", { name: "Work" }).getAttribute("href")).toBe("/projects");
     expect(screen.getByRole("link", { name: "Work" }).getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("link", { name: "Intro" }).getAttribute("aria-current")).toBeNull();
