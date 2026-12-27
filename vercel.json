@@ -64,8 +64,7 @@
     {
       "source": "/all-blogs",
       "has": [{ "type": "query", "key": "page", "value": "2" }],
-      "destination": "/all-blogs/page/2",
-      "preserveQueryParams": false,
+      "destination": "/all-blogs/page/2?",
       "permanent": true
     }
   ],
