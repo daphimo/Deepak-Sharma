@@ -10,7 +10,7 @@ export const PERSON_SCHEMA = {
   jobTitle: "Freelance Full-Stack Developer",
   worksFor: { "@id": `${SITE_URL}/#organization` },
   knowsAbout: ["Full-Stack Development", "React", "Node.js", "Shopify", "Ecommerce Development", "API Integrations", "WordPress"],
-  sameAs: ["https://www.linkedin.com/in/deepak-sharma-97954a211", "https://github.com/daphimo"],
+  sameAs: ["https://github.com/daphimo"],
 };
 export const ORGANIZATION_SCHEMA = {
   "@type": "Organization",

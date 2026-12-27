@@ -95,6 +95,14 @@ export default function ServicePage() {
           {relatedArticles.map((blog) => <li key={blog.slug}><Link className="block rounded-xl border border-white/10 bg-white/[0.025] p-4 leading-6 text-white/80 underline decoration-white/25 underline-offset-4 transition-colors hover:border-[#c6ff3d]/40 hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d]" to={blog.route}>{blog.title.replace(/\.$/, "")}</Link></li>)}
         </ul>
       </section>
+      {(service.slug === "shopify-theme-development" || service.slug === "shopify-migration") && <section className="mt-12 border-t border-white/15 pt-8">
+        <h2 className="text-2xl font-medium">Free developer resources</h2>
+        <p className="mt-3 max-w-2xl leading-7 text-white/65">Use these local examples and checks as starting points. Review the stated limitations before applying them to a live store.</p>
+        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+          {service.slug === "shopify-theme-development" && <li><Link className="text-[#c6ff3d] underline underline-offset-4" to="/resources/shopify-liquid-sections">Browse original Shopify Liquid section examples</Link></li>}
+          {service.slug === "shopify-migration" && <li><Link className="text-[#c6ff3d] underline underline-offset-4" to="/resources/shopify-redirect-validator">Check a redirect mapping CSV locally</Link></li>}
+        </ul>
+      </section>}
       <section className="mt-12 border-t border-white/15 pt-8">
         <h2 className="text-2xl font-medium">Frequently asked questions</h2>
         <div className="mt-5 divide-y divide-white/10 border-y border-white/10">

@@ -17,6 +17,8 @@ const BlogArticlePage = lazy(() => import("../pages/blog-article"));
 const CertificatesPage = lazy(() => import("./CertificatesPage"));
 const ServicePage = lazy(() => import("../pages/service-page"));
 const AboutPage = lazy(() => import("../pages/about-page"));
+const ShopifyLiquidSectionsPage = lazy(() => import("../pages/ShopifyLiquidSectionsPage"));
+const ShopifyRedirectValidatorPage = lazy(() => import("../pages/ShopifyRedirectValidatorPage"));
 // Admin routes are handled separately in AdminRoutes
 
 const AppRouter = () => {
@@ -27,6 +29,8 @@ const AppRouter = () => {
         <Route path="/" element={<HomePage />} />
         <Route path="/contact" element={<InitialPageReady><ContactPage /></InitialPageReady>} />
           <Route path="/about" element={<InitialPageReady><AboutPage /></InitialPageReady>} />
+          <Route path="/resources/shopify-liquid-sections" element={<InitialPageReady><ShopifyLiquidSectionsPage /></InitialPageReady>} />
+          <Route path="/resources/shopify-redirect-validator" element={<InitialPageReady><ShopifyRedirectValidatorPage /></InitialPageReady>} />
           <Route path="/services/:slug" element={<InitialPageReady><ServicePage /></InitialPageReady>} />
         <Route element={<ScopedLenisLayout />}>
           <Route path="/projects" element={<InitialPageReady><ProjectsListingPage /></InitialPageReady>} />

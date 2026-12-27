@@ -1,0 +1,13 @@
+{
+  "sample": true,
+  "network_checked": false,
+  "note": "Synthetic example only. This file is not a live HTTP check or an import result.",
+  "rows": [
+    { "rowNumber": 3, "source": "/older-guide", "target": "/old-guide", "issueCodes": ["REDIRECT_CHAIN"], "severity": "warning", "suggestedAction": "Review the mapping chain against the intended storefront paths." },
+    { "rowNumber": 4, "source": "/loop-a", "target": "/loop-b", "issueCodes": ["REDIRECT_LOOP"], "severity": "error", "suggestedAction": "Break the cycle after confirming the intended destination." },
+    { "rowNumber": 6, "source": "/duplicate", "target": "/pages/example", "issueCodes": ["DUPLICATE_MAPPING"], "severity": "warning", "suggestedAction": "Remove a duplicate row if it was not intentional." },
+    { "rowNumber": 8, "source": "/conflict", "target": "/pages/one", "issueCodes": ["CONFLICTING_SOURCE"], "severity": "error", "suggestedAction": "Choose the intended destination manually." },
+    { "rowNumber": 10, "source": "/bad-target", "target": "javascript:alert(1)", "issueCodes": ["UNSAFE_SCHEME"], "severity": "error", "suggestedAction": "Use a supported HTTP(S) URL or root-relative path after review." },
+    { "rowNumber": 11, "source": "/apps/restricted", "target": "/pages/example", "issueCodes": ["SHOPIFY_REDIRECT_RESTRICTION"], "severity": "error", "suggestedAction": "Check current Shopify redirect restrictions and whether the source is an eligible broken path." }
+  ]
+}

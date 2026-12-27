@@ -1,6 +1,10 @@
 # Deepak Sharma Portfolio
 
-Personal portfolio built with React, TypeScript, Vite, and pnpm.
+CodeNirmata is Deepak Sharma's portfolio for Shopify storefront development and full-stack web work. The site includes selected project pages, service information, and technical articles.
+
+**Live website:** [https://www.codenirmata.com/](https://www.codenirmata.com/)
+
+Built with React, TypeScript, Vite, and pnpm. Public page routes are prerendered during production builds.
 
 ## Requirements
 

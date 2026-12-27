@@ -64,7 +64,7 @@ try {
   if (browserErrors.length) throw new Error(`Browser errors during hydrated route checks: ${browserErrors.slice(0, 10).join(" | ")}`);
   const mobilePage = await context.newPage();
   await mobilePage.setViewportSize({ width: 390, height: 844 });
-  const mobilePaths = ["/", "/services/shopify-development", "/services/shopify-theme-development", "/services/shopify-app-development", "/services/shopify-payment-integration", "/services/shopify-migration", "/blogs/custom-shopify-app-development", "/blogs/shopify-custom-theme-development", "/blogs/shopify-custom-payment-gateway-integration", "/blogs/woocommerce-to-shopify-migration"];
+  const mobilePaths = ["/", "/services/shopify-development", "/services/shopify-theme-development", "/services/shopify-app-development", "/services/shopify-payment-integration", "/services/shopify-migration", "/blogs/custom-shopify-app-development", "/blogs/shopify-custom-theme-development", "/blogs/shopify-custom-payment-gateway-integration", "/blogs/woocommerce-to-shopify-migration", "/resources/shopify-liquid-sections", "/resources/shopify-redirect-validator"];
   for (const path of mobilePaths) {
     await mobilePage.goto(`${baseUrl}${path}`, { waitUntil: "domcontentloaded" });
     await mobilePage.waitForFunction(() => Boolean(document.querySelector("main h1")), { timeout: 10000 });
@@ -78,7 +78,77 @@ try {
     if (!response?.ok() || !await noJsPage.locator("main h1").count()) throw new Error(`Primary content is not present without JavaScript on ${path}.`);
   }
   await noJsContext.close();
-  console.log(`[seo] Hydrated metadata matches all ${paths.length} sitemap routes; mobile layout and JavaScript-disabled primary content pass on ${mobilePaths.length} representative routes.`);
+
+  for (const width of [320, 375, 768, 1280]) {
+    await mobilePage.setViewportSize({ width, height: 900 });
+    for (const path of ["/resources/shopify-liquid-sections", "/resources/shopify-redirect-validator"]) {
+      await mobilePage.goto(`${baseUrl}${path}`, { waitUntil: "domcontentloaded" });
+      const dimensions = await mobilePage.evaluate(() => ({ viewport: window.innerWidth, document: document.documentElement.scrollWidth }));
+      if (dimensions.document > dimensions.viewport + 1) throw new Error(`Resource layout overflows at ${width}px on ${path}.`);
+    }
+  }
+  await mobilePage.goto(`${baseUrl}/resources/shopify-liquid-sections`, { waitUntil: "domcontentloaded" });
+  const faqSummary = mobilePage.locator("summary").filter({ hasText: "How does this pattern open?" });
+  await faqSummary.focus();
+  await mobilePage.keyboard.press("Space");
+  if (!(await faqSummary.locator("..").evaluate((element) => element.open))) throw new Error("FAQ preview did not open from the keyboard.");
+  await mobilePage.emulateMedia({ reducedMotion: "reduce" });
+
+  const liquidAsset = await page.request.get(`${baseUrl}/resources/shopify-liquid-sections/responsive-image-text.liquid`);
+  if (!liquidAsset.ok() || (await liquidAsset.text()).trim() !== (await readFile(join(root, "src/resources/liquid/responsive-image-text.liquid"), "utf8")).trim()) throw new Error("Liquid source download is missing or differs from source in the local preview.");
+  const validatorAsset = await page.request.get(`${baseUrl}/resources/shopify-redirect-validator/blank-shopify-redirects.csv`);
+  if (!validatorAsset.ok() || (await validatorAsset.text()).trim() !== (await readFile(join(root, "src/resources/redirect-validator/blank-shopify-redirects.csv"), "utf8")).trim()) throw new Error("CSV template download is missing or differs from source in the local preview.");
+  const scopedLicense = await page.request.get(`${baseUrl}/resources/shopify-liquid-sections/LICENSE-MIT.md`);
+  if (!scopedLicense.ok() || (await scopedLicense.text()).trim() !== (await readFile(join(root, "src/resources/LICENSE-MIT.md"), "utf8")).trim()) throw new Error("The scoped MIT license download is missing or differs from its source.");
+
+  await page.goto(`${baseUrl}/resources/shopify-liquid-sections`, { waitUntil: "domcontentloaded" });
+  await page.locator("details").first().locator("summary").click();
+  const liquidDownloadPromise = page.waitForEvent("download", { timeout: 10000 });
+  await page.getByRole("link", { name: "Download .liquid" }).first().click();
+  const liquidDownload = await liquidDownloadPromise;
+  if (liquidDownload.suggestedFilename() !== "responsive-image-text.liquid") throw new Error("The Liquid download link did not provide its expected filename.");
+  const downloadedLiquid = await liquidDownload.path();
+  if (!downloadedLiquid || !(await readFile(downloadedLiquid)).equals(await readFile(join(root, "src/resources/liquid/responsive-image-text.liquid")))) throw new Error("The browser-downloaded Liquid file differs from the original source.");
+  try {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: baseUrl });
+    await page.getByRole("button", { name: "Copy source" }).first().click();
+    const copiedSource = await page.evaluate(() => navigator.clipboard.readText());
+    const normalizeLines = (value) => value.trim().replace(/\r\n?/g, "\n");
+    const expectedSource = await readFile(join(root, "src/resources/liquid/responsive-image-text.liquid"), "utf8");
+    if (normalizeLines(copiedSource) !== normalizeLines(expectedSource)) throw new Error("The copied Liquid source differs from the original source after normalizing line endings.");
+  } catch (error) {
+    if (error instanceof Error && error.message.includes("differs from the original source")) throw error;
+    if (!(await page.getByText("Clipboard access was unavailable. Use the download link below the source.").count())) throw new Error("The source copy control failed without showing its documented download fallback.");
+  }
+
+  await page.goto(`${baseUrl}/resources/shopify-redirect-validator`, { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Load synthetic QA sample" }).click();
+  await page.getByText("REDIRECT_LOOP", { exact: true }).first().waitFor();
+  await page.getByRole("button", { name: "Errors", exact: true }).click();
+  if (await page.locator("tbody tr").count() !== 6) throw new Error("The Errors filter did not show the six synthetic error rows.");
+  await page.getByRole("button", { name: "All", exact: true }).click();
+  await page.getByLabel("Search rows").fill("bad-target");
+  if (await page.locator("tbody tr").count() !== 1) throw new Error("The row search did not narrow the synthetic sample.");
+  await page.getByLabel("Search rows").clear();
+  const submittedDataRequests = [];
+  page.on("request", (request) => { if (`${request.url()} ${request.postData() || ""}`.includes("/private-mapping")) submittedDataRequests.push(request.url()); });
+  await page.getByLabel("Or paste CSV text").fill("Redirect from,Redirect to\n/private-mapping,/private-target");
+  if (submittedDataRequests.length) throw new Error("Redirect mapping input was sent in an HTTP request.");
+
+  const serviceWorkerContext = await browser.newContext({ serviceWorkers: "allow" });
+  const serviceWorkerPage = await serviceWorkerContext.newPage();
+  await serviceWorkerPage.goto(`${baseUrl}/resources/shopify-redirect-validator`, { waitUntil: "domcontentloaded" });
+  await serviceWorkerPage.waitForFunction(() => Boolean(navigator.serviceWorker?.controller), { timeout: 10000 });
+  const workerStatus = await serviceWorkerPage.evaluate(async () => {
+    const registration = await navigator.serviceWorker.ready;
+    return { controlled: Boolean(navigator.serviceWorker.controller), active: Boolean(registration.active), script: registration.active?.scriptURL };
+  });
+  if (!workerStatus.controlled || !workerStatus.active || !workerStatus.script?.endsWith("/sw.js")) throw new Error("The production service worker did not activate and control the resource route in the local build.");
+  const cachedNavigation = await serviceWorkerPage.reload({ waitUntil: "domcontentloaded" });
+  if (!cachedNavigation?.ok() || !await serviceWorkerPage.locator("main h1").count()) throw new Error("The resource route did not remain available after service-worker-controlled navigation.");
+  await serviceWorkerContext.close();
+
+  console.log(`[seo] Hydrated metadata matches all ${paths.length} sitemap routes; mobile layout and JavaScript-disabled primary content pass on ${mobilePaths.length} representative routes. Service worker activated and controlled a second navigation.`);
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.httpServer.close(resolve));

@@ -1,4 +1,4 @@
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createElement } from "react";
@@ -229,9 +229,47 @@ for (const entry of blogEntries) {
   const description = entry.seoDescription || entry.description || "Shopify development guidance by Deepak Sharma.";
   if (!topicDocument.articles[entry.slug]) throw new Error(`Missing topic taxonomy for ${entry.slug}`);
   const schema = siteGraph({ "@type": "BlogPosting", "@id": `${SITE_URL}${path}#article`, headline, description, url: new URL(path, SITE_URL).href, author: { "@id": `${SITE_URL}/#person`, name: "Deepak Sharma" }, mainEntityOfPage: new URL(path, SITE_URL).href });
-  await output(path.slice(1), withBody(metadata(articleTemplate, { title, description, path, type: "article", schema }), `<main>${articleBody}</main><footer><a href="/contact">Discuss a project</a><a href="/projects">Selected work</a></footer>`));
+  const resourceLink = entry.slug === "shopify-custom-theme-development"
+    ? { href: "/resources/shopify-liquid-sections", label: "View the original Shopify Liquid section examples", note: "Includes responsive image-and-text, FAQ and feature-grid source with a browser-only preview." }
+    : entry.slug === "shopify-themes-dawn-design-mobile-ux-guide"
+      ? { href: "/resources/shopify-liquid-sections", label: "Explore the Liquid section examples", note: "Review responsive layout and accessible disclosure patterns in the example source." }
+      : entry.slug === "woocommerce-to-shopify-migration"
+        ? { href: "/resources/shopify-redirect-validator", label: "Check redirect mappings with the local CSV tool", note: "The analyzer checks supplied mappings only. It does not request URLs or verify live HTTP responses." }
+        : undefined;
+  const resourcePanel = resourceLink ? `<section><h2>Related developer resource</h2><p>${esc(resourceLink.note)}</p><p><a href="${esc(resourceLink.href)}">${esc(resourceLink.label)}</a></p></section>` : "";
+  await output(path.slice(1), withBody(metadata(articleTemplate, { title, description, path, type: "article", schema }), `<main>${articleBody}</main>${resourcePanel}<footer><a href="/contact">Discuss a project</a><a href="/projects">Selected work</a></footer>`));
+}
+
+const { default: ShopifyLiquidSectionsPage } = await blogSsr.ssrLoadModule("/src/pages/ShopifyLiquidSectionsPage.tsx");
+const { default: ShopifyRedirectValidatorPage } = await blogSsr.ssrLoadModule("/src/pages/ShopifyRedirectValidatorPage.tsx");
+for (const [path, Component] of [
+  ["/resources/shopify-liquid-sections", ShopifyLiquidSectionsPage],
+  ["/resources/shopify-redirect-validator", ShopifyRedirectValidatorPage],
+]) {
+  const body = renderToStaticMarkup(createElement(StaticRouter, { location: path }, createElement(Component)));
+  const snapshot = resolveRouteSeo(path);
+  await output(path.slice(1), withReactBody(metadata(template, { title: snapshot.title, description: snapshot.description, path, schema: snapshot.structuredData }), body));
+  record(path);
 }
 await blogSsr.close();
+
+const downloadableAssets = [
+  ["src/resources/LICENSE-MIT.md", "resources/shopify-liquid-sections/LICENSE-MIT.md"],
+  ["src/resources/LICENSE-MIT.md", "resources/shopify-redirect-validator/LICENSE-MIT.md"],
+  ["src/resources/liquid/responsive-image-text.liquid", "resources/shopify-liquid-sections/responsive-image-text.liquid"],
+  ["src/resources/liquid/faq-accordion.liquid", "resources/shopify-liquid-sections/faq-accordion.liquid"],
+  ["src/resources/liquid/feature-grid.liquid", "resources/shopify-liquid-sections/feature-grid.liquid"],
+  ["src/resources/redirect-validator/blank-shopify-redirects.csv", "resources/shopify-redirect-validator/blank-shopify-redirects.csv"],
+  ["src/resources/redirect-validator/clean-sample.csv", "resources/shopify-redirect-validator/clean-sample.csv"],
+  ["src/resources/redirect-validator/qa-sample.csv", "resources/shopify-redirect-validator/qa-sample.csv"],
+  ["src/resources/redirect-validator/destination-inventory-example.csv", "resources/shopify-redirect-validator/destination-inventory-example.csv"],
+  ["src/resources/redirect-validator/qa-sample-report.json", "resources/shopify-redirect-validator/qa-sample-report.json"],
+];
+for (const [source, destination] of downloadableAssets) {
+  const target = join(DIST, destination);
+  await mkdir(dirname(target), { recursive: true });
+  await cp(join(ROOT, source), target);
+}
 
 
 const notFound = metadata(template, { title: "Page Not Found | Deepak Sharma", description: "This page could not be found.", path: "/404", schema: false, robots: "noindex, follow" }).replace(/<link rel="canonical" href="[^"]*"\s*\/>/i, "");
@@ -239,4 +277,4 @@ await writeFile(join(DIST, "404.html"), withBody(notFound, "<main><h1>Page not f
 
 const urlEntries = [...sitemap].map(([path, lastmod]) => `  <url><loc>${esc(new URL(path, SITE_URL).href)}</loc>${lastmod ? `<lastmod>${esc(lastmod)}</lastmod>` : ""}</url>`).join("\n");
 await writeFile(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries}\n</urlset>\n`);
-console.log(`[seo] Prerendered homepage, projects, contact, blog listing, ${blogEntries.length} blog pages, and ${projectRows.length} project pages; sitemap has ${sitemap.size} URLs.`);
+console.log(`[seo] Prerendered homepage, projects, contact, blog listing, ${blogEntries.length} blog pages, ${projectRows.length} project pages, and 2 developer resources; sitemap has ${sitemap.size} URLs.`);

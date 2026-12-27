@@ -11,6 +11,8 @@ vi.mock("../src/routes/CertificatesPage", () => ({ default: () => "certificates-
 vi.mock("../src/pages/main-blog", () => ({ default: () => "blogs-listing-route" }));
 vi.mock("../src/pages/all-blogs", () => ({ default: () => "all-blogs-archive-route" }));
 vi.mock("../src/pages/blog-article", () => ({ default: () => "blog-article-route" }));
+vi.mock("../src/pages/ShopifyLiquidSectionsPage", () => ({ default: () => <h1>liquid-sections-route</h1> }));
+vi.mock("../src/pages/ShopifyRedirectValidatorPage", () => ({ default: () => <h1>redirect-validator-route</h1> }));
 vi.mock("../src/components/ScopedLenisLayout", () => ({ default: () => <div data-testid="lenis-route-layout"><Outlet /></div> }));
 
 afterEach(() => cleanup());
@@ -26,6 +28,8 @@ describe("application route table", () => {
     ["/all-blogs/page/2", "all-blogs-archive-route"],
     ["/blogs/shopify-migration-freelance-developer", "blog-article-route"],
     ["/blogs/magento-to-shopify-migration", "blog-article-route"],
+    ["/resources/shopify-liquid-sections", "liquid-sections-route"],
+    ["/resources/shopify-redirect-validator", "redirect-validator-route"],
     ["/contact", "contact-route"],
   ])("maps %s to its existing page", async (path, expected) => {
     render(

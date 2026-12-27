@@ -1,0 +1,11 @@
+Redirect from,Redirect to
+/old-guide,/guides/current
+/older-guide,/old-guide
+/loop-a,/loop-b
+/loop-b,/loop-a
+/duplicate,/pages/example
+/duplicate,/pages/example
+/conflict,/pages/one
+/conflict,/pages/two
+/bad-target,javascript:alert(1)
+/apps/restricted,/pages/example

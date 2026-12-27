@@ -17,11 +17,17 @@ const routePaths = new Set(urls.map((url) => new URL(url).pathname));
 if (urls.length !== urlSet.size) throw new Error("Sitemap contains duplicate URLs.");
 if (urls.some((url) => !url.startsWith(`${site}/`) && url !== `${site}/`)) throw new Error("Sitemap contains a noncanonical origin.");
 const rewriteSources = new Set((vercel.rewrites ?? []).map((rewrite) => rewrite.source));
-for (const source of ["/blogs", "/blogs/:slug", "/all-blogs", "/all-blogs/page/:page", "/about", "/services/:slug", "/projects/:slug"]) {
+const resourceMimeHeaders = (vercel.headers ?? []).flatMap((entry) => entry.headers.map((header) => `${entry.source}:${header.key}:${header.value}`));
+for (const expected of ["/resources/shopify-liquid-sections/(.*).liquid:Content-Type:text/plain; charset=utf-8", "/resources/shopify-redirect-validator/(.*).csv:Content-Type:text/csv; charset=utf-8", "/resources/shopify-redirect-validator/(.*).json:Content-Type:application/json; charset=utf-8", "/resources/shopify-liquid-sections/LICENSE-MIT.md:Content-Type:text/markdown; charset=utf-8", "/resources/shopify-redirect-validator/LICENSE-MIT.md:Content-Type:text/markdown; charset=utf-8"]) {
+  if (!resourceMimeHeaders.includes(expected)) throw new Error(`Vercel download MIME configuration is missing ${expected}.`);
+}
+for (const source of ["/blogs", "/blogs/:slug", "/all-blogs", "/all-blogs/page/:page", "/about", "/services/:slug", "/projects/:slug", "/resources/shopify-liquid-sections", "/resources/shopify-redirect-validator"]) {
   if (!rewriteSources.has(source)) throw new Error(`Vercel is missing the prerender rewrite for ${source}.`);
 }
 if (!(vercel.redirects ?? []).some((redirect) => redirect.source === "/all-blogs" && redirect.destination.startsWith("/all-blogs/page/2"))) throw new Error("The old page-two archive URL must redirect to its stable page route.");
 if (!urlSet.has(`${site}/all-blogs/page/2`) || urlSet.has(`${site}/all-blogs?page=2`)) throw new Error("The sitemap must use the stable page-two archive URL.");
+const notFound = new JSDOM(await readFile(join(dist, "404.html"), "utf8")).window.document;
+if (notFound.querySelector("main h1")?.textContent?.trim() !== "Page not found") throw new Error("The static unknown-route 404 document is missing its not-found heading.");
 
 for (const url of urls) {
   const parsedUrl = new URL(url);
@@ -48,8 +54,50 @@ for (const url of urls) {
     const href = anchor.getAttribute("href");
     if (!href || href.startsWith("#") || /^(mailto:|tel:|javascript:)/i.test(href)) continue;
     const target = new URL(href, site);
-    if (target.origin !== site || /\.(?:png|jpe?g|webp|svg|ico|pdf|css|js|woff2?)$/i.test(target.pathname) || target.pathname.startsWith("/_vercel/")) continue;
+    if (target.origin !== site || /\.(?:png|jpe?g|webp|svg|ico|pdf|css|js|woff2?|liquid|csv|json|md)$/i.test(target.pathname) || target.pathname.startsWith("/_vercel/")) continue;
     if (!routePaths.has(target.pathname)) throw new Error(`Broken internal link ${href} found on ${url}.`);
+  }
+}
+
+const resourcePaths = ["/resources/shopify-liquid-sections", "/resources/shopify-redirect-validator"];
+for (const path of resourcePaths) if (!routePaths.has(path)) throw new Error(`The resource route ${path} is missing from the sitemap.`);
+if (urls.length !== 56) throw new Error(`Expected the 54-route baseline plus two resource routes, found ${urls.length} sitemap URLs.`);
+if (routePaths.has("/resources") || routePaths.has("/resources/shopify-liquid-sections/responsive-image-text")) throw new Error("A resource hub or thin section detail route was added unexpectedly.");
+
+for (const [source, download] of [
+  ["src/resources/liquid/responsive-image-text.liquid", "resources/shopify-liquid-sections/responsive-image-text.liquid"],
+  ["src/resources/LICENSE-MIT.md", "resources/shopify-liquid-sections/LICENSE-MIT.md"],
+  ["src/resources/LICENSE-MIT.md", "resources/shopify-redirect-validator/LICENSE-MIT.md"],
+  ["src/resources/liquid/faq-accordion.liquid", "resources/shopify-liquid-sections/faq-accordion.liquid"],
+  ["src/resources/liquid/feature-grid.liquid", "resources/shopify-liquid-sections/feature-grid.liquid"],
+  ["src/resources/redirect-validator/blank-shopify-redirects.csv", "resources/shopify-redirect-validator/blank-shopify-redirects.csv"],
+  ["src/resources/redirect-validator/clean-sample.csv", "resources/shopify-redirect-validator/clean-sample.csv"],
+  ["src/resources/redirect-validator/qa-sample.csv", "resources/shopify-redirect-validator/qa-sample.csv"],
+  ["src/resources/redirect-validator/destination-inventory-example.csv", "resources/shopify-redirect-validator/destination-inventory-example.csv"],
+  ["src/resources/redirect-validator/qa-sample-report.json", "resources/shopify-redirect-validator/qa-sample-report.json"],
+]) {
+  const expected = await readFile(join(root, source));
+  const actual = await readFile(join(dist, download));
+  if (!expected.equals(actual)) throw new Error(`Static resource bytes differ from source: ${download}.`);
+}
+
+for (const [path, heading, downloadCount] of [
+  ["/resources/shopify-liquid-sections", "Free Shopify Liquid Sections", 4],
+  ["/resources/shopify-redirect-validator", "Shopify Migration Redirect Validator", 6],
+]) {
+  const document = new JSDOM(await readFile(join(dist, path.slice(1), "index.html"), "utf8")).window.document;
+  if (document.querySelector("main h1")?.textContent?.trim() !== heading) throw new Error(`Prerendered resource heading is missing for ${path}.`);
+  if (document.querySelectorAll("main a[download]").length !== downloadCount) throw new Error(`Static downloads are missing for ${path}.`);
+  if (!document.querySelector('main a[href="/about"]')?.textContent?.includes("Deepak Sharma")) throw new Error(`Visible resource author attribution is missing for ${path}.`);
+  const resourceSchema = JSON.parse(document.getElementById("page-structured-data")?.textContent || "{}");
+  if (!resourceSchema["@graph"]?.some((entity) => entity["@type"] === "WebPage" && entity.author?.["@id"] === `${site}/#person`)) throw new Error(`Resource author identity is missing from structured data for ${path}.`);
+  if (path === "/resources/shopify-liquid-sections") {
+    for (const [source, title] of [["src/resources/liquid/responsive-image-text.liquid", "Responsive image with text"], ["src/resources/liquid/faq-accordion.liquid", "Accessible FAQ accordion"], ["src/resources/liquid/feature-grid.liquid", "Benefits and features grid"]]) {
+      const normalizeLines = (value) => value.trim().replace(/\r\n?/g, "\n");
+      const expectedSource = await readFile(join(root, source), "utf8");
+      const renderedSource = [...document.querySelectorAll("main details")].find((details) => details.querySelector("summary")?.textContent?.includes(title))?.querySelector("pre code")?.textContent;
+      if (!renderedSource || normalizeLines(renderedSource) !== normalizeLines(expectedSource)) throw new Error(`Prerendered source preview differs from ${source} after normalizing line endings.`);
+    }
   }
 }
 

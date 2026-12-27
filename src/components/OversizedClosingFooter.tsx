@@ -14,6 +14,10 @@ export default function OversizedClosingFooter({ disableHover = false }: { disab
       <Link to="/contact" className={linkClassName}>
         Get Free Audit of Your Website <ArrowUpRight size={17} aria-hidden="true"  />
       </Link>
+      <nav aria-label="Developer resources" className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm text-white/70">
+        <Link className="underline underline-offset-4 hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]" to="/resources/shopify-liquid-sections">Free Shopify Liquid sections</Link>
+        <Link className="underline underline-offset-4 hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]" to="/resources/shopify-redirect-validator">Shopify redirect CSV validator</Link>
+      </nav>
     </div>
     <div aria-label="CodeNirmata" className="translate-y-[15px] mx-auto mt-16 w-full max-w-[1600px] overflow-hidden text-center text-[#c6ff3d] sm:mt-20">
       <ParticleText

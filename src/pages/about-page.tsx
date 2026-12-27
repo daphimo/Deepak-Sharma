@@ -42,6 +42,7 @@ export default function AboutPage() {
         <Link className="rounded-full bg-[#c6ff3d] px-5 py-3 font-medium text-[#10110f]" to="/projects">Explore selected work</Link>
         <Link className="self-center text-[#c6ff3d] underline underline-offset-4" to="/services/shopify-development">Shopify development</Link>
         <Link className="self-center text-[#c6ff3d] underline underline-offset-4" to="/contact">Discuss a project</Link>
+        <a className="self-center text-[#c6ff3d] underline underline-offset-4" href="https://github.com/daphimo" rel="noreferrer" target="_blank">GitHub profile</a>
       </nav>
     </article>
     <OversizedClosingFooter disableHover />

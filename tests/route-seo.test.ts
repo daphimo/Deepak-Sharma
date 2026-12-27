@@ -53,6 +53,17 @@ describe("shared route SEO resolver", () => {
     expect(caseStudy?.mainEntityOfPage).toEqual({ "@id": "https://www.codenirmata.com/projects/eywa-beauty" });
   });
 
+  it("resolves distinct canonical metadata and structured data for both developer resources", () => {
+    const liquid = resolveRouteSeo("/resources/shopify-liquid-sections");
+    const redirects = resolveRouteSeo("/resources/shopify-redirect-validator");
+    expect(liquid.title).toBe("Free Shopify Liquid Sections | CodeNirmata");
+    expect(liquid.path).toBe("/resources/shopify-liquid-sections");
+    expect(graphNodes(liquid).some((node) => node["@type"] === "WebPage" && node.author?.["@id"] === "https://www.codenirmata.com/#person")).toBe(true);
+    expect(redirects.title).toBe("Free Shopify Redirect Validator & Migration CSV Tool | CodeNirmata");
+    expect(redirects.path).toBe("/resources/shopify-redirect-validator");
+    expect(graphNodes(redirects).some((node) => node["@type"] === "WebPage" && node.author?.["@id"] === "https://www.codenirmata.com/#person")).toBe(true);
+  });
+
   it("keeps service projects and article links within the verified topic taxonomy", () => {
     const articleSlugs = new Set(blogs.map((blog) => blog.slug));
     for (const service of services) {
