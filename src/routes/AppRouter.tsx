@@ -31,8 +31,8 @@ const AppRouter = () => {
           <Route path="/about" element={<InitialPageReady><AboutPage /></InitialPageReady>} />
           <Route path="/resources/shopify-liquid-sections" element={<InitialPageReady><ShopifyLiquidSectionsPage /></InitialPageReady>} />
           <Route path="/resources/shopify-redirect-validator" element={<InitialPageReady><ShopifyRedirectValidatorPage /></InitialPageReady>} />
-          <Route path="/services/:slug" element={<InitialPageReady><ServicePage /></InitialPageReady>} />
         <Route element={<ScopedLenisLayout />}>
+          <Route path="/services/:slug" element={<InitialPageReady><ServicePage /></InitialPageReady>} />
           <Route path="/projects" element={<InitialPageReady><ProjectsListingPage /></InitialPageReady>} />
           <Route path="/projects/:slug" element={<SupabaseProjectDetail />} />
           <Route path="/certificate" element={<InitialPageReady><CertificatesPage /></InitialPageReady>} />

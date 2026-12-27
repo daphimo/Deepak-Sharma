@@ -9,6 +9,10 @@ const site = "https://www.codenirmata.com";
 const blogs = JSON.parse(await readFile(join(root, "src/data/blogs.json"), "utf8"));
 const topics = JSON.parse(await readFile(join(root, "src/data/blog-topics.json"), "utf8"));
 const vercel = JSON.parse(await readFile(join(root, "vercel.json"), "utf8"));
+const llmsText = await readFile(join(root, "public/llms.txt"), "utf8");
+const builtLlmsText = await readFile(join(dist, "llms.txt"), "utf8");
+if (llmsText !== builtLlmsText) throw new Error("The deployed llms.txt asset does not match its public source file.");
+if (!llmsText.startsWith("# CodeNirmata") || !llmsText.includes("https://www.codenirmata.com/contact")) throw new Error("llms.txt is missing its site identity or contact URL.");
 const sitemapText = await readFile(join(dist, "sitemap.xml"), "utf8");
 const sitemap = new JSDOM(sitemapText, { contentType: "text/xml" }).window.document;
 const urls = [...sitemap.querySelectorAll("url > loc")].map((node) => node.textContent);
@@ -18,6 +22,7 @@ if (urls.length !== urlSet.size) throw new Error("Sitemap contains duplicate URL
 if (urls.some((url) => !url.startsWith(`${site}/`) && url !== `${site}/`)) throw new Error("Sitemap contains a noncanonical origin.");
 const rewriteSources = new Set((vercel.rewrites ?? []).map((rewrite) => rewrite.source));
 const resourceMimeHeaders = (vercel.headers ?? []).flatMap((entry) => entry.headers.map((header) => `${entry.source}:${header.key}:${header.value}`));
+if (!resourceMimeHeaders.includes("/llms.txt:Content-Type:text/plain; charset=utf-8")) throw new Error("Vercel is missing the plain-text MIME configuration for /llms.txt.");
 for (const expected of ["/resources/shopify-liquid-sections/(.*).liquid:Content-Type:text/plain; charset=utf-8", "/resources/shopify-redirect-validator/(.*).csv:Content-Type:text/csv; charset=utf-8", "/resources/shopify-redirect-validator/(.*).json:Content-Type:application/json; charset=utf-8", "/resources/shopify-liquid-sections/LICENSE-MIT.md:Content-Type:text/markdown; charset=utf-8", "/resources/shopify-redirect-validator/LICENSE-MIT.md:Content-Type:text/markdown; charset=utf-8"]) {
   if (!resourceMimeHeaders.includes(expected)) throw new Error(`Vercel download MIME configuration is missing ${expected}.`);
 }

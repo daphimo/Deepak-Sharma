@@ -1,0 +1,36 @@
+# CodeNirmata — Deepak Sharma
+
+> Portfolio and technical guides by Deepak Sharma, a fullstack developer working across ecommerce, frontend and backend engineering.
+
+Canonical website: https://www.codenirmata.com/
+
+## Expertise
+
+- Shopify and headless commerce development, including Liquid themes, storefront features, integrations, migrations and ongoing support.
+- Fullstack and frontend engineering with React, Node.js, APIs and connected web applications.
+- Ecommerce UX, content migration, URL redirects and launch validation.
+
+## Services
+
+- Shopify development: https://www.codenirmata.com/services/shopify-development
+- Shopify migration: https://www.codenirmata.com/services/shopify-migration
+- Shopify theme development: https://www.codenirmata.com/services/shopify-theme-development
+- Shopify app development: https://www.codenirmata.com/services/shopify-app-development
+- Shopify store design: https://www.codenirmata.com/services/shopify-store-design
+- Shopify payment integration: https://www.codenirmata.com/services/shopify-payment-integration
+- Shopify support: https://www.codenirmata.com/services/shopify-support
+
+## About and work
+
+- About Deepak Sharma: https://www.codenirmata.com/about
+- Project portfolio: https://www.codenirmata.com/projects
+- Contact: https://www.codenirmata.com/contact
+
+## Articles and technical resources
+
+- Blog archive: https://www.codenirmata.com/blogs
+- Shopify SEO and AI search guide: https://www.codenirmata.com/blogs/shopify-seo-apps-ai-search-guide
+- Shopify theme and mobile UX guide: https://www.codenirmata.com/blogs/shopify-themes-dawn-design-mobile-ux-guide
+- Shopify migration developer guide: https://www.codenirmata.com/blogs/shopify-migration-freelance-developer
+- Shopify Liquid section examples: https://www.codenirmata.com/resources/shopify-liquid-sections
+- Shopify redirect validator: https://www.codenirmata.com/resources/shopify-redirect-validator

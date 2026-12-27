@@ -1,26 +1,18 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import TechText from "@/components/TechText";
 import { logHomepageStartupDiagnostic, markInitialPageReady } from "@/lib/portfolio-preloader-lifecycle";
-
-const RobotHero = lazy(() => import("./RobotHero").then((module) => ({ default: module.RobotHero })));
+import { RobotHero } from "./RobotHero";
 
 type IntroTab = "why-me" | "introduction" | "beyond";
 
 export default function RobotHeroDemo() {
   const [activeTab, setActiveTab] = useState<IntroTab>("why-me");
   const [sceneReady, setSceneReady] = useState(false);
-  const [loadScene, setLoadScene] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
   const readinessSignaled = useRef(false);
   const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    markInitialPageReady();
-    const timer = window.setTimeout(() => setLoadScene(true), 80);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   const signalHeroContentReady = () => {
     if (readinessSignaled.current) return;
@@ -124,21 +116,19 @@ export default function RobotHeroDemo() {
       </Link>
 
       <div data-cursor="interactive" className="intro-robot absolute inset-x-0 top-[15%] bottom-[7%] z-10">
-        {loadScene && <Suspense fallback={<div className="absolute inset-0" aria-hidden="true" />}>
-          <RobotHero
-            showNavigation={false}
-            backgroundText=""
-            scale={1.4}
-            color="#d7d5ce"
-            pantallaColor="#c6ff3d"
-            pantallaBrillo={1.05}
-            blinkCycle={3.4}
-            metalness={0.04}
-            onSceneReady={handleSceneReady}
-            sceneReady={sceneReady}
-            showSceneFallback
-          />
-        </Suspense>}
+        <RobotHero
+          showNavigation={false}
+          backgroundText=""
+          scale={1.4}
+          color="#d7d5ce"
+          pantallaColor="#c6ff3d"
+          pantallaBrillo={1.05}
+          blinkCycle={3.4}
+          metalness={0.04}
+          onSceneReady={handleSceneReady}
+          sceneReady={sceneReady}
+          showSceneFallback
+        />
       </div>
 
       <div className="intro-content absolute z-30">
