@@ -24,17 +24,17 @@ const AppRouter = () => {
     <Suspense fallback={<PageLoader />}>
       <Routes>
         {/* Main routes */}
-        <Route path="/" element={<InitialPageReady><HomePage /></InitialPageReady>} />
+        <Route path="/" element={<HomePage />} />
         <Route path="/contact" element={<InitialPageReady><ContactPage /></InitialPageReady>} />
           <Route path="/about" element={<InitialPageReady><AboutPage /></InitialPageReady>} />
           <Route path="/services/:slug" element={<InitialPageReady><ServicePage /></InitialPageReady>} />
         <Route element={<ScopedLenisLayout />}>
           <Route path="/projects" element={<InitialPageReady><ProjectsListingPage /></InitialPageReady>} />
-          <Route path="/projects/:slug" element={<InitialPageReady><SupabaseProjectDetail /></InitialPageReady>} />
+          <Route path="/projects/:slug" element={<SupabaseProjectDetail />} />
           <Route path="/certificate" element={<InitialPageReady><CertificatesPage /></InitialPageReady>} />
-          <Route path="/blogs" element={<MainBlog />} />
-          <Route path="/all-blogs" element={<AllBlogsPage />} />
-          <Route path="/all-blogs/page/:page" element={<AllBlogsPage />} />
+          <Route path="/blogs" element={<InitialPageReady><MainBlog /></InitialPageReady>} />
+          <Route path="/all-blogs" element={<InitialPageReady><AllBlogsPage /></InitialPageReady>} />
+          <Route path="/all-blogs/page/:page" element={<InitialPageReady><AllBlogsPage /></InitialPageReady>} />
           <Route path="/blogs/:slug" element={<BlogArticlePage />} />
         </Route>
 

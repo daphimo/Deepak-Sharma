@@ -35,29 +35,36 @@ function setLink(html, rel, href) {
   const tag = `<link rel="${rel}" href="${esc(href)}" />`;
   return re.test(html) ? html.replace(re, tag) : html.replace("</head>", `  ${tag}\n  </head>`);
 }
-function metadata(template, { title, description, path, image = PROFILE_IMAGE, socialTitle = title, socialDescription = description, socialImage = image, type = "website", schema, robots = "index, follow" }) {
-  const url = new URL(path, SITE_URL).href;
-  let result = template.replace(/<title>[^<]*<\/title>/i, `<title>${esc(title)}</title>`);
-  result = setMeta(result, "name", "title", title);
-  result = setMeta(result, "name", "description", description);
-  result = setMeta(result, "name", "robots", robots);
-  result = setMeta(result, "property", "og:type", type);
-  result = setMeta(result, "property", "og:title", socialTitle || title);
-  result = setMeta(result, "property", "og:description", socialDescription || description);
+let resolveRouteSeo;
+function metadata(template, options) {
+  const { title, description, path, image = PROFILE_IMAGE, socialTitle = title, socialDescription = description, socialImage = image, type = "website", schema, robots = "index, follow", project } = options;
+  const page = resolveRouteSeo(path, { title, description, path, image, socialTitle, socialDescription, socialImage, type, robots, structuredData: schema === false ? undefined : schema }, project);
+  const url = new URL(page.path, SITE_URL).href;
+  let result = template.replace(/<title>[^<]*<\/title>/i, `<title>${esc(page.title)}</title>`);
+  result = setMeta(result, "name", "title", page.title);
+  result = setMeta(result, "name", "description", page.description);
+  result = setMeta(result, "name", "robots", page.robots || robots);
+  result = setMeta(result, "property", "og:type", page.type || type);
+  result = setMeta(result, "property", "og:title", page.socialTitle || page.title);
+  result = setMeta(result, "property", "og:description", page.socialDescription || page.description);
   result = setMeta(result, "property", "og:url", url);
-  result = setMeta(result, "property", "og:image", safeImage(socialImage) || image);
+  result = setMeta(result, "property", "og:image", safeImage(page.socialImage || page.image) || image);
   result = setMeta(result, "property", "og:image:alt", "Deepak Sharma, Fullstack Developer and Ecommerce Specialist");
-  result = setMeta(result, "name", "twitter:title", socialTitle || title);
-  result = setMeta(result, "name", "twitter:description", socialDescription || description);
+  result = setMeta(result, "name", "twitter:title", page.socialTitle || page.title);
+  result = setMeta(result, "name", "twitter:description", page.socialDescription || page.description);
   result = setMeta(result, "name", "twitter:url", url);
-  result = setMeta(result, "name", "twitter:image", safeImage(socialImage) || image);
+  result = setMeta(result, "name", "twitter:image", safeImage(page.socialImage || page.image) || image);
   result = setLink(result, "canonical", url);
   const schemaPattern = /<script\s+id="page-structured-data"\s+type="application\/ld\+json">[\s\S]*?<\/script>/i;
-  if (schema === false) result = result.replace(schemaPattern, "");
-  else if (schema) {
-    const script = `<script id="page-structured-data" type="application/ld+json">${json(schema)}</script>`;
+  const schemaValue = schema === false ? false : page.structuredData;
+  if (schemaValue === false) result = result.replace(schemaPattern, "");
+  else if (schemaValue) {
+    const script = `<script id="page-structured-data" type="application/ld+json">${json(schemaValue)}</script>`;
     result = schemaPattern.test(result) ? result.replace(schemaPattern, script) : result.replace("</head>", `  ${script}\n  </head>`);
   }
+  const routeSeoSnapshot = `<script id="prerender-route-seo" type="application/json">${json(page)}</script>`;
+  const snapshotPattern = /<script\s+id="prerender-route-seo"\s+type="application\/json">[\s\S]*?<\/script>/i;
+  result = snapshotPattern.test(result) ? result.replace(snapshotPattern, routeSeoSnapshot) : result.replace("</head>", `  ${routeSeoSnapshot}\n  </head>`);
   return result;
 }
 function withBody(template, body) {
@@ -93,14 +100,17 @@ async function selectRows(url, key, table, query) {
 const template = await readFile(join(DIST, "index.html"), "utf8");
 const { url, key } = await loadEnv();
 const projects = await selectRows(url, key, "project", "select=*&order=created_at.desc&limit=1000");
+const blogEntries = JSON.parse((await readFile(join(ROOT, "src", "data", "blogs.json"), "utf8")).replace(/^\uFEFF/, ""));
+const sharedSsr = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "silent", optimizeDeps: { noDiscovery: true, include: [] } });
+({ resolveRouteSeo } = await sharedSsr.ssrLoadModule("/src/lib/route-seo.ts"));
 const publicProjects = projects.filter((item) => slugPattern.test(item.slug || "")).map((item) => ({ id: item.id, name: item.name, slug: item.slug, image: safeImage(item.desktop_image || item.image || item.mobile_image), category: item.category || "Project" })).filter((item) => item.image);
 await writeFile(join(DIST, "project-snapshot.json"), JSON.stringify(publicProjects));
 const sitemap = new Map();
 const record = (path, lastmod) => sitemap.set(path, lastmod ? String(lastmod).slice(0, 10) : null);
 const output = async (path, html) => { const file = pageFile(path); await mkdir(dirname(file), { recursive: true }); await writeFile(file, html); };
-const homeTitle = "Deepak Sharma | Fullstack Development & Shopify Solutions";
-const homeDescription = "Fullstack web development and ecommerce solutions by Deepak Sharma, including custom web applications, Shopify storefronts and backend integrations.";
-const homeBody = `<main><section><h1>Deepak Sharma, Fullstack Developer &amp; Ecommerce Solutions Specialist</h1><p>Fullstack web development for modern digital products, from frontend interfaces and backend integrations to launch.</p><p>I build web applications and ecommerce experiences with React, Node.js, Shopify, WordPress, and headless technologies. Shopify is one of my specializations within a broader fullstack practice.</p><nav><a href="/about">About Deepak</a><a href="/projects">Explore web and ecommerce projects</a><a href="/contact">Discuss a project</a></nav><img src="/files/my_profile.png" alt="Deepak Sharma, Fullstack Developer and Ecommerce Specialist" width="320" /></section><section><h2>Fullstack solutions for modern commerce</h2><p>Custom web applications, frontend engineering, backend integrations, and ecommerce storefronts shaped around each project.</p></section></main>`;
+const homeTitle = "Freelance Shopify & Full-Stack Developer | Deepak Sharma, CodeNirmata";
+const homeDescription = "Work with Deepak Sharma at CodeNirmata on Shopify storefronts, custom web applications, React interfaces, Node.js integrations and ecommerce migrations.";
+const homeBody = `<main><section><h1>Deepak Sharma, freelance Shopify and full-stack developer at CodeNirmata</h1><h2>Freelance Shopify and full-stack development.</h2><p>I build Shopify storefronts, React applications and Node.js integrations around real business workflows.</p><p>CodeNirmata is my portfolio for full-stack web applications and ecommerce work, from custom storefront features to connected backend systems.</p><nav><a href="/about">About Deepak</a><a href="/projects">Explore the CodeNirmata portfolio</a><a href="/services/shopify-development">Shopify development services</a><a href="/contact">Discuss a project</a></nav><img src="/files/my_profile.png" alt="Deepak Sharma, freelance Shopify and full-stack developer at CodeNirmata" width="320" /></section><section><h2>Web applications and commerce storefronts</h2><p>React interfaces, Node.js integrations, Shopify themes and custom ecommerce workflows, scoped around a project’s actual requirements.</p></section></main>`;
 const baseSiteGraph = [
   { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: "Deepak Sharma — Fullstack Developer", url: `${SITE_URL}/`, description: "Fullstack web development and ecommerce solutions by Deepak Sharma, including React, Node.js, Shopify, WordPress, and headless commerce.", publisher: { "@id": `${SITE_URL}/#person` } },
   { "@type": "Person", "@id": `${SITE_URL}/#person`, name: "Deepak Sharma", url: SITE_URL, image: PROFILE_IMAGE, description: "Fullstack developer specializing in modern web development, ecommerce solutions, custom storefronts, headless commerce, frontend engineering, and backend integrations.", jobTitle: "Fullstack Developer", knowsAbout: ["Fullstack Development", "Frontend Development", "Backend Development", "React", "Node.js", "Ecommerce Development", "Shopify", "Headless Commerce", "WordPress"], sameAs: ["https://www.linkedin.com/in/deepak-sharma-97954a211", "https://github.com/daphimo"] },
@@ -135,10 +145,9 @@ const contactSchema = siteGraph({ "@type": "Service", "@id": `${SITE_URL}/contac
 await output("contact", withBody(metadata(template, { title: contactTitle, description: contactDescription, path: "/contact", schema: contactSchema }), `<main><h1>Let's find what's holding your website back.</h1><p>Share your web application or ecommerce project and what you would like to improve. Discuss fullstack development, frontend and backend integrations, Shopify, WordPress, or headless commerce.</p><p><a href="mailto:deepakrajeshsharma987654321@gmail.com">Email Deepak Sharma</a></p><p><a href="https://www.linkedin.com/in/deepak-sharma-97954a211/">Connect on LinkedIn</a></p><p><a href="/projects">Review selected projects</a></p></main>`));
 record("/contact");
 
-const serviceSsr = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "silent", optimizeDeps: { noDiscovery: true, include: [] } });
-const { services } = await serviceSsr.ssrLoadModule("/src/data/services.ts");
-const { default: ServicePage } = await serviceSsr.ssrLoadModule("/src/pages/service-page.tsx");
-const { default: AboutPage } = await serviceSsr.ssrLoadModule("/src/pages/about-page.tsx");
+const { services } = await sharedSsr.ssrLoadModule("/src/data/services.ts");
+const { default: ServicePage } = await sharedSsr.ssrLoadModule("/src/pages/service-page.tsx");
+const { default: AboutPage } = await sharedSsr.ssrLoadModule("/src/pages/about-page.tsx");
 const aboutTitle = "About Deepak Sharma | Fullstack Developer";
 const aboutDescription = "Meet Deepak Sharma, a fullstack developer working across web applications, Shopify storefronts, ecommerce migrations and backend integrations.";
 const aboutSchema = siteGraph({ "@type": "AboutPage", "@id": `${SITE_URL}/about#about`, url: `${SITE_URL}/about`, name: aboutTitle, description: aboutDescription, mainEntity: { "@id": `${SITE_URL}/#person` } });
@@ -153,25 +162,26 @@ for (const service of services) {
   await output(path.slice(1), withReactBody(metadata(template, { title: service.title, description: service.description, path, schema }), body));
   record(path);
 }
-await serviceSsr.close();
-
 for (const project of projectRows) {
   const path = `/projects/${project.slug}`;
   const name = project.name || project.slug;
   const type = [project.type, project.category, project.subcategory].filter(Boolean).join(" · ") || "Web development";
   const detail = strip(project.solutions || project.problems || project.results || "");
-  const description = truncate(project.seo_description?.trim() || `${name} is a ${type.toLowerCase()} case study by Deepak Sharma. ${detail || `Explore the project work, implementation, and visual details for ${name}.`}`);
-  const title = project.seo_title?.trim() || `${name} | ${type} Case Study by Deepak Sharma`;
+  const description = truncate(`${name} is a ${type.toLowerCase()} case study in Deepak Sharma's CodeNirmata portfolio. ${detail || "See the documented project scope and development work."}`);
+  const title = `${name} | ${type} Case Study by Deepak Sharma | CodeNirmata`;
   const image = safeImage(project.desktop_image || project.image || project.mobile_image) || PROFILE_IMAGE;
   const schema = siteGraph({ "@type": "CreativeWork", "@id": `${SITE_URL}${path}#case-study`, name, url: new URL(path, SITE_URL).href, description, image, author: { "@id": `${SITE_URL}/#person`, name: "Deepak Sharma" } }, { "@type": "BreadcrumbList", "@id": `${SITE_URL}${path}#breadcrumb`, itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE_URL}/projects` }, { "@type": "ListItem", position: 3, name, item: new URL(path, SITE_URL).href }] });
-  const body = `<main><article><p><a href="/projects">All projects</a></p><p>${esc(type)}</p><h1>${esc(name)}</h1>${paragraph(description)}<img src="${esc(image)}" alt="${esc(name)} project preview" /><h2>Project overview</h2>${paragraph(strip(project.problems) || `${name} is a portfolio case study by Deepak Sharma.`)}<h2>Implementation</h2>${paragraph(strip(project.solutions) || `The recorded project type is ${type}.`)}${project.results ? `<h2>Outcome</h2>${paragraph(strip(project.results))}` : ""}<dl><dt>Project type</dt><dd>${esc(type)}</dd>${project.tags?.length ? `<dt>Technologies and tags</dt><dd>${esc(project.tags.join(", "))}</dd>` : ""}</dl><p><a href="/projects">Explore more projects</a></p></article></main>`;
-  await output(path, withBody(metadata(template, { title, description, path, image, socialTitle: project.social_title?.trim() || title, socialDescription: project.social_description?.trim() || description, socialImage: safeImage(project.social_image) || image, type: "article", schema }), body));
+  const relatedServices = services.filter((service) => service.projectSlugs.includes(project.slug));
+  const relatedPaths = new Set(relatedServices.map((service) => `/services/${service.slug}`));
+  const relatedBlogs = Object.entries(topicDocument.articles).filter(([, entry]) => relatedPaths.has(entry.servicePath)).map(([slug]) => blogEntries.find((entry) => entry.slug === slug)).filter(Boolean).slice(0, 5);
+  const crossLinks = relatedServices.length || relatedBlogs.length ? `<section><h2>Related services and guides</h2>${relatedServices.length ? `<h3>Related services</h3><ul>${relatedServices.map((service) => `<li><a href="/services/${esc(service.slug)}">${esc(service.title.replace(" | Deepak Sharma", ""))}</a><p>${esc(service.projectNotes[project.slug] || "Related development work")}</p></li>`).join("")}</ul>` : ""}${relatedBlogs.length ? `<h3>Related guides</h3><ul>${relatedBlogs.map((blog) => `<li><a href="${esc(blog.route)}">${esc(blog.title.replace(/\.$/, ""))}</a></li>`).join("")}</ul>` : ""}</section>` : "";
+  const body = `<main><article><p><a href="/projects">All projects</a></p><p>${esc(type)}</p><h1>${esc(name)}</h1>${paragraph(description)}<img src="${esc(image)}" alt="${esc(name)} project preview" /><h2>Project overview</h2>${paragraph(strip(project.problems) || `${name} is a project in Deepak Sharma's CodeNirmata portfolio.`)}<h2>Implementation</h2>${paragraph(strip(project.solutions) || `The recorded project type is ${type}.`)}${project.results ? `<h2>Outcome</h2>${paragraph(strip(project.results))}` : ""}<dl><dt>Project type</dt><dd>${esc(type)}</dd>${project.tags?.length ? `<dt>Technologies and tags</dt><dd>${esc(project.tags.join(", "))}</dd>` : ""}</dl>${crossLinks}<p><a href="/projects">Explore more projects</a></p></article></main>`;
+  await output(path, withBody(metadata(template, { title, description, path, image, type: "article", schema, project }), body));
   record(path, project.updated_at);
 }
 
-const blogEntries = JSON.parse((await readFile(join(ROOT, "src", "data", "blogs.json"), "utf8")).replace(/^\uFEFF/, ""));
 const validBlogs = blogEntries.filter((entry) => slugPattern.test(entry.slug || ""));
-const blogSsr = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "silent", optimizeDeps: { noDiscovery: true, include: [] } });
+const blogSsr = sharedSsr;
 const { default: MainBlog } = await blogSsr.ssrLoadModule("/src/pages/main-blog.tsx");
 const { default: AllBlogsPage } = await blogSsr.ssrLoadModule("/src/pages/all-blogs.tsx");
 const referenceStylesheet = (await readdir(join(DIST, "assets"))).find((file) => /^ReferenceBlogArticle-.*\.css$/.test(file));

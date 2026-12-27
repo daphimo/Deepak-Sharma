@@ -20,13 +20,6 @@ export default function PortfolioPreloader({ onComplete }: { onComplete?: () => 
   const [phase, setPhase] = useState<PreloaderPhase>("waiting");
 
   useEffect(() => {
-    const appRoot = document.getElementById("root");
-    if (!appRoot) return;
-    appRoot.inert = true;
-    return () => { appRoot.inert = false; };
-  }, []);
-
-  useEffect(() => {
     logHomepageStartupDiagnostic("preloader mounted");
     let ready = false;
     let exitStarted = false;
@@ -122,16 +115,16 @@ export default function PortfolioPreloader({ onComplete }: { onComplete?: () => 
     <div
       aria-label="Loading portfolio"
       aria-live="polite"
-      className={`portfolio-preloader fixed inset-0 z-[10000] grid place-items-center overflow-hidden bg-[#090a08] text-[#f5f5f2] opacity-100 translate-y-0 [will-change:transform] transition-transform duration-[var(--preloader-exit-duration)] ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:duration-[var(--preloader-reduced-exit-duration)]${phase === "exiting" ? " is-exiting -translate-y-full" : ""}`}
+      className={`portfolio-preloader pointer-events-none fixed inset-0 z-[10000] grid place-items-center overflow-hidden bg-[#090a08] text-[#f5f5f2] opacity-100 translate-y-0 [will-change:transform] transition-transform duration-[var(--preloader-exit-duration)] ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:duration-[var(--preloader-reduced-exit-duration)]${phase === "exiting" ? " is-exiting -translate-y-full" : ""}`}
       role="status"
       style={timingStyles}
       onTransitionEnd={handleExitTransitionEnd}
     >
       <div className="grid w-[min(88vw,820px)] justify-items-center p-6 max-[520px]:w-[calc(100%_-_48px)]">
-        <h1 className="mb-[clamp(26px,4vh,42px)] grid justify-items-center gap-[0.08em] text-center font-['Inter_Tight',sans-serif] text-[clamp(42px,8.5vw,104px)] font-bold leading-[0.98] tracking-[-0.055em] max-[520px]:text-[clamp(42px,11vw,66px)]">
+        <p className="mb-[clamp(26px,4vh,42px)] grid justify-items-center gap-[0.08em] text-center font-['Inter_Tight',sans-serif] text-[clamp(42px,8.5vw,104px)] font-bold leading-[0.98] tracking-[-0.055em] max-[520px]:text-[clamp(42px,11vw,66px)]">
           <span className="block">Fantastic</span>
           <span className="block text-[#c6ff3d] text-[0.54em] leading-[1.15] tracking-[-0.025em]">Fullstack Developer</span>
-        </h1>
+        </p>
         <div className="relative h-[2px] w-[min(100%,310px)] overflow-hidden bg-[rgb(255_255_255_/_18%)]" aria-hidden="true">
           <span className="absolute inset-y-0 left-0 w-[34%] bg-[#c6ff3d] animate-[portfolio-preloader-progress_1.6s_cubic-bezier(0.65,0,0.35,1)_infinite] motion-reduce:animate-none motion-reduce:translate-x-[195%]" />
         </div>

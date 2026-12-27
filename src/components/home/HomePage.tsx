@@ -5,8 +5,8 @@ const shellClassName = "portfolio-shell min-h-dvh min-w-[320px] overflow-x-hidde
 
 export default function HomePage() {
   usePageSeo({
-    title: "Deepak Sharma | Fullstack Development & Shopify Solutions",
-    description: "Fullstack web development and ecommerce solutions by Deepak Sharma, including custom web applications, Shopify storefronts and backend integrations.",
+    title: "Freelance Shopify & Full-Stack Developer | Deepak Sharma, CodeNirmata",
+    description: "Work with Deepak Sharma at CodeNirmata on Shopify storefronts, custom web applications, React interfaces, Node.js integrations and ecommerce migrations.",
     path: "/",
     structuredData: siteStructuredData({ "@type": "WebPage", "@id": `${SITE_URL}/#home`, url: `${SITE_URL}/`, name: "Deepak Sharma | Fullstack Development & Shopify Solutions", description: "Fullstack web development and ecommerce solutions from frontend experiences to backend integrations." }),
   });

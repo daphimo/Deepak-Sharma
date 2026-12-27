@@ -11,7 +11,7 @@ const navigation = [
   { to: "/", label: "Intro", Icon: House, slide: 0, isActive: (path: string) => path === "/" },
   { to: "/projects", label: "Work", Icon: BriefcaseBusiness, isActive: (path: string) => path === "/projects" || path.startsWith("/projects/") },
   { to: "/certificate", label: "Credentials", Icon: CertificatePaginationIcon, isActive: (path: string) => path === "/certificate" },
-  { to: "/services/shopify-migration", label: "Services", Icon: Wrench, isActive: (path: string) => path.startsWith("/services") },
+  { to: "/services/shopify-development", label: "Services", Icon: Wrench, isActive: (path: string) => path.startsWith("/services") },
   { to: "/blogs", label: "Journal", Icon: BookOpenText, isActive: (path: string) => path === "/blogs" || path.startsWith("/blogs/") || path.startsWith("/all-blogs") },
   { to: "/contact", label: "Connect", Icon: Mail, isActive: (path: string) => path === "/contact" },
 ];

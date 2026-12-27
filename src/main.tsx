@@ -11,6 +11,7 @@ import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import PortfolioPreloader from "./components/PortfolioPreloader";
 import PublicHeader from "./components/PublicHeader";
 import { getAdminTheme } from "./lib/admin-theme";
+import { subscribeToInitialPageReady } from "./lib/portfolio-preloader-lifecycle";
 
 // The registration reports a waiting worker below. Activation uses an explicit
 // message understood by this worker so older clients cannot trigger a reload loop.
@@ -167,6 +168,20 @@ const Root = () => {
 };
 
 export { Root };
+
+const initialPrerenderedContent = document.querySelector<HTMLElement>("#root > [data-prerender-snapshot]");
+if (initialPrerenderedContent) {
+  const preservedHost = document.createElement("div");
+  preservedHost.id = "prerender-content-preserved";
+  preservedHost.style.cssText = "position:fixed;inset:0;z-index:10;overflow:auto;background:#0b0c0b";
+  preservedHost.append(initialPrerenderedContent);
+  document.body.append(preservedHost);
+  let unsubscribe: () => void = () => {};
+  unsubscribe = subscribeToInitialPageReady(() => {
+    requestAnimationFrame(() => preservedHost.remove());
+    unsubscribe();
+  });
+}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

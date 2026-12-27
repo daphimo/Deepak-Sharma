@@ -1,18 +1,26 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import TechText from "@/components/TechText";
-import { RobotHero } from "./RobotHero";
 import { logHomepageStartupDiagnostic, markInitialPageReady } from "@/lib/portfolio-preloader-lifecycle";
+
+const RobotHero = lazy(() => import("./RobotHero").then((module) => ({ default: module.RobotHero })));
 
 type IntroTab = "why-me" | "introduction" | "beyond";
 
 export default function RobotHeroDemo() {
   const [activeTab, setActiveTab] = useState<IntroTab>("why-me");
   const [sceneReady, setSceneReady] = useState(false);
+  const [loadScene, setLoadScene] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
   const readinessSignaled = useRef(false);
   const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    markInitialPageReady();
+    const timer = window.setTimeout(() => setLoadScene(true), 80);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const signalHeroContentReady = () => {
     if (readinessSignaled.current) return;
@@ -116,34 +124,36 @@ export default function RobotHeroDemo() {
       </Link>
 
       <div data-cursor="interactive" className="intro-robot absolute inset-x-0 top-[15%] bottom-[7%] z-10">
-        <RobotHero
-          showNavigation={false}
-          backgroundText=""
-          scale={1.4}
-          color="#d7d5ce"
-          pantallaColor="#c6ff3d"
-          pantallaBrillo={1.05}
-          blinkCycle={3.4}
-          metalness={0.04}
-          onSceneReady={handleSceneReady}
-          sceneReady={sceneReady}
-          showSceneFallback
-        />
+        {loadScene && <Suspense fallback={<div className="absolute inset-0" aria-hidden="true" />}>
+          <RobotHero
+            showNavigation={false}
+            backgroundText=""
+            scale={1.4}
+            color="#d7d5ce"
+            pantallaColor="#c6ff3d"
+            pantallaBrillo={1.05}
+            blinkCycle={3.4}
+            metalness={0.04}
+            onSceneReady={handleSceneReady}
+            sceneReady={sceneReady}
+            showSceneFallback
+          />
+        </Suspense>}
       </div>
 
       <div className="intro-content absolute z-30">
-        <h1 className="sr-only">Deepak Sharma, Fullstack Developer &amp; Ecommerce Solutions Specialist</h1>
+        <h1 className="sr-only">Deepak Sharma, freelance Shopify and full-stack developer at CodeNirmata</h1>
         <div id="intro-panel" className="intro-panel-window" role="tabpanel" aria-labelledby={`intro-tab-${activeTab}`} tabIndex={0}>
           <div className={`intro-panel-track is-${activeTab} ${reducedMotion ? "motion-reduced" : ""}`}>
             <div className={`intro-content-inner intro-panel-slide ${activeTab === "why-me" ? "is-active" : ""}`} aria-hidden={activeTab !== "why-me"}>
               <div className="intro-why-me-layout">
-                <h2 className="intro-why-me-heading">Fullstack solutions for modern commerce.</h2>
+                <h2 className="intro-why-me-heading">Freelance Shopify and full-stack development.</h2>
                 {/* <ul className="intro-why-me-points" aria-label="How I help brands">
                   <li><strong>Fast</strong><span>Performance-first</span></li>
                   <li><strong>Smart</strong><span>Conversion-focused</span></li>
                   <li><strong>Custom</strong><span>Built for growth</span></li>
                 </ul> */}
-                <p className="intro-why-me-support">I build complete digital experiences, from frontend interfaces and backend systems to ecommerce platforms and headless storefronts.</p>
+                <p className="intro-why-me-support">I&apos;m Deepak Sharma at CodeNirmata. I build Shopify storefronts, React applications and Node.js integrations around real business workflows.</p>
                 <div className="flex flex-wrap items-center gap-4">
                   <Link to="/projects" className="intro-why-me-link">View projects</Link>
                   <Link to="/contact" className="text-xs font-medium text-white/75 transition-colors hover:text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">Get a free audit</Link>

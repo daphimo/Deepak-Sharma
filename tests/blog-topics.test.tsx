@@ -34,6 +34,8 @@ describe("article topic taxonomy", () => {
       for (const topic of entry.topics) expect(html).toContain(topic);
       for (const relatedSlug of entry.relatedArticleSlugs) expect(html).toContain(`/blogs/${relatedSlug}`);
       expect(html).toContain(entry.servicePath);
+      const service = services.find((candidate) => `/services/${candidate.slug}` === entry.servicePath);
+      for (const projectSlug of service?.projectSlugs ?? []) expect(html).toContain(`/projects/${projectSlug}`);
     }
   });
 });

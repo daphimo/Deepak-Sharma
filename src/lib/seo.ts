@@ -1,136 +1,82 @@
 import { useEffect } from "react";
+import { resolveRouteSeo, type RouteSeo, type SeoProject } from "./route-seo";
 
-export const SITE_URL = "https://www.codenirmata.com";
-export const PROFILE_IMAGE_URL = `${SITE_URL}/files/my_profile.png`;
-export const PERSON_SCHEMA = {
-  "@type": "Person",
-  "@id": `${SITE_URL}/#person`,
-  name: "Deepak Sharma",
-  url: SITE_URL,
-  image: PROFILE_IMAGE_URL,
-  description: "Fullstack developer specializing in modern web development, ecommerce solutions, custom storefronts, headless commerce, frontend engineering, and backend integrations.",
-  jobTitle: "Fullstack Developer",
-  knowsAbout: ["Fullstack Development", "Frontend Development", "Backend Development", "React", "Node.js", "Ecommerce Development", "Shopify", "Headless Commerce", "WordPress"],
-  sameAs: ["https://www.linkedin.com/in/deepak-sharma-97954a211", "https://github.com/daphimo"],
-};
-export const WEBSITE_SCHEMA = {
-  "@type": "WebSite",
-  "@id": `${SITE_URL}/#website`,
-  name: "Deepak Sharma — Fullstack Developer",
-  url: `${SITE_URL}/`,
-  description: "Fullstack web development and ecommerce solutions by Deepak Sharma, including React, Node.js, Shopify, WordPress, and headless commerce.",
-  publisher: { "@id": `${SITE_URL}/#person` },
-};
-export function siteStructuredData(...entities: Record<string, unknown>[]) {
-  return { "@context": "https://schema.org", "@graph": [WEBSITE_SCHEMA, PERSON_SCHEMA, ...entities] };
+export { SITE_URL, PROFILE_IMAGE_URL, PERSON_SCHEMA, ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, siteStructuredData } from "./seo-data";
+
+type PageSeo = RouteSeo & { project?: SeoProject };
+
+function readPrerenderRouteSeo(path: string): Partial<RouteSeo> | undefined {
+  if (typeof document === "undefined") return undefined;
+  const node = document.getElementById("prerender-route-seo");
+  if (!node?.textContent) return undefined;
+  try {
+    const snapshot = JSON.parse(node.textContent) as RouteSeo;
+    const current = new URL(path, "https://www.codenirmata.com");
+    const initial = new URL(snapshot.path, "https://www.codenirmata.com");
+    return current.pathname === initial.pathname ? snapshot : undefined;
+  } catch { return undefined; }
 }
-
-type PageSeo = {
-  title: string;
-  description: string;
-  path: string;
-  image?: string;
-  socialTitle?: string | null;
-  socialDescription?: string | null;
-  socialImage?: string | null;
-  type?: "website" | "article";
-  robots?: string;
-  structuredData?: Record<string, unknown>;
-};
 
 function ensureMeta(attribute: "name" | "property", key: string) {
   const selector = `meta[${attribute}="${key}"]`;
   let element = document.head.querySelector<HTMLMetaElement>(selector);
-  const created = !element;
   if (!element) {
     element = document.createElement("meta");
     element.setAttribute(attribute, key);
     document.head.appendChild(element);
   }
-  return { element, created };
+  return element;
 }
 
-/** Keeps metadata correct during client-side route changes in the Vite SPA. */
-export function usePageSeo({
-  title,
-  description,
-  path,
-  image = PROFILE_IMAGE_URL,
-  socialTitle,
-  socialDescription,
-  socialImage,
-  type = "website",
-  robots = "index,follow",
-  structuredData,
-}: PageSeo) {
+/** Applies the same route resolver used by the prerender script without replacing valid snapshot metadata on hydration. */
+export function usePageSeo(input: PageSeo) {
+  const prerendered = readPrerenderRouteSeo(input.path);
+  const fallback = prerendered && !input.project && new URL(input.path, "https://www.codenirmata.com").pathname.startsWith("/projects/")
+    ? { ...input, ...prerendered, path: input.path }
+    : { ...prerendered, ...input };
+  const resolved = resolveRouteSeo(input.path, fallback, input.project);
+  const resolvedJson = JSON.stringify(resolved);
+
   useEffect(() => {
-    const previousTitle = document.title;
-    const previousValues = new Map<Element, { created: boolean; value: string | null }>();
+    const page = JSON.parse(resolvedJson) as RouteSeo;
+    const canonicalUrl = new URL(page.path, "https://www.codenirmata.com").href;
+    document.title = page.title;
+    const canonicalLinks = [...document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')];
+    const canonical = canonicalLinks[0] ?? document.head.appendChild(Object.assign(document.createElement("link"), { rel: "canonical" }));
+    canonical.href = canonicalUrl;
+    canonicalLinks.slice(1).forEach((link) => link.remove());
 
-    const update = (element: Element, created: boolean, value: string) => {
-      if (!previousValues.has(element)) {
-        previousValues.set(element, {
-          created,
-          value: created ? null : element.getAttribute("content") ?? element.getAttribute("href"),
-        });
-      }
-      element.setAttribute(element.tagName === "LINK" ? "href" : "content", value);
-    };
-
-    document.title = title;
-    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-      ?? document.head.appendChild(Object.assign(document.createElement("link"), { rel: "canonical" }));
-    update(canonical, canonical.getAttribute("href") === null, new URL(path, SITE_URL).href);
-
-    const socialImageUrl = new URL(socialImage || image, SITE_URL).href;
-    const shareTitle = socialTitle?.trim() || title;
-    const shareDescription = socialDescription?.trim() || description;
+    const shareTitle = page.socialTitle?.trim() || page.title;
+    const shareDescription = page.socialDescription?.trim() || page.description;
+    const socialImage = new URL(page.socialImage || page.image || "/files/my_profile.png", "https://www.codenirmata.com").href;
     const entries: Array<["name" | "property", string, string]> = [
-      ["name", "description", description],
-      ["name", "robots", robots],
-      ["property", "og:type", type],
+      ["name", "title", page.title],
+      ["name", "description", page.description],
+      ["name", "robots", page.robots || "index,follow"],
+      ["property", "og:type", page.type || "website"],
       ["property", "og:title", shareTitle],
       ["property", "og:description", shareDescription],
-      ["property", "og:url", new URL(path, SITE_URL).href],
-      ["property", "og:image", socialImageUrl],
-      ["property", "og:image:alt", "Deepak Sharma, Fullstack Developer and Ecommerce Specialist"],
+      ["property", "og:url", canonicalUrl],
+      ["property", "og:image", socialImage],
+      ["property", "og:image:alt", "Deepak Sharma, Freelance Shopify and Full-Stack Developer"],
       ["name", "twitter:card", "summary_large_image"],
       ["name", "twitter:title", shareTitle],
       ["name", "twitter:description", shareDescription],
-      ["name", "twitter:url", new URL(path, SITE_URL).href],
-      ["name", "twitter:image", socialImageUrl],
+      ["name", "twitter:url", canonicalUrl],
+      ["name", "twitter:image", socialImage],
     ];
-
-    for (const [attribute, key, value] of entries) {
-      const { element, created } = ensureMeta(attribute, key);
-      update(element, created, value);
-    }
+    for (const [attribute, key, value] of entries) ensureMeta(attribute, key).content = value;
 
     const schemaId = "page-structured-data";
-    const oldSchema = document.getElementById(schemaId);
-    const oldSchemaText = oldSchema?.textContent ?? null;
-    let schema = oldSchema;
-    if (structuredData) {
+    let schema = document.getElementById(schemaId) as HTMLScriptElement | null;
+    if (page.structuredData) {
       if (!schema) {
-        const script = document.createElement("script");
-        script.id = schemaId;
-        script.type = "application/ld+json";
-        schema = script;
-        document.head.appendChild(script);
+        schema = document.createElement("script");
+        schema.id = schemaId;
+        schema.type = "application/ld+json";
+        document.head.appendChild(schema);
       }
-      schema.textContent = JSON.stringify(structuredData);
-    }
-
-    return () => {
-      document.title = previousTitle;
-      for (const [element, previous] of previousValues) {
-        if (previous.created) element.remove();
-        else element.setAttribute(element.tagName === "LINK" ? "href" : "content", previous.value ?? "");
-      }
-      if (structuredData) {
-        if (oldSchema) oldSchema.textContent = oldSchemaText ?? "";
-        else schema?.remove();
-      }
-    };
-  }, [description, image, path, robots, socialDescription, socialImage, socialTitle, structuredData, title, type]);
+      schema.textContent = JSON.stringify(page.structuredData);
+    } else schema?.remove();
+  }, [resolvedJson]);
 }

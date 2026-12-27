@@ -5,6 +5,11 @@ export type ServicePage = {
   intro: string;
   fit: string;
   approach: string[];
+  deliverables: string[];
+  technicalFocus: string[];
+  projectSlugs: string[];
+  projectNotes: Record<string, string>;
+  faqs: Array<{ question: string; answer: string }>;
 };
 
 export const services: readonly ServicePage[] = [
@@ -15,6 +20,15 @@ export const services: readonly ServicePage[] = [
     intro: "A reliable store connects customer experience with operational workflows. I work from the merchant's actual requirements and Shopify's supported capabilities to plan improvements that can be maintained after launch.",
     fit: "For merchants who need a focused development partner for store setup, technical improvements, app selection and implementation, or a combination of related Shopify work.",
     approach: ["Review the current storefront, catalog, integrations and customer journey.", "Choose an implementation path that fits supported Shopify features and the store's operating model.", "Test important page templates, integrations and launch changes against an agreed checklist."],
+    deliverables: ["Scoped storefront and integration backlog", "Theme or app implementation plan", "Test notes for agreed customer journeys", "Handover notes for ongoing store maintenance"],
+    technicalFocus: ["Shopify Liquid and Online Store 2.0", "Storefront and Admin APIs where appropriate", "Theme app extensions and supported checkout capabilities", "React, Node.js and third-party API integrations"],
+    projectSlugs: ["3-monkeys-publishing", "majesty-fragrance", "american-tile-depot"],
+    projectNotes: { "3-monkeys-publishing": "Product-specific Shopify layouts and metafields", "majesty-fragrance": "Custom product-building workflow and storefront redesign", "american-tile-depot": "Custom product filtering and storefront redesign" },
+    faqs: [
+      { question: "Can you work inside an existing Shopify store?", answer: "Yes. I start by reviewing the theme, apps, integrations and the changes you need, then agree on a scoped implementation and release plan." },
+      { question: "Do you build custom Shopify apps for every workflow?", answer: "Only when a supported API or extension can meet the requirement and a custom app is a better fit than an existing app or theme change." },
+      { question: "What do you need before estimating the work?", answer: "A store URL or staging access, the workflow or page that needs attention, relevant integrations and any known platform or plan constraints." },
+    ],
   },
   {
     slug: "shopify-migration",
@@ -23,6 +37,15 @@ export const services: readonly ServicePage[] = [
     intro: "A store migration is a coordinated change to data, customer journeys and operations. I map the source platform and destination before moving records or rebuilding the storefront.",
     fit: "For teams moving from another commerce platform or consolidating Shopify stores, with clear decisions about what transfers, what gets rebuilt and what stays behind.",
     approach: ["Inventory products, customers, content, integrations and important URLs.", "Map source fields and platform features to Shopify, documenting limits and replacements.", "Validate a representative data sample, test redirects and rehearse the launch and rollback plan."],
+    deliverables: ["Source-to-Shopify data mapping", "Content and URL migration checklist", "Sample import and reconciliation notes", "Cutover, redirect and rollback plan"],
+    technicalFocus: ["Catalog and customer data mapping", "CSV and API-based transfer options", "Shopify metafields and product structure", "Redirect validation and launch checks"],
+    projectSlugs: ["bastion-core"],
+    projectNotes: { "bastion-core": "WordPress-to-React platform migration; not a Shopify migration" },
+    faqs: [
+      { question: "Can every record and feature be moved to Shopify?", answer: "No. Transfer depends on the source platform, data quality, Shopify capabilities and third-party app access. We document what can move, what needs rebuilding and any exclusions before work begins." },
+      { question: "Will the existing URLs and search visibility be preserved?", answer: "Important URLs can be mapped and redirects tested, but a migration cannot guarantee unchanged rankings. Search engines may need time to process the new site." },
+      { question: "How do you reduce launch risk?", answer: "Use a representative test import, reconcile key records, verify the redirect map and rehearse the cutover and rollback steps before launch." },
+    ],
   },
   {
     slug: "shopify-theme-development",
@@ -31,6 +54,15 @@ export const services: readonly ServicePage[] = [
     intro: "A custom theme should express the brand while giving the merchant a clear way to maintain pages. I build around real catalog and content needs, then test responsive behavior and editor controls.",
     fit: "For merchants who need a custom storefront, a theme redesign, Online Store 2.0 migration or help improving an existing theme.",
     approach: ["Define page templates, content fields and reusable section boundaries.", "Implement Liquid, responsive layouts and supported app blocks with accessibility in mind.", "Review the theme in staging across key products, collections, breakpoints and editor states."],
+    deliverables: ["Reusable page and section layouts", "Theme editor settings and content guidance", "Responsive and keyboard interaction review", "Staging checks for selected product and collection templates"],
+    technicalFocus: ["Liquid, JSON templates and section schemas", "Theme app blocks and dynamic sources", "Accessible HTML, CSS and JavaScript", "Performance checks for theme assets and third-party scripts"],
+    projectSlugs: ["3-monkeys-publishing", "house-of-brims", "genone-luthier-services", "handme"],
+    projectNotes: { "3-monkeys-publishing": "Product-specific Shopify layouts and metafields", "house-of-brims": "Variant-driven galleries and Liquid theme changes", "genone-luthier-services": "Custom Shopify variant selector", handme: "Shopify theme and responsive storefront improvements" },
+    faqs: [
+      { question: "Can you customize an existing theme instead of replacing it?", answer: "Yes. After reviewing the theme structure and customizations, I can scope targeted changes or a larger redesign." },
+      { question: "Will the merchant still be able to edit the pages?", answer: "The implementation can use reusable sections and editor settings where Shopify supports them. The final editing experience is reviewed as part of the agreed scope." },
+      { question: "Do you test mobile layouts?", answer: "Responsive behavior and key interactions are included in the review plan, with the target templates and breakpoints agreed for the project." },
+    ],
   },
   {
     slug: "shopify-payment-integration",
@@ -39,6 +71,15 @@ export const services: readonly ServicePage[] = [
     intro: "Payment work starts with eligibility. Provider availability, country, plan and checkout requirements determine which supported setup is appropriate; a theme change cannot create an arbitrary payment processor.",
     fit: "For merchants reviewing payment methods, supported provider setup, manual payment workflows or eligible checkout payment customizations.",
     approach: ["Confirm the merchant's market, Shopify plan and supported provider options.", "Configure the supported payment experience and document operational dependencies.", "Test authorization, failure, refund and reconciliation scenarios before release."],
+    deliverables: ["Provider and feature eligibility review", "Configuration notes for supported payment methods", "Test cases for successful and failed payment paths", "Operational notes for refunds and reconciliation"],
+    technicalFocus: ["Provider availability by market and plan", "Shopify checkout extensibility where eligible", "Manual payment settings and order workflows", "Transaction, refund and failure-state testing"],
+    projectSlugs: ["bastion-core"],
+    projectNotes: { "bastion-core": "Payment gateway integration in a custom React platform; not Shopify checkout" },
+    faqs: [
+      { question: "Can a custom theme add any payment gateway to Shopify checkout?", answer: "No. Available providers and checkout customization depend on Shopify’s supported options, merchant market and plan. Eligibility is checked before implementation." },
+      { question: "Can you help test a payment setup?", answer: "The scoped test plan can cover successful authorization, rejected payments, refunds and the merchant’s reconciliation workflow using the provider’s supported test tools." },
+      { question: "Do you handle payment-provider approval?", answer: "Provider onboarding and approval remain subject to the provider’s own review. I can document technical requirements and help configure an eligible integration." },
+    ],
   },
   {
     slug: "shopify-app-development",
@@ -47,6 +88,15 @@ export const services: readonly ServicePage[] = [
     intro: "When existing apps do not fit a workflow, a focused integration can connect Shopify to the systems and operations a merchant already relies on.",
     fit: "For businesses that need order automation, inventory synchronization, ERP or CRM integration, or a custom admin workflow.",
     approach: ["Specify the workflow, data ownership, user roles and app distribution model.", "Choose supported Shopify APIs and implement secure, observable processing.", "Test permissions, retries, rate limits and API version updates before handover."],
+    deliverables: ["Workflow and data ownership outline", "API and permission plan", "Implementation and failure-path notes", "Deployment and maintenance handover"],
+    technicalFocus: ["Shopify Admin API and GraphQL", "Webhooks, retries and rate limits", "App authentication and least-privilege access", "Node.js services and operational monitoring"],
+    projectSlugs: ["bastion-core"],
+    projectNotes: { "bastion-core": "Custom React application and backend workflows; not a Shopify App Store app" },
+    faqs: [
+      { question: "When is a custom app the right choice?", answer: "A custom app can fit a workflow that existing apps and theme capabilities do not support. We first check platform APIs, permissions, maintenance needs and distribution requirements." },
+      { question: "Do custom apps need ongoing maintenance?", answer: "Yes. Shopify API versions, permissions and connected systems can change, so the handover should include an owner and a plan for updates and monitoring." },
+      { question: "Can you connect Shopify to an ERP or CRM?", answer: "Integration scope depends on the systems’ APIs, data ownership, synchronization direction and failure handling. Those details are assessed before choosing an architecture." },
+    ],
   },
   {
     slug: "shopify-store-design",
@@ -55,6 +105,15 @@ export const services: readonly ServicePage[] = [
     intro: "Store design connects brand expression with product discovery and purchase. The design should help customers understand the offer and move through the store on any screen.",
     fit: "For new stores and redesigns that need clearer information architecture, product merchandising and mobile shopping flows.",
     approach: ["Review the catalog, customer questions and existing navigation.", "Plan page structure, product information and reusable visual patterns.", "Check responsive layouts, accessible interactions and the path to checkout."],
+    deliverables: ["Navigation and information-architecture recommendations", "Product and collection page content structure", "Responsive storefront design direction", "Review notes for key browsing and checkout journeys"],
+    technicalFocus: ["Product discovery and collection organization", "Product information hierarchy", "Responsive layout and interaction patterns", "Accessible navigation and storefront components"],
+    projectSlugs: ["3-monkeys-publishing", "eywa-beauty", "amara-beauty-care", "bellanomi"],
+    projectNotes: { "3-monkeys-publishing": "Editorial product pages and content controls", "eywa-beauty": "Product storytelling and custom page structures", "amara-beauty-care": "Storefront layout and navigation redesign", bellanomi: "Storefront layout and product discovery improvements" },
+    faqs: [
+      { question: "Can store design include implementation?", answer: "Yes. The scope can cover design direction and theme implementation, or focus on a review and prioritized recommendations." },
+      { question: "Do you redesign product pages?", answer: "Product pages can be included where catalog structure, product information and customer questions support a clearer layout." },
+      { question: "Can you promise a conversion increase?", answer: "No. Design work can improve clarity and usability, but commercial outcomes depend on traffic, products, pricing and other factors." },
+    ],
   },
   {
     slug: "shopify-support",
@@ -63,6 +122,15 @@ export const services: readonly ServicePage[] = [
     intro: "Ongoing support gives a live store a clear way to address issues and make changes without losing track of code, staging or release checks.",
     fit: "For merchants who need a developer for recurring theme fixes, app maintenance, performance investigation or a prioritized improvement backlog.",
     approach: ["Review the storefront, current issues, access boundaries and release workflow.", "Prioritize maintenance and improvements against customer and operational impact.", "Use staging and focused regression checks before deploying agreed changes."],
+    deliverables: ["Prioritized maintenance and improvement list", "Scoped fixes with a change summary", "Staging and regression-check notes", "Handover notes for access and future maintenance"],
+    technicalFocus: ["Liquid and theme debugging", "App and integration troubleshooting", "Version control and staging workflows", "Regression checks for affected templates and journeys"],
+    projectSlugs: ["house-of-brims", "genone-luthier-services", "handme"],
+    projectNotes: { "house-of-brims": "Theme and product gallery improvements", "genone-luthier-services": "Custom variant selector implementation", handme: "Theme, mobile layout and storefront improvements" },
+    faqs: [
+      { question: "Can support be arranged around a backlog?", answer: "Yes. Work can be prioritized from an agreed list of maintenance items and improvements, with scope and availability set before each task." },
+      { question: "Do you make changes directly on a live theme?", answer: "The release approach is agreed per store. Where available, staging themes and focused checks help review changes before publishing." },
+      { question: "Can you support a store built by another developer?", answer: "Yes, after reviewing the theme, integrations, available documentation and access. That review helps identify dependencies before changes begin." },
+    ],
   },
 ];
 

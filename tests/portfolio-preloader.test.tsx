@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen } from "@testing-library/react";
+﻿import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import PortfolioPreloader, { InitialPageReady } from "../src/components/PortfolioPreloader";
 import { PRELOADER_CONFIG } from "../src/config/preloader.config";
@@ -27,14 +27,14 @@ describe("portfolio preloader", () => {
     render(<PortfolioPreloader />);
 
     expect(screen.getByRole("status", { name: "Loading portfolio" })).toBeTruthy();
-    expect(document.getElementById("root")?.inert).toBe(true);
+    expect(document.getElementById("root")?.inert ?? false).toBe(false);
 
     act(() => vi.advanceTimersByTime(PRELOADER_CONFIG.maximumReadinessWaitDuration));
     expect(document.querySelector(".portfolio-preloader")?.classList.contains("is-exiting")).toBe(true);
 
     finishExitTransition();
     expect(screen.queryByRole("status", { name: "Loading portfolio" })).toBeNull();
-    expect(document.getElementById("root")?.inert).toBe(false);
+    expect(document.getElementById("root")?.inert ?? false).toBe(false);
     expect(document.documentElement.style.overflow).toBe("");
     expect(document.body.style.overflow).toBe("");
   });
@@ -53,7 +53,7 @@ describe("portfolio preloader", () => {
 
     finishExitTransition();
     expect(screen.queryByRole("status", { name: "Loading portfolio" })).toBeNull();
-    expect(document.getElementById("root")?.inert).toBe(false);
+    expect(document.getElementById("root")?.inert ?? false).toBe(false);
   });
 
   it("removes the preloader if the exit transition event never fires", () => {
@@ -66,7 +66,7 @@ describe("portfolio preloader", () => {
     act(() => vi.advanceTimersByTime(PRELOADER_CONFIG.exitDuration + 100));
 
     expect(screen.queryByRole("status", { name: "Loading portfolio" })).toBeNull();
-    expect(document.getElementById("root")?.inert).toBe(false);
+    expect(document.getElementById("root")?.inert ?? false).toBe(false);
   });
 
   it("uses the reduced-motion exit duration for the safety fallback", () => {
@@ -79,6 +79,6 @@ describe("portfolio preloader", () => {
     act(() => vi.advanceTimersByTime(PRELOADER_CONFIG.reducedMotionExitDuration + 100));
 
     expect(screen.queryByRole("status", { name: "Loading portfolio" })).toBeNull();
-    expect(document.getElementById("root")?.inert).toBe(false);
+    expect(document.getElementById("root")?.inert ?? false).toBe(false);
   });
 });

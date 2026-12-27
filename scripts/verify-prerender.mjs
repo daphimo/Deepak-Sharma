@@ -13,6 +13,7 @@ const sitemapText = await readFile(join(dist, "sitemap.xml"), "utf8");
 const sitemap = new JSDOM(sitemapText, { contentType: "text/xml" }).window.document;
 const urls = [...sitemap.querySelectorAll("url > loc")].map((node) => node.textContent);
 const urlSet = new Set(urls);
+const routePaths = new Set(urls.map((url) => new URL(url).pathname));
 if (urls.length !== urlSet.size) throw new Error("Sitemap contains duplicate URLs.");
 if (urls.some((url) => !url.startsWith(`${site}/`) && url !== `${site}/`)) throw new Error("Sitemap contains a noncanonical origin.");
 const rewriteSources = new Set((vercel.rewrites ?? []).map((rewrite) => rewrite.source));
@@ -21,6 +22,36 @@ for (const source of ["/blogs", "/blogs/:slug", "/all-blogs", "/all-blogs/page/:
 }
 if (!(vercel.redirects ?? []).some((redirect) => redirect.source === "/all-blogs" && redirect.destination.startsWith("/all-blogs/page/2"))) throw new Error("The old page-two archive URL must redirect to its stable page route.");
 if (!urlSet.has(`${site}/all-blogs/page/2`) || urlSet.has(`${site}/all-blogs?page=2`)) throw new Error("The sitemap must use the stable page-two archive URL.");
+
+for (const url of urls) {
+  const parsedUrl = new URL(url);
+  const pathParts = parsedUrl.pathname.split("/").filter(Boolean);
+  const file = join(dist, ...pathParts, "index.html");
+  const bytes = await readFile(file);
+  const document = new JSDOM(bytes.toString("utf8")).window.document;
+  const snapshotNode = document.getElementById("prerender-route-seo");
+  const snapshot = snapshotNode?.textContent ? JSON.parse(snapshotNode.textContent) : null;
+  const canonicalLinks = [...document.querySelectorAll('link[rel="canonical"]')];
+  const description = document.querySelector('meta[name="description"]')?.content;
+  const schemaNode = document.getElementById("page-structured-data");
+  if (!snapshot || snapshot.path !== `${parsedUrl.pathname}${parsedUrl.search}` && snapshot.path !== parsedUrl.pathname) throw new Error(`Route SEO snapshot is missing or mismatched for ${url}.`);
+  if (!document.title || document.title !== snapshot.title || !description || description !== snapshot.description) throw new Error(`Prerender title or description mismatches the shared resolver for ${url}.`);
+  if (canonicalLinks.length !== 1 || canonicalLinks[0].href !== url) throw new Error(`Prerender canonical is missing, duplicated or mismatched for ${url}.`);
+  for (const [key, value] of [["og:title", snapshot.socialTitle || snapshot.title], ["og:description", snapshot.socialDescription || snapshot.description], ["og:url", url], ["og:image", snapshot.socialImage || snapshot.image]]) {
+    if (document.querySelector(`meta[property="${key}"]`)?.content !== value) throw new Error(`Open Graph ${key} mismatches the shared resolver for ${url}.`);
+  }
+  if (!schemaNode) throw new Error(`Structured data is missing from ${url}.`);
+  let graph;
+  try { graph = JSON.parse(schemaNode.textContent || "{}"); } catch { throw new Error(`Structured data is invalid JSON on ${url}.`); }
+  if (JSON.stringify(graph) !== JSON.stringify(snapshot.structuredData)) throw new Error(`Structured data mismatches the shared resolver for ${url}.`);
+  for (const anchor of document.querySelectorAll("a[href]")) {
+    const href = anchor.getAttribute("href");
+    if (!href || href.startsWith("#") || /^(mailto:|tel:|javascript:)/i.test(href)) continue;
+    const target = new URL(href, site);
+    if (target.origin !== site || /\.(?:png|jpe?g|webp|svg|ico|pdf|css|js|woff2?)$/i.test(target.pathname) || target.pathname.startsWith("/_vercel/")) continue;
+    if (!routePaths.has(target.pathname)) throw new Error(`Broken internal link ${href} found on ${url}.`);
+  }
+}
 
 for (const blog of blogs) {
   const file = join(dist, "blogs", blog.slug, "index.html");
@@ -38,9 +69,44 @@ for (const blog of blogs) {
   if (topicHeading?.textContent?.trim() !== "Topics covered in this article") throw new Error(`Visible topic section is missing for ${blog.slug}.`);
   if ((list?.querySelectorAll("li").length ?? 0) !== entry.topics.length) throw new Error(`Topic list did not render all candidates for ${blog.slug}.`);
   if (!document.querySelector('nav[aria-label="Related reading, services, and author"]')) throw new Error(`Related navigation is missing for ${blog.slug}.`);
+  const schema = JSON.parse(document.getElementById("page-structured-data")?.textContent || "{}");
+  const posting = schema["@graph"]?.find((entity) => entity["@type"] === "BlogPosting");
+  const canonicalUrl = `${site}${blog.route}`;
+  if (!posting || posting.mainEntityOfPage?.["@id"] !== canonicalUrl || posting.author?.["@id"] !== `${site}/#person` || posting.author?.url !== `${site}/about`) throw new Error(`BlogPosting author or canonical identity is inconsistent for ${blog.slug}.`);
+  if (posting.publisher?.["@id"] !== `${site}/#organization` || posting.publisher?.name !== "CodeNirmata") throw new Error(`BlogPosting publisher is missing for ${blog.slug}.`);
+  if (blog.datePublished && posting.datePublished !== blog.datePublished) throw new Error(`BlogPosting publication date is mismatched for ${blog.slug}.`);
+  if (blog.dateModified && posting.dateModified !== blog.dateModified) throw new Error(`BlogPosting modification date is mismatched for ${blog.slug}.`);
+  if (blog.representativeImage && posting.image !== blog.representativeImage) throw new Error(`BlogPosting representative image is mismatched for ${blog.slug}.`);
+  const servicePath = topics.articles[blog.slug].servicePath;
+  const serviceFile = join(dist, servicePath.slice(1), "index.html");
+  const serviceDocument = new JSDOM(await readFile(serviceFile, "utf8")).window.document;
+  const mappedProjects = [...serviceDocument.querySelectorAll('a[href^="/projects/"]')].map((anchor) => anchor.getAttribute("href"));
+  if (mappedProjects.some((href) => ![...document.querySelectorAll("a[href]")].some((anchor) => anchor.getAttribute("href") === href))) throw new Error(`Related project links are missing from ${blog.slug}.`);
   if (bytes.byteLength < 15000) throw new Error(`Article initial HTML appears incomplete for ${blog.slug}.`);
   const text = document.body.textContent ?? "";
   if (/Ã¢|Ã‚|â€™|â€”|Â·/.test(text)) throw new Error(`Mojibake detected in rendered article ${blog.slug}.`);
+}
+const servicePages = urls.filter((url) => new URL(url).pathname.startsWith("/services/"));
+if (servicePages.length !== 7) throw new Error(`Expected seven service landing pages, found ${servicePages.length}.`);
+for (const url of servicePages) {
+  const parsedUrl = new URL(url);
+  const document = new JSDOM(await readFile(join(dist, ...parsedUrl.pathname.split("/").filter(Boolean), "index.html"), "utf8")).window.document;
+  const headings = [...document.querySelectorAll("h2")].map((heading) => heading.textContent?.trim());
+  for (const heading of ["Potential deliverables", "Technical focus", "Related portfolio work", "Related guides", "Frequently asked questions"]) {
+    if (!headings.includes(heading)) throw new Error(`Service page ${parsedUrl.pathname} is missing the ${heading} section.`);
+  }
+  if (!document.querySelector("main h1") || !document.querySelectorAll("details summary").length || !document.querySelector('a[href="/contact"]')) throw new Error(`Service page ${parsedUrl.pathname} is missing its FAQ, contact CTA or H1.`);
+  if (!document.querySelector('section h2') || ![...document.querySelectorAll('a[href^="/blogs/"]')].length) throw new Error(`Service page ${parsedUrl.pathname} is missing relevant article links.`);
+  const serviceSlug = parsedUrl.pathname.split("/").at(-1);
+  const projectHrefs = [...document.querySelectorAll('a[href^="/projects/"]')].map((anchor) => anchor.getAttribute("href"));
+  const expectedArticles = Object.entries(topics.articles).filter(([, entry]) => entry.servicePath === parsedUrl.pathname).map(([slug]) => `/blogs/${slug}`);
+  if (expectedArticles.some((href) => ![...document.querySelectorAll("a[href]")].some((anchor) => anchor.getAttribute("href") === href))) throw new Error(`Service page ${parsedUrl.pathname} is missing a taxonomy-linked article.`);
+  if (!projectHrefs.length) throw new Error(`Service page ${parsedUrl.pathname} is missing a mapped portfolio case study.`);
+  for (const projectHref of new Set(projectHrefs)) {
+    const projectSlug = projectHref.split("/").at(-1);
+    const projectDocument = new JSDOM(await readFile(join(dist, "projects", projectSlug, "index.html"), "utf8")).window.document;
+    if (![...projectDocument.querySelectorAll("a[href]")].some((anchor) => anchor.getAttribute("href") === `/services/${serviceSlug}`)) throw new Error(`Portfolio project ${projectSlug} does not link back to ${parsedUrl.pathname}.`);
+  }
 }
 if (new Set(blogs.map((blog) => blog.seoTitle || blog.title)).size !== blogs.length) throw new Error("Article titles are not unique.");
 

@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
 import blogsData from "../../data/blogs.json";
 import { isBlogEntry, type BlogEntry } from "./blog-types";
+import { InitialPageReady } from "../PortfolioPreloader";
 
 const blogs = blogsData.filter(isBlogEntry) as BlogEntry[];
 const contentBySlug: Record<string, LazyExoticComponent<ComponentType>> = {
@@ -39,5 +40,5 @@ export default function BlogContent({ slug }: { slug: string }) {
   const blog = blogs.find((entry) => entry.slug === slug);
   const Content = blog ? contentBySlug[blog.slug] : undefined;
   if (!Content || !blog) return <section className="mx-auto max-w-3xl py-24 text-center"><h1 className="text-3xl font-semibold text-white">Article not found</h1><p className="mt-3 text-white/60">This blog article could not be found.</p></section>;
-  return <Suspense fallback={<ArticleFallback />}><Content /></Suspense>;
+  return <Suspense fallback={<ArticleFallback />}><InitialPageReady><Content /></InitialPageReady></Suspense>;
 }

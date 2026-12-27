@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import blogsData from "../../data/blogs.json";
 import blogTopicsData from "../../data/blog-topics.json";
+import { services } from "../../data/services";
+import { projectLabels } from "../../data/project-labels";
 
 type TopicDocument = {
   schemaVersion: number;
@@ -29,6 +31,7 @@ export function ArticleTopicPills({ slug }: { slug: string }) {
   const relatedArticles = entry.relatedArticleSlugs
     .map((relatedSlug) => blogsData.find((blog) => blog.slug === relatedSlug))
     .filter((blog) => blog !== undefined);
+  const relatedService = services.find((service) => `/services/${service.slug}` === entry.servicePath);
   const headingId = `article-topics-${slug}`;
 
   return (
@@ -46,6 +49,9 @@ export function ArticleTopicPills({ slug }: { slug: string }) {
       <nav aria-label="Related reading, services, and author" className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#c6ff3d]">
         <Link className="underline decoration-white/25 underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]" to="/about">About the author</Link>
         <Link className="underline decoration-white/25 underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]" to={entry.servicePath}>Related service</Link>
+        {relatedService?.projectSlugs.map((projectSlug) => (
+          <Link className="underline decoration-white/25 underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]" key={projectSlug} to={`/projects/${projectSlug}`}>{projectLabels[projectSlug] || projectSlug.replaceAll("-", " ")}</Link>
+        ))}
         {relatedArticles.map((blog) => (
           <Link className="underline decoration-white/25 underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]" key={blog.slug} to={blog.route}>{blog.title.replace(/\.$/, "")}</Link>
         ))}
