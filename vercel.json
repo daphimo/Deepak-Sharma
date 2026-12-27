@@ -60,14 +60,17 @@
       ]
     }
   ],
-  "redirects": [],
-  "rewrites": [
+  "redirects": [
     {
       "source": "/all-blogs",
       "has": [{ "type": "query", "key": "page", "value": "2" }],
-      "destination": "/all-blogs/page/2/index.html"
-    },
+      "destination": "/all-blogs/page/2",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
     { "source": "/all-blogs", "destination": "/all-blogs/index.html" },
+    { "source": "/all-blogs/page/:page", "destination": "/all-blogs/page/:page/index.html" },
     { "source": "/blogs", "destination": "/blogs/index.html" },
     { "source": "/blogs/:slug", "destination": "/blogs/:slug/index.html" },
     { "source": "/projects", "destination": "/projects/index.html" },

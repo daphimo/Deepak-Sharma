@@ -178,6 +178,10 @@ const referenceStylesheet = (await readdir(join(DIST, "assets"))).find((file) =>
 if (!referenceStylesheet) throw new Error("The shared article stylesheet was not emitted by the production build.");
 const articleTemplate = template.replace("</head>", `  <link rel="stylesheet" href="/assets/${referenceStylesheet}" />\n  </head>`);
 const renderBlogPage = (Component, path) => renderToStaticMarkup(createElement(StaticRouter, { location: path }, createElement(Component)));
+const renderArchivePage = (path) => renderToStaticMarkup(createElement(StaticRouter, { location: path }, createElement(Routes, null,
+  createElement(Route, { path: "/all-blogs", element: createElement(AllBlogsPage) }),
+  createElement(Route, { path: "/all-blogs/page/:page", element: createElement(AllBlogsPage) }),
+)));
 const blogListingTitle = "Shopify Development, Design & Migration Guides | Deepak Sharma";
 const blogListingDescription = "Practical Shopify guides on store migrations, custom app and theme development, storefront design, and ongoing developer support.";
 const blogListingSchema = siteGraph({ "@type": "CollectionPage", "@id": `${SITE_URL}/blogs#collection`, url: `${SITE_URL}/blogs`, name: blogListingTitle, description: blogListingDescription });
@@ -188,7 +192,7 @@ const archivePageSize = 18;
 const archivePageCount = Math.max(1, Math.ceil(validBlogs.length / archivePageSize));
 const archiveDescription = "Explore every practical article and guide from Deepak Sharma, covering Shopify, ecommerce, design, development, migration, and store growth.";
 for (let page = 1; page <= archivePageCount; page += 1) {
-  const canonicalPath = `/all-blogs?page=${page}`;
+  const canonicalPath = page === 1 ? "/all-blogs?page=1" : `/all-blogs/page/${page}`;
   const title = page === 1 ? "All Shopify Articles & Guides | Deepak Sharma" : `All Shopify Articles & Guides, Page ${page} | Deepak Sharma`;
   const pageUrl = new URL(canonicalPath, SITE_URL).href;
   const archiveSchema = siteGraph(
@@ -200,7 +204,7 @@ for (let page = 1; page <= archivePageCount; page += 1) {
     ] },
   );
   const filePath = page === 1 ? "all-blogs" : `all-blogs/page/${page}`;
-  await output(filePath, withReactBody(metadata(template, { title, description: archiveDescription, path: canonicalPath, schema: archiveSchema }), renderBlogPage(AllBlogsPage, canonicalPath)));
+  await output(filePath, withReactBody(metadata(template, { title, description: archiveDescription, path: canonicalPath, schema: archiveSchema }), renderArchivePage(canonicalPath)));
   record(canonicalPath);
 }
 

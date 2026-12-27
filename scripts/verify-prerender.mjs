@@ -16,9 +16,11 @@ const urlSet = new Set(urls);
 if (urls.length !== urlSet.size) throw new Error("Sitemap contains duplicate URLs.");
 if (urls.some((url) => !url.startsWith(`${site}/`) && url !== `${site}/`)) throw new Error("Sitemap contains a noncanonical origin.");
 const rewriteSources = new Set((vercel.rewrites ?? []).map((rewrite) => rewrite.source));
-for (const source of ["/blogs", "/blogs/:slug", "/all-blogs", "/about", "/services/:slug", "/projects/:slug"]) {
+for (const source of ["/blogs", "/blogs/:slug", "/all-blogs", "/all-blogs/page/:page", "/about", "/services/:slug", "/projects/:slug"]) {
   if (!rewriteSources.has(source)) throw new Error(`Vercel is missing the prerender rewrite for ${source}.`);
 }
+if (!(vercel.redirects ?? []).some((redirect) => redirect.source === "/all-blogs" && redirect.destination === "/all-blogs/page/2")) throw new Error("The old page-two archive URL must redirect to its stable page route.");
+if (!urlSet.has(`${site}/all-blogs/page/2`) || urlSet.has(`${site}/all-blogs?page=2`)) throw new Error("The sitemap must use the stable page-two archive URL.");
 
 for (const blog of blogs) {
   const file = join(dist, "blogs", blog.slug, "index.html");
@@ -43,6 +45,8 @@ const serviceUrls = Object.values(topics.articles).map((entry) => `${site}${entr
 if (!urlSet.has(`${site}/about`)) throw new Error("About page is missing from the sitemap.");
 const aboutDocument = new JSDOM(await readFile(join(dist, "about/index.html"), "utf8")).window.document;
 if (!aboutDocument.querySelector("main h1") || aboutDocument.querySelectorAll('link[rel="canonical"]').length !== 1) throw new Error("About page initial HTML is incomplete.");
+const archivePageTwo = new JSDOM(await readFile(join(dist, "all-blogs/page/2/index.html"), "utf8"), { url: `${site}/all-blogs/page/2` }).window.document;
+if (archivePageTwo.querySelector('link[rel="canonical"]')?.href !== `${site}/all-blogs/page/2` || archivePageTwo.querySelectorAll("article").length < 1) throw new Error("Page-two archive HTML is incomplete or canonicalized incorrectly.");
 for (const url of new Set(serviceUrls)) {
   if (!urlSet.has(url)) throw new Error(`Service route missing from sitemap: ${url}`);
   const path = new URL(url).pathname;

@@ -9,6 +9,7 @@ vi.mock("../src/projects/ProjectDetail.tsx", () => ({ default: () => "project-de
 vi.mock("../src/components/contact/ContactPage", () => ({ default: () => "contact-route" }));
 vi.mock("../src/routes/CertificatesPage", () => ({ default: () => "certificates-route" }));
 vi.mock("../src/pages/main-blog", () => ({ default: () => "blogs-listing-route" }));
+vi.mock("../src/pages/all-blogs", () => ({ default: () => "all-blogs-archive-route" }));
 vi.mock("../src/pages/blog-article", () => ({ default: () => "blog-article-route" }));
 vi.mock("../src/components/ScopedLenisLayout", () => ({ default: () => <div data-testid="lenis-route-layout"><Outlet /></div> }));
 
@@ -22,6 +23,7 @@ describe("application route table", () => {
     ["/projects/example-two", "project-detail-route"],
     ["/certificate", "certificates-route"],
     ["/blogs", "blogs-listing-route"],
+    ["/all-blogs/page/2", "all-blogs-archive-route"],
     ["/blogs/shopify-migration-freelance-developer", "blog-article-route"],
     ["/blogs/magento-to-shopify-migration", "blog-article-route"],
     ["/contact", "contact-route"],
@@ -32,7 +34,7 @@ describe("application route table", () => {
       </MemoryRouter>,
     );
     expect(await screen.findByText(expected)).toBeTruthy();
-    if (path === "/projects" || path.startsWith("/projects/") || path === "/certificate" || path === "/blogs" || path.startsWith("/blogs/")) {
+    if (path === "/projects" || path.startsWith("/projects/") || path === "/certificate" || path === "/blogs" || path.startsWith("/blogs/") || path.startsWith("/all-blogs/")) {
       expect(screen.getByTestId("lenis-route-layout")).toBeTruthy();
     }
   });

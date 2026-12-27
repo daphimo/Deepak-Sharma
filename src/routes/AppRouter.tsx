@@ -34,6 +34,7 @@ const AppRouter = () => {
           <Route path="/certificate" element={<InitialPageReady><CertificatesPage /></InitialPageReady>} />
           <Route path="/blogs" element={<MainBlog />} />
           <Route path="/all-blogs" element={<AllBlogsPage />} />
+          <Route path="/all-blogs/page/:page" element={<AllBlogsPage />} />
           <Route path="/blogs/:slug" element={<BlogArticlePage />} />
         </Route>
 

@@ -4,7 +4,7 @@
 
 The repository is a React 19 and Vite application deployed as static files. The existing build already queried the public project table and wrote route snapshots, but article snapshots were reduced to section summaries and did not include the article topic taxonomy. The build now uses Vite's SSR module loader and React static rendering for the shared article components, with the existing local JSON/blog inventory and public project records as inputs. This preserves the current framework and canonical article slugs.
 
-No production site, Google Search Console account, DNS, or external profile was changed or audited. Checks below are local build and preview evidence.
+No Google Search Console account, DNS record, or external profile was changed or audited. Local build and preview evidence is distinguished from live production checks below.
 
 ## Changes
 
@@ -19,7 +19,7 @@ No production site, Google Search Console account, DNS, or external profile was 
 
 The final sitemap has **54 unique URLs**: 5 primary pages (home, projects, certificates, contact and About), 7 service pages, 25 articles, 3 blog/archive pages, and 14 project details. No existing article or project slug was renamed. New canonical paths are `/about` and `/services/{shopify-development,shopify-migration,shopify-theme-development,shopify-payment-integration,shopify-app-development,shopify-store-design,shopify-support}`. No redirects were needed for old URLs.
 
-The sitemap uses `https://www.codenirmata.com`, contains no duplicate URLs, and uses project modification dates only where present in source data. No article publication date was invented. Robots remains public and points to the sitemap.
+The sitemap uses `https://www.codenirmata.com`, contains no duplicate URLs, and uses project modification dates only where present in source data. No article publication date was invented. Robots remains public and points to the sitemap. The legacy `/all-blogs?page=2` URL permanently redirects to `/all-blogs/page/2`; page two has its own self-canonical URL and distinct article list.
 
 ## Verification
 
