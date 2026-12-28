@@ -13,6 +13,8 @@ vi.mock("../src/pages/all-blogs", () => ({ default: () => "all-blogs-archive-rou
 vi.mock("../src/pages/blog-article", () => ({ default: () => "blog-article-route" }));
 vi.mock("../src/pages/ShopifyLiquidSectionsPage", () => ({ default: () => <h1>liquid-sections-route</h1> }));
 vi.mock("../src/pages/ShopifyRedirectValidatorPage", () => ({ default: () => <h1>redirect-validator-route</h1> }));
+vi.mock("../src/resources/ResourcesPage", () => ({ default: () => <h1>resources-hub-route</h1> }));
+vi.mock("../src/resources/CategoryPage", () => ({ default: ({ categoryId }: { categoryId: string }) => <h1>{categoryId}-resource-route</h1> }));
 vi.mock("../src/components/ScopedLenisLayout", () => ({ default: () => <div data-testid="lenis-route-layout"><Outlet /></div> }));
 
 afterEach(() => cleanup());
@@ -30,6 +32,11 @@ describe("application route table", () => {
     ["/blogs/magento-to-shopify-migration", "blog-article-route"],
     ["/resources/shopify-liquid-sections", "liquid-sections-route"],
     ["/resources/shopify-redirect-validator", "redirect-validator-route"],
+    ["/resources", "resources-hub-route"],
+    ["/resources/free-code", "free-code-resource-route"],
+    ["/resources/guides", "guides-resource-route"],
+    ["/resources/tools", "tools-resource-route"],
+    ["/resources/instructions", "instructions-resource-route"],
     ["/contact", "contact-route"],
   ])("maps %s to its existing page", async (path, expected) => {
     render(
@@ -38,7 +45,7 @@ describe("application route table", () => {
       </MemoryRouter>,
     );
     expect(await screen.findByText(expected)).toBeTruthy();
-    if (path === "/projects" || path.startsWith("/projects/") || path === "/certificate" || path === "/blogs" || path.startsWith("/blogs/") || path.startsWith("/all-blogs/")) {
+    if (path === "/projects" || path.startsWith("/projects/") || path === "/certificate" || path === "/blogs" || path.startsWith("/blogs/") || path.startsWith("/all-blogs/") || path.startsWith("/resources")) {
       expect(screen.getByTestId("lenis-route-layout")).toBeTruthy();
     }
   });

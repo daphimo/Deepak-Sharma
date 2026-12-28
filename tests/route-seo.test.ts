@@ -64,6 +64,15 @@ describe("shared route SEO resolver", () => {
     expect(graphNodes(redirects).some((node) => node["@type"] === "WebPage" && node.author?.["@id"] === "https://www.codenirmata.com/#person")).toBe(true);
   });
 
+  it("resolves canonical metadata and breadcrumbs for the Resources hub and categories", () => {
+    for (const path of ["/resources", "/resources/free-code", "/resources/guides", "/resources/tools", "/resources/instructions"]) {
+      const page = resolveRouteSeo(path);
+      expect(page.path).toBe(path);
+      expect(page.title).toContain("Developer Resources");
+      expect(graphNodes(page).some((node) => node["@type"] === "BreadcrumbList")).toBe(true);
+    }
+  });
+
   it("keeps service projects and article links within the verified topic taxonomy", () => {
     const articleSlugs = new Set(blogs.map((blog) => blog.slug));
     for (const service of services) {

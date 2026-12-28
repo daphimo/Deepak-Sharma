@@ -19,6 +19,8 @@ const ServicePage = lazy(() => import("../pages/service-page"));
 const AboutPage = lazy(() => import("../pages/about-page"));
 const ShopifyLiquidSectionsPage = lazy(() => import("../pages/ShopifyLiquidSectionsPage"));
 const ShopifyRedirectValidatorPage = lazy(() => import("../pages/ShopifyRedirectValidatorPage"));
+const ResourcesPage = lazy(() => import("../resources/ResourcesPage"));
+const ResourceCategoryPage = lazy(() => import("../resources/CategoryPage"));
 // Admin routes are handled separately in AdminRoutes
 
 const AppRouter = () => {
@@ -29,9 +31,14 @@ const AppRouter = () => {
         <Route path="/" element={<HomePage />} />
         <Route path="/contact" element={<InitialPageReady><ContactPage /></InitialPageReady>} />
           <Route path="/about" element={<InitialPageReady><AboutPage /></InitialPageReady>} />
+        <Route element={<ScopedLenisLayout />}>
+          <Route path="/resources" element={<InitialPageReady><ResourcesPage /></InitialPageReady>} />
+          <Route path="/resources/free-code" element={<InitialPageReady><ResourceCategoryPage categoryId="free-code" /></InitialPageReady>} />
+          <Route path="/resources/guides" element={<InitialPageReady><ResourceCategoryPage categoryId="guides" /></InitialPageReady>} />
+          <Route path="/resources/tools" element={<InitialPageReady><ResourceCategoryPage categoryId="tools" /></InitialPageReady>} />
+          <Route path="/resources/instructions" element={<InitialPageReady><ResourceCategoryPage categoryId="instructions" /></InitialPageReady>} />
           <Route path="/resources/shopify-liquid-sections" element={<InitialPageReady><ShopifyLiquidSectionsPage /></InitialPageReady>} />
           <Route path="/resources/shopify-redirect-validator" element={<InitialPageReady><ShopifyRedirectValidatorPage /></InitialPageReady>} />
-        <Route element={<ScopedLenisLayout />}>
           <Route path="/services/:slug" element={<InitialPageReady><ServicePage /></InitialPageReady>} />
           <Route path="/projects" element={<InitialPageReady><ProjectsListingPage /></InitialPageReady>} />
           <Route path="/projects/:slug" element={<SupabaseProjectDetail />} />

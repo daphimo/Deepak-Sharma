@@ -16,23 +16,23 @@ afterEach(() => {
 });
 
 describe("public navigation header", () => {
-  it("renders the five labels in order and preserves the existing route destinations", () => {
+  it("renders the public labels in order and preserves their route destinations", () => {
     render(<MemoryRouter initialEntries={["/projects/example"]}><PublicHeader /></MemoryRouter>);
 
     const navigation = screen.getByRole("navigation", { name: "Main navigation" });
     const links = Array.from(navigation.querySelectorAll("a"));
-    expect(links.map((link) => link.textContent)).toEqual(["Intro", "Work", "Credentials", "Services", "Journal", "Connect"]);
+    expect(links.map((link) => link.textContent)).toEqual(["Intro", "Work", "Resources", "Services", "Journal", "Connect"]);
     expect(screen.getByRole("link", { name: "Work" }).getAttribute("href")).toBe("/projects");
     expect(screen.getByRole("link", { name: "Work" }).getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("link", { name: "Intro" }).getAttribute("aria-current")).toBeNull();
-    expect(screen.getByRole("link", { name: "Credentials" }).getAttribute("href")).toBe("/certificate");
+    expect(screen.getByRole("link", { name: "Resources" }).getAttribute("href")).toBe("/resources");
     expect(screen.getByRole("link", { name: "Journal" }).getAttribute("href")).toBe("/blogs");
     expect(screen.getByRole("link", { name: "Connect" }).getAttribute("href")).toBe("/contact");
   });
 
-  it("marks Credentials active on the certificate route", () => {
+  it("keeps the Credentials page available at its existing direct route", () => {
     render(<MemoryRouter initialEntries={["/certificate"]}><PublicHeader /></MemoryRouter>);
-    expect(screen.getByRole("link", { name: "Credentials" }).getAttribute("aria-current")).toBe("page");
+    expect(screen.queryByRole("link", { name: "Credentials" })).toBeNull();
   });
 
   it("keeps every menu item in icon-only mode at mobile widths", () => {

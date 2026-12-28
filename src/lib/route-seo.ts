@@ -2,6 +2,7 @@
 import { services } from "../data/services";
 import { ORGANIZATION_SCHEMA, PERSON_SCHEMA, PROFILE_IMAGE_URL, SITE_URL, siteStructuredData } from "./seo-data";
 import { DEVELOPER_RESOURCES } from "../data/developer-resources";
+import { RESOURCE_CATEGORIES, RESOURCES_PATH } from "../resources/shared/resource-types";
 
 export type RouteSeo = {
   title: string;
@@ -123,6 +124,17 @@ function projectSeo(path: string, project: SeoProject): RouteSeo {
 
 function staticRouteSeo(path: string): RouteSeo | undefined {
   const canonicalPath = path.split("#")[0] || "/";
+  const resourceCategory = RESOURCE_CATEGORIES.find((entry) => entry.path === canonicalPath);
+  if (canonicalPath === RESOURCES_PATH || resourceCategory) {
+    const title = resourceCategory ? `${resourceCategory.title} | Developer Resources | CodeNirmata` : "Developer Resources | CodeNirmata";
+    const description = resourceCategory?.description || "Browse developer resources from CodeNirmata: reusable code, practical guides, tools and implementation instructions.";
+    const canonical = absolute(canonicalPath);
+    const crumbItems = [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }, ...(resourceCategory ? [{ "@type": "ListItem", position: 2, name: "Resources", item: absolute(RESOURCES_PATH) }, { "@type": "ListItem", position: 3, name: resourceCategory.title, item: canonical }] : [{ "@type": "ListItem", position: 2, name: "Resources", item: canonical }])];
+    return { title, description, path: canonicalPath, structuredData: graph(
+      { "@type": resourceCategory ? "CollectionPage" : "WebPage", "@id": `${canonical}#page`, url: canonical, name: title, description, author: { "@id": `${SITE_URL}/#person` } },
+      { "@type": "BreadcrumbList", "@id": `${canonical}#breadcrumb`, itemListElement: crumbItems },
+    ) };
+  }
   const resource = Object.values(DEVELOPER_RESOURCES).find((entry) => entry.path === canonicalPath);
   if (resource) {
     const canonical = absolute(resource.path);

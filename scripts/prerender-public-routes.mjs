@@ -240,6 +240,22 @@ for (const entry of blogEntries) {
   await output(path.slice(1), withBody(metadata(articleTemplate, { title, description, path, type: "article", schema }), `<main>${articleBody}</main>${resourcePanel}<footer><a href="/contact">Discuss a project</a><a href="/projects">Selected work</a></footer>`));
 }
 
+const { default: ResourcesPage } = await blogSsr.ssrLoadModule("/src/resources/ResourcesPage.tsx");
+const { default: ResourceCategoryPage } = await blogSsr.ssrLoadModule("/src/resources/CategoryPage.tsx");
+const resourceRoutes = [
+  ["/resources", createElement(ResourcesPage)],
+  ["/resources/free-code", createElement(ResourceCategoryPage, { categoryId: "free-code" })],
+  ["/resources/guides", createElement(ResourceCategoryPage, { categoryId: "guides" })],
+  ["/resources/tools", createElement(ResourceCategoryPage, { categoryId: "tools" })],
+  ["/resources/instructions", createElement(ResourceCategoryPage, { categoryId: "instructions" })],
+];
+for (const [path, element] of resourceRoutes) {
+  const body = renderToStaticMarkup(createElement(StaticRouter, { location: path }, element));
+  const snapshot = resolveRouteSeo(path);
+  await output(path.slice(1), withReactBody(metadata(template, { title: snapshot.title, description: snapshot.description, path, schema: snapshot.structuredData }), body));
+  record(path);
+}
+
 const { default: ShopifyLiquidSectionsPage } = await blogSsr.ssrLoadModule("/src/pages/ShopifyLiquidSectionsPage.tsx");
 const { default: ShopifyRedirectValidatorPage } = await blogSsr.ssrLoadModule("/src/pages/ShopifyRedirectValidatorPage.tsx");
 for (const [path, Component] of [
@@ -277,4 +293,4 @@ await writeFile(join(DIST, "404.html"), withBody(notFound, "<main><h1>Page not f
 
 const urlEntries = [...sitemap].map(([path, lastmod]) => `  <url><loc>${esc(new URL(path, SITE_URL).href)}</loc>${lastmod ? `<lastmod>${esc(lastmod)}</lastmod>` : ""}</url>`).join("\n");
 await writeFile(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries}\n</urlset>\n`);
-console.log(`[seo] Prerendered homepage, projects, contact, blog listing, ${blogEntries.length} blog pages, ${projectRows.length} project pages, and 2 developer resources; sitemap has ${sitemap.size} URLs.`);
+console.log(`[seo] Prerendered homepage, projects, contact, blog listing, ${blogEntries.length} blog pages, ${projectRows.length} project pages, and ${resourceRoutes.length + 2} developer resources; sitemap has ${sitemap.size} URLs.`);

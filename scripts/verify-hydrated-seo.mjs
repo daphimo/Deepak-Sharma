@@ -64,7 +64,8 @@ try {
   if (browserErrors.length) throw new Error(`Browser errors during hydrated route checks: ${browserErrors.slice(0, 10).join(" | ")}`);
   const mobilePage = await context.newPage();
   await mobilePage.setViewportSize({ width: 390, height: 844 });
-  const mobilePaths = ["/", "/services/shopify-development", "/services/shopify-theme-development", "/services/shopify-app-development", "/services/shopify-payment-integration", "/services/shopify-migration", "/blogs/custom-shopify-app-development", "/blogs/shopify-custom-theme-development", "/blogs/shopify-custom-payment-gateway-integration", "/blogs/woocommerce-to-shopify-migration", "/resources/shopify-liquid-sections", "/resources/shopify-redirect-validator"];
+  const resourceHubPaths = ["/resources", "/resources/free-code", "/resources/guides", "/resources/tools", "/resources/instructions"];
+  const mobilePaths = ["/", "/services/shopify-development", "/services/shopify-theme-development", "/services/shopify-app-development", "/services/shopify-payment-integration", "/services/shopify-migration", "/blogs/custom-shopify-app-development", "/blogs/shopify-custom-theme-development", "/blogs/shopify-custom-payment-gateway-integration", "/blogs/woocommerce-to-shopify-migration", ...resourceHubPaths, "/resources/shopify-liquid-sections", "/resources/shopify-redirect-validator"];
   for (const path of mobilePaths) {
     await mobilePage.goto(`${baseUrl}${path}`, { waitUntil: "domcontentloaded" });
     await mobilePage.waitForFunction(() => Boolean(document.querySelector("main h1")), { timeout: 10000 });
@@ -81,7 +82,7 @@ try {
 
   for (const width of [320, 375, 768, 1280]) {
     await mobilePage.setViewportSize({ width, height: 900 });
-    for (const path of ["/resources/shopify-liquid-sections", "/resources/shopify-redirect-validator"]) {
+    for (const path of [...resourceHubPaths, "/resources/shopify-liquid-sections", "/resources/shopify-redirect-validator"]) {
       await mobilePage.goto(`${baseUrl}${path}`, { waitUntil: "domcontentloaded" });
       const dimensions = await mobilePage.evaluate(() => ({ viewport: window.innerWidth, document: document.documentElement.scrollWidth }));
       if (dimensions.document > dimensions.viewport + 1) throw new Error(`Resource layout overflows at ${width}px on ${path}.`);

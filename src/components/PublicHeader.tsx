@@ -1,8 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { BookOpenText, BriefcaseBusiness, House, Mail, Wrench } from "lucide-react";
+import { BookOpenText, BriefcaseBusiness, House, Mail, Wrench, LibraryBig } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
-import CertificatePaginationIcon from "@/components/certificates/CertificatePaginationIcon";
 
 const scrollOnThreshold = 88;
 const scrollOffThreshold = 54;
@@ -10,7 +9,7 @@ const scrollOffThreshold = 54;
 const navigation = [
   { to: "/", label: "Intro", Icon: House, slide: 0, isActive: (path: string) => path === "/" },
   { to: "/projects", label: "Work", Icon: BriefcaseBusiness, isActive: (path: string) => path === "/projects" || path.startsWith("/projects/") },
-  { to: "/certificate", label: "Credentials", Icon: CertificatePaginationIcon, isActive: (path: string) => path === "/certificate" },
+  { to: "/resources", label: "Resources", Icon: LibraryBig, isActive: (path: string) => path === "/resources" || path.startsWith("/resources/") },
   { to: "/services/shopify-development", label: "Services", Icon: Wrench, isActive: (path: string) => path.startsWith("/services") },
   { to: "/blogs", label: "Journal", Icon: BookOpenText, isActive: (path: string) => path === "/blogs" || path.startsWith("/blogs/") || path.startsWith("/all-blogs") },
   { to: "/contact", label: "Connect", Icon: Mail, isActive: (path: string) => path === "/contact" },

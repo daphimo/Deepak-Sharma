@@ -26,7 +26,7 @@ if (!resourceMimeHeaders.includes("/llms.txt:Content-Type:text/plain; charset=ut
 for (const expected of ["/resources/shopify-liquid-sections/(.*).liquid:Content-Type:text/plain; charset=utf-8", "/resources/shopify-redirect-validator/(.*).csv:Content-Type:text/csv; charset=utf-8", "/resources/shopify-redirect-validator/(.*).json:Content-Type:application/json; charset=utf-8", "/resources/shopify-liquid-sections/LICENSE-MIT.md:Content-Type:text/markdown; charset=utf-8", "/resources/shopify-redirect-validator/LICENSE-MIT.md:Content-Type:text/markdown; charset=utf-8"]) {
   if (!resourceMimeHeaders.includes(expected)) throw new Error(`Vercel download MIME configuration is missing ${expected}.`);
 }
-for (const source of ["/blogs", "/blogs/:slug", "/all-blogs", "/all-blogs/page/:page", "/about", "/services/:slug", "/projects/:slug", "/resources/shopify-liquid-sections", "/resources/shopify-redirect-validator"]) {
+for (const source of ["/blogs", "/blogs/:slug", "/all-blogs", "/all-blogs/page/:page", "/about", "/services/:slug", "/projects/:slug", "/resources", "/resources/free-code", "/resources/guides", "/resources/tools", "/resources/instructions", "/resources/shopify-liquid-sections", "/resources/shopify-redirect-validator"]) {
   if (!rewriteSources.has(source)) throw new Error(`Vercel is missing the prerender rewrite for ${source}.`);
 }
 if (!(vercel.redirects ?? []).some((redirect) => redirect.source === "/all-blogs" && redirect.destination.startsWith("/all-blogs/page/2"))) throw new Error("The old page-two archive URL must redirect to its stable page route.");
@@ -66,8 +66,13 @@ for (const url of urls) {
 
 const resourcePaths = ["/resources/shopify-liquid-sections", "/resources/shopify-redirect-validator"];
 for (const path of resourcePaths) if (!routePaths.has(path)) throw new Error(`The resource route ${path} is missing from the sitemap.`);
-if (urls.length !== 56) throw new Error(`Expected the 54-route baseline plus two resource routes, found ${urls.length} sitemap URLs.`);
-if (routePaths.has("/resources") || routePaths.has("/resources/shopify-liquid-sections/responsive-image-text")) throw new Error("A resource hub or thin section detail route was added unexpectedly.");
+if (urls.length !== 61) throw new Error(`Expected the 54-route baseline plus seven resource routes, found ${urls.length} sitemap URLs.`);
+for (const path of ["/resources", "/resources/free-code", "/resources/guides", "/resources/tools", "/resources/instructions"]) {
+  if (!routePaths.has(path)) throw new Error(`The Resources route ${path} is missing from the sitemap.`);
+  const document = new JSDOM(await readFile(join(dist, path.slice(1), "index.html"), "utf8")).window.document;
+  if (!document.querySelector("main h1")?.textContent?.trim()) throw new Error(`The Resources route ${path} is missing a prerendered heading.`);
+}
+if (routePaths.has("/resources/shopify-liquid-sections/responsive-image-text")) throw new Error("A thin section detail route was added unexpectedly.");
 
 for (const [source, download] of [
   ["src/resources/liquid/responsive-image-text.liquid", "resources/shopify-liquid-sections/responsive-image-text.liquid"],
