@@ -3,6 +3,7 @@ import { ReactLenis, useLenis } from "lenis/react";
 import { Outlet, useLocation } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import { registerActiveLenis } from "@/lib/lenis-registry";
+import OversizedClosingFooter from "./OversizedClosingFooter";
 import "lenis/dist/lenis.css";
 
 function RegisterActiveLenis() {
@@ -48,7 +49,7 @@ function ProjectScrollTriggerSync() {
   return null;
 }
 
-export default function ScopedLenisLayout() {
+export default function PublicSiteLayout() {
   const reduceMotion = useReducedMotion();
   const options = useMemo(() => ({
     anchors: true,
@@ -64,9 +65,12 @@ export default function ScopedLenisLayout() {
       root
       options={options}
     >
-      <RegisterActiveLenis />
-      <ProjectScrollTriggerSync />
-      <Outlet />
+      <div data-public-site-layout>
+        <RegisterActiveLenis />
+        <ProjectScrollTriggerSync />
+        <Outlet />
+        <OversizedClosingFooter />
+      </div>
     </ReactLenis>
   );
 }

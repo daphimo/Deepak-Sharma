@@ -1,5 +1,4 @@
 ﻿import { Link, useParams } from "react-router-dom";
-import OversizedClosingFooter from "../components/OversizedClosingFooter";
 import blogsData from "../data/blogs.json";
 import blogTopicsData from "../data/blog-topics.json";
 import { getService, services } from "../data/services";
@@ -120,7 +119,6 @@ export default function ServicePage() {
         {services.filter((item) => item.slug !== service.slug).map((item) => <Link className="underline underline-offset-4 hover:text-[#c6ff3d]" key={item.slug} to={`/services/${item.slug}`}>{item.title.replace(" | Deepak Sharma", "")}</Link>)}
       </nav>
     </article>
-    <OversizedClosingFooter disableHover />
   </main>;
 }
 

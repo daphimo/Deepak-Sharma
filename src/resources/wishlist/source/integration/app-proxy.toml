@@ -1,0 +1,9 @@
+[app_proxy]
+url = "/api/wishlist"
+prefix = "apps"
+subpath = "wishlist"
+
+[customer.metafields.custom.wishlist]
+type = "json"
+name = "Wishlist"
+description = "Product handles saved to the customer's wishlist"

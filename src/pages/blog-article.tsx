@@ -1,6 +1,5 @@
 import { Link, useParams } from "react-router-dom";
 import BlogContent from "../components/blog/BlogContent";
-import OversizedClosingFooter from "../components/OversizedClosingFooter";
 
 export default function BlogArticlePage() {
   const { slug = "" } = useParams<{ slug: string }>();
@@ -18,6 +17,5 @@ export default function BlogArticlePage() {
       <p className="mt-2 max-w-2xl leading-7 text-white/65">{resource.note}</p>
       <Link className="mt-4 inline-block text-[#c6ff3d] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]" to={resource.path}>{resource.label}</Link>
     </section>}
-    <OversizedClosingFooter />
   </div>;
 }

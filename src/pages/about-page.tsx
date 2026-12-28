@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import OversizedClosingFooter from "../components/OversizedClosingFooter";
 import { SITE_URL, siteStructuredData, usePageSeo } from "../lib/seo";
 
 const title = "About Deepak Sharma | Fullstack Developer";
@@ -45,7 +44,6 @@ export default function AboutPage() {
         <a className="self-center text-[#c6ff3d] underline underline-offset-4" href="https://github.com/daphimo" rel="noreferrer" target="_blank">GitHub profile</a>
       </nav>
     </article>
-    <OversizedClosingFooter disableHover />
   </main>;
 }
 

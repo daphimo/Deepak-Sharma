@@ -11,17 +11,19 @@ vi.mock("../src/routes/CertificatesPage", () => ({ default: () => "certificates-
 vi.mock("../src/pages/main-blog", () => ({ default: () => "blogs-listing-route" }));
 vi.mock("../src/pages/all-blogs", () => ({ default: () => "all-blogs-archive-route" }));
 vi.mock("../src/pages/blog-article", () => ({ default: () => "blog-article-route" }));
+vi.mock("../src/pages/about-page", () => ({ default: () => "about-route" }));
 vi.mock("../src/pages/ShopifyLiquidSectionsPage", () => ({ default: () => <h1>liquid-sections-route</h1> }));
 vi.mock("../src/pages/ShopifyRedirectValidatorPage", () => ({ default: () => <h1>redirect-validator-route</h1> }));
 vi.mock("../src/resources/ResourcesPage", () => ({ default: () => <h1>resources-hub-route</h1> }));
 vi.mock("../src/resources/CategoryPage", () => ({ default: ({ categoryId }: { categoryId: string }) => <h1>{categoryId}-resource-route</h1> }));
-vi.mock("../src/components/ScopedLenisLayout", () => ({ default: () => <div data-testid="lenis-route-layout"><Outlet /></div> }));
+vi.mock("../src/components/PublicSiteLayout", () => ({ default: () => <div data-testid="public-site-layout"><Outlet /><footer data-testid="public-site-footer" /></div> }));
 
 afterEach(() => cleanup());
 
 describe("application route table", () => {
   it.each([
     ["/", "homepage-route"],
+    ["/about", "about-route"],
     ["/projects", "projects-listing-route"],
     ["/projects/example", "project-detail-route"],
     ["/projects/example-two", "project-detail-route"],
@@ -45,8 +47,12 @@ describe("application route table", () => {
       </MemoryRouter>,
     );
     expect(await screen.findByText(expected)).toBeTruthy();
-    if (path === "/projects" || path.startsWith("/projects/") || path === "/certificate" || path === "/blogs" || path.startsWith("/blogs/") || path.startsWith("/all-blogs/") || path.startsWith("/resources")) {
-      expect(screen.getByTestId("lenis-route-layout")).toBeTruthy();
+    if (path === "/" || path === "/contact") {
+      expect(screen.queryByTestId("public-site-layout")).toBeNull();
+      expect(screen.queryByTestId("public-site-footer")).toBeNull();
+    } else {
+      expect(screen.getByTestId("public-site-layout")).toBeTruthy();
+      expect(screen.getAllByTestId("public-site-footer")).toHaveLength(1);
     }
   });
 
@@ -61,6 +67,7 @@ describe("application route table", () => {
   it("renders a public not-found page with approved destinations", async () => {
     render(<MemoryRouter initialEntries={["/unknown-route"]}><AppRouter /></MemoryRouter>);
     expect(await screen.findByRole("heading", { name: "This page isn't here." })).toBeTruthy();
+    expect(screen.getAllByTestId("public-site-footer")).toHaveLength(1);
     expect(screen.getByRole("link", { name: "Back to portfolio" }).getAttribute("href")).toBe("/");
     expect(screen.getByRole("navigation", { name: "Helpful links" })).toBeTruthy();
   });

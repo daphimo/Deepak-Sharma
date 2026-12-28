@@ -4,7 +4,6 @@ import BlogArchiveGrid from "../components/blog/BlogArchiveGrid";
 import BlogHeader from "../components/blog/BlogHeader";
 import { isBlogEntry, type BlogEntry } from "../components/blog/blog-types";
 import blogsData from "../data/blogs.json";
-import OversizedClosingFooter from "../components/OversizedClosingFooter";
 import { SITE_URL, siteStructuredData, usePageSeo } from "../lib/seo";
 
 const blogs = blogsData.filter(isBlogEntry) as BlogEntry[];
@@ -42,6 +41,5 @@ export default function AllBlogsPage() {
   return <main className="min-h-screen bg-[#121311] text-white">
     <BlogHeader />
     <BlogArchiveGrid blogs={blogs} page={page} pageCount={pageCount} pageHref={(value) => value === 1 ? "/all-blogs?page=1" : `/all-blogs/page/${value}`} />
-    <OversizedClosingFooter disableHover />
   </main>;
 }

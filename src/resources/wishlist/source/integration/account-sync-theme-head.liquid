@@ -1,0 +1,10 @@
+<style>:root{--wishlist-color:{{ settings.wishlist_color | default: '#E74695' }}}</style>
+{{ 'wishlist.css' | asset_url | stylesheet_tag }}
+<script>
+  window.ShopifyWishlistConfig = {
+    endpoint: '/apps/wishlist',
+    customerId: {% if customer %}{{ customer.id | append: '' | json }}{% else %}null{% endif %}
+  };
+</script>
+<script src="{{ 'wishlist.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'wishlist-sync.js' | asset_url }}" defer="defer"></script>

@@ -1,0 +1,9 @@
+{
+  "success": false,
+  "error": {
+    "code": "WISHLIST_CONFLICT",
+    "message": "The wishlist changed in another request."
+  },
+  "wishlist": ["linen-shirt"],
+  "revision": "latest-example-digest"
+}

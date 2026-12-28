@@ -16,6 +16,17 @@ export default defineConfig({
     // These dependencies sit behind lazy routes or a lazy WebGL engine. Pre-bundle
     // them on startup so Vite does not replace the optimizer graph mid-navigation.
     include: [
+      "react-dom/client",
+      "react-router-dom",
+      "lucide-react",
+      "framer-motion",
+      "clsx",
+      "tailwind-merge",
+      "@vercel/speed-insights/react",
+      "swiper/modules",
+      "swiper/react",
+      "@react-three/fiber",
+      "@react-three/drei",
       "lenis/react",
       "motion/react",
       "topojson-client",

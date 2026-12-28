@@ -11,7 +11,6 @@ import ProjectMobileShowcase from "./ProjectMobileShowcase";
 import { readProjectMetrics } from "../lib/project-metrics";
 import { withRequestRetry } from "../lib/request-timeout";
 import { PROFILE_IMAGE_URL, SITE_URL, siteStructuredData, usePageSeo } from "../lib/seo";
-import OversizedClosingFooter from "../components/OversizedClosingFooter";
 import { markInitialPageReady } from "../lib/portfolio-preloader-lifecycle";
 import blogsData from "../data/blogs.json";
 import blogTopicsData from "../data/blog-topics.json";
@@ -214,7 +213,6 @@ export default function SupabaseProjectDetail() {
         {related.length > 0 && <section className="border-t border-white/10 py-14 sm:py-20"><div className="mb-7 flex items-end justify-between gap-4"><div><EditorialEyebrow>Keep exploring</EditorialEyebrow><h2 className="mt-3 text-2xl font-medium tracking-tight sm:text-3xl">More selected work</h2></div><Link to="/projects" className="text-xs text-white/75 transition-colors hover:text-[#c6ff3d]">All projects ↗</Link></div><div className="grid gap-4 md:grid-cols-3">{related.map((item, index) => { const image = safeImageUrl(item.image) || safeImageUrl(item.desktop_image) || safeImageUrl(item.mobile_image) || "/files/fallback_desktop.png"; return <Link key={item.id} to={`/projects/${item.slug}`} className="group overflow-hidden rounded-sm border border-white/10 bg-[#111311] transition-colors hover:border-[#c6ff3d]/40"><div className="aspect-[1.45] overflow-hidden bg-[#0e100e] p-3"><img src={image} alt={item.name} loading="lazy" className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transition-none" /></div><div className="flex items-center justify-between gap-4 p-4"><div><p className="text-sm font-medium">{item.name}</p><p className="mt-1 text-[11px] text-white/70">{item.category || dateLabel(item.date, { month: "short", year: "numeric" }) || "Selected work"}</p></div><span className="text-white/65 transition-colors group-hover:text-[#c6ff3d]" aria-hidden="true">↗</span></div><span className="sr-only">Related project {index + 1}</span></Link>; })}</div></section>}
       </main>
       <EditorialCta />
-      <OversizedClosingFooter />
     </EditorialDetailFrame>
   );
 }

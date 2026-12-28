@@ -83,3 +83,7 @@ The integration harness uses a fake valid-signature marker and mocked Admin Grap
 - Portfolio: this audit report.
 
 Phase 3 remains pending approval. Phase 4 must remain unpublished until the real-store verification above is completed.
+
+## Later owner-reported status
+
+For Phase 4, the owner stated that live Shopify verification had been completed separately and explicitly authorized the wishlist guide without asking for another live test. The Phase 2 results above remain a record of the local mocked integration checks performed during that audit. No live store identifiers or test logs were added to this workspace. See [the Phase 4 report](resources-phase-4.md) for how this distinction is carried into the guide.

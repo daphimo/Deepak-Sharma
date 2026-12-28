@@ -64,6 +64,24 @@ describe("shared route SEO resolver", () => {
     expect(graphNodes(redirects).some((node) => node["@type"] === "WebPage" && node.author?.["@id"] === "https://www.codenirmata.com/#person")).toBe(true);
   });
 
+  it("resolves the wishlist guide canonical and Article breadcrumbs", () => {
+    const path = "/resources/guides/how-to-add-wishlist-in-shopify-for-free";
+    const guide = resolveRouteSeo(path);
+    expect(guide.path).toBe(path);
+    expect(guide.title).toBe("How to Add a Free Wishlist to Shopify | CodeNirmata");
+    expect(graphNodes(guide).some((node) => node["@type"] === "Article" && node.url === `https://www.codenirmata.com${path}`)).toBe(true);
+    expect(graphNodes(guide).some((node) => node["@type"] === "BreadcrumbList")).toBe(true);
+  });
+
+  it("resolves the wishlist app resource canonical and Article breadcrumbs", () => {
+    const path = "/resources/free-code/wishlist-app";
+    const resource = resolveRouteSeo(path);
+    expect(resource.path).toBe(path);
+    expect(resource.title).toBe("Wishlist App | CodeNirmata");
+    expect(graphNodes(resource).some((node) => node["@type"] === "Article" && node.url === `https://www.codenirmata.com${path}`)).toBe(true);
+    expect(graphNodes(resource).some((node) => node["@type"] === "BreadcrumbList")).toBe(true);
+  });
+
   it("resolves canonical metadata and breadcrumbs for the Resources hub and categories", () => {
     for (const path of ["/resources", "/resources/free-code", "/resources/guides", "/resources/tools", "/resources/instructions"]) {
       const page = resolveRouteSeo(path);

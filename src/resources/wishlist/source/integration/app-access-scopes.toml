@@ -1,0 +1,2 @@
+[access_scopes]
+scopes = "write_products,write_metaobjects,write_metaobject_definitions,write_customers,read_customers,write_app_proxy"

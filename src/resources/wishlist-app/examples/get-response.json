@@ -1,0 +1,6 @@
+{
+  "success": true,
+  "authenticated": true,
+  "wishlist": ["linen-shirt", "canvas-bag"],
+  "revision": "example-digest"
+}

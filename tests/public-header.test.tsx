@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import PublicHeader from "../src/components/PublicHeader";
@@ -25,6 +25,13 @@ describe("public navigation header", () => {
     expect(screen.getByRole("link", { name: "Work" }).getAttribute("href")).toBe("/projects");
     expect(screen.getByRole("link", { name: "Work" }).getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("link", { name: "Intro" }).getAttribute("aria-current")).toBeNull();
+    const active = screen.getByRole("link", { name: "Work" });
+    const inactive = screen.getByRole("link", { name: "Resources" });
+    expect(active.className).toContain("aria-[current=page]:after:scale-x-100");
+    expect(inactive.className).toContain("after:scale-x-0");
+    expect(inactive.className).toContain("hover:after:scale-x-100");
+    expect(inactive.className).toContain("hover:after:origin-left");
+    expect(inactive.className).toContain("after:origin-right");
     expect(screen.getByRole("link", { name: "Resources" }).getAttribute("href")).toBe("/resources");
     expect(screen.getByRole("link", { name: "Journal" }).getAttribute("href")).toBe("/blogs");
     expect(screen.getByRole("link", { name: "Connect" }).getAttribute("href")).toBe("/contact");
@@ -33,6 +40,20 @@ describe("public navigation header", () => {
   it("keeps the Credentials page available at its existing direct route", () => {
     render(<MemoryRouter initialEntries={["/certificate"]}><PublicHeader /></MemoryRouter>);
     expect(screen.queryByRole("link", { name: "Credentials" })).toBeNull();
+  });
+
+  it("opens the mobile menu and returns focus to its button after Escape", () => {
+    vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
+    render(<MemoryRouter initialEntries={["/resources/guides"]}><PublicHeader /></MemoryRouter>);
+    const button = screen.getByRole("button", { name: "Open main navigation" });
+    fireEvent.click(button);
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    expect(within(screen.getByRole("list", { name: "Pages" })).getByRole("link", { name: "Resources" })).toBeTruthy();
+    expect(within(screen.getByRole("list", { name: "Pages" })).getByRole("link", { name: "Resources" }).className).toContain("aria-[current=page]:after:scale-x-100");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("list", { name: "Pages" })).toBeNull();
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(button);
   });
 
   it("keeps every menu item in icon-only mode at mobile widths", () => {

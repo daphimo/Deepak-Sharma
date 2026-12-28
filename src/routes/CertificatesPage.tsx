@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { certificates } from "@/data/certificates";
 import { SITE_URL, siteStructuredData, usePageSeo } from "@/lib/seo";
-import OversizedClosingFooter from "@/components/OversizedClosingFooter";
 import CertificateIndex from "@/components/certificates/CertificateIndex";
 import CertificatePreview from "@/components/certificates/CertificatePreview";
 import CertificateViewer from "@/components/certificates/CertificateViewer";
@@ -72,7 +71,6 @@ export default function CertificatesPage() {
           </div>
         </section>
       </main>
-      <OversizedClosingFooter />
       <CertificateViewer certificate={viewerCertificate} onClose={() => setViewerCertificate(null)} />
     </div>
   );

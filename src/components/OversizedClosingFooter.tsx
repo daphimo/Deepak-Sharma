@@ -6,7 +6,7 @@ export default function OversizedClosingFooter({ disableHover = false }: { disab
   const linkClassName = disableHover
     ? "mt-6 inline-flex items-center gap-3 bg-[#c6ff3d] px-5 py-3.5 text-sm font-semibold text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d] sm:mt-8"
     : "mt-6 inline-flex items-center gap-3 bg-[#c6ff3d] px-5 py-3.5 text-sm font-semibold text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d] sm:mt-8";
-  return <footer className="overflow-hidden border-t border-white/10 bg-[#0b0c0b] px-5 pb-2 pt-12 text-white sm:px-8 sm:pt-16 lg:px-10 lg:pt-20">
+  return <footer data-public-site-footer className="overflow-hidden border-t border-white/10 bg-[#0b0c0b] px-5 pb-2 pt-12 text-white sm:px-8 sm:pt-16 lg:px-10 lg:pt-20">
     <div className="mx-auto max-w-7xl text-center">
       <p className="text-[clamp(2.7rem,8.7vw,8.5rem)] font-semibold leading-[.88] tracking-[-.075em]">
         Build better.<br /><span className="text-[#c6ff3d]">Grow further.</span>

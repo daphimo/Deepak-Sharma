@@ -22,6 +22,18 @@ export const DEVELOPER_RESOURCES = {
     license: "MIT applies only to the offline CLI and its analyzer source dependency; the website UI and project are not covered.",
     networkContract: "Browser analysis is static and local-only. The companion Node CLI is offline-only; live HTTP checking is not implemented.",
   },
+  wishlistApp: {
+    path: "/resources/free-code/wishlist-app",
+    title: "Wishlist App | CodeNirmata",
+    description: "Set up the Shopify backend for account-linked wishlists, review its signed app-proxy API and configure customer metafield storage.",
+    repository: "https://github.com/daphimo/wishlist-app",
+    kind: "Backend app",
+    storage: "Customer metafield",
+    proxy: "/apps/wishlist",
+    runtime: "Node.js 22.12+",
+    apiVersion: "July 2026",
+    license: "No license grant is stated. Review the repository's distribution terms before reuse.",
+  },
 } as const;
 
 export type DeveloperResource = typeof DEVELOPER_RESOURCES[keyof typeof DEVELOPER_RESOURCES];
