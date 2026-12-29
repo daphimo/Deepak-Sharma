@@ -5,6 +5,7 @@ import faqSource from "../resources/liquid/faq-accordion.liquid?raw";
 import featureSource from "../resources/liquid/feature-grid.liquid?raw";
 import { DEVELOPER_RESOURCES } from "../data/developer-resources";
 import { SITE_URL, siteStructuredData, usePageSeo } from "../lib/seo";
+import { ResourceDisclosure } from "../resources/shared/ResourceDisclosure";
 
 const sourceById = { "responsive-image-text": imageTextSource, "faq-accordion": faqSource, "feature-grid": featureSource } as const;
 
@@ -16,7 +17,7 @@ function ImageTextPreview({ mobile, heading }: { mobile: boolean; heading: strin
 }
 
 function FaqPreview({ mobile }: { mobile: boolean }) {
-  return <div className={`rounded-xl bg-[#f4f1e8] p-4 text-[#171814] ${mobile ? "max-w-full" : "max-w-xl"}`}><p className="font-semibold">Common questions</p><details className="mt-3 border-t border-[#171814]/30 pt-3"><summary className="cursor-pointer font-medium focus-visible:outline focus-visible:outline-2">How does this pattern open?</summary><p className="mt-2 text-sm leading-6">It uses the browser&apos;s native disclosure behavior.</p></details></div>;
+  return <div className={`min-w-0 rounded-xl bg-[#f4f1e8] p-4 text-[#171814] ${mobile ? "max-w-full" : "max-w-xl"}`}><p className="font-semibold">Common questions</p><ResourceDisclosure className="mt-3 border-t border-[#171814]/30 pt-3" title="How does this pattern open?" titleClassName="font-medium"><p className="mt-2 text-sm leading-6">It expands and collapses with an accessible disclosure control.</p></ResourceDisclosure></div>;
 }
 
 function FeaturePreview({ mobile }: { mobile: boolean }) {
@@ -94,14 +95,13 @@ export default function ShopifyLiquidSectionsPage() {
               <p className="mt-2 text-xs text-white/50">Synthetic content. This preview is not Shopify Liquid rendering.</p>
             </div>
           </div>
-          <details className="mt-7 border-t border-white/10 pt-5">
-            <summary className="cursor-pointer text-sm font-semibold text-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">View original source: {section.title}</summary>
-            <pre className="mt-4 max-h-[34rem] overflow-auto rounded-xl border border-white/10 bg-[#080908] p-4 text-xs leading-6 text-white/75"><code>{section.source}</code></pre>
+          <ResourceDisclosure className="mt-7 min-w-0 border-t border-white/10 pt-5" title={<>View original source: {section.title}</>} titleClassName="text-sm font-semibold text-[#c6ff3d]">
+            <pre data-lenis-prevent className="mt-4 max-h-[34rem] w-full min-w-0 max-w-full overscroll-contain overflow-x-auto overflow-y-auto rounded-xl border border-white/10 bg-[#080908] p-4 text-xs leading-6 text-white/75"><code className="block w-max min-w-full">{section.source}</code></pre>
             <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
               <button className="rounded-lg border border-white/20 px-3 py-2 hover:border-[#c6ff3d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d]" onClick={() => void copySource(section.title, section.source)} type="button">{copied === section.title ? "Copied" : "Copy source"}</button>
               <a className="rounded-lg bg-[#c6ff3d] px-3 py-2 font-medium text-[#10110f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" download href={section.download}>Download .liquid</a>
             </div>
-          </details>
+          </ResourceDisclosure>
           <p className="mt-4 text-xs leading-5 text-white/50">{section.testEvidence}</p>
         </section>)}
       </div>

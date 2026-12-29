@@ -4,6 +4,7 @@ import { usePageSeo } from "../lib/seo";
 import { AccountWishlistWorkflow } from "./animations/AccountWishlistWorkflow";
 import { LocalWishlistWorkflow } from "./animations/LocalWishlistWorkflow";
 import { ResourceLink, ResourceShell } from "./shared/ResourceShell";
+import { ResourceDisclosure } from "./shared/ResourceDisclosure";
 
 const GUIDE_PATH = "/resources/guides/how-to-add-wishlist-in-shopify-for-free";
 const SOURCE_FILES = import.meta.glob("./wishlist/source/**/*", {
@@ -173,6 +174,7 @@ export default function WishlistGuidePage() {
                   aria-current={
                     activeSection === item.id ? "location" : undefined
                   }
+                  onClick={() => setActiveSection(item.id)}
                   className="min-h-9 rounded-sm py-1 text-sm text-white/60 underline decoration-transparent underline-offset-4 hover:text-[#c6ff3d] hover:decoration-[#c6ff3d] aria-[current=location]:text-[#c6ff3d] aria-[current=location]:decoration-[#c6ff3d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6ff3d]"
                 >
                   {item.label}
@@ -421,10 +423,15 @@ export default function WishlistGuidePage() {
               </p>
               <div className="mt-3 divide-y divide-[#343830] border-t border-[#343830]">
                 {filteredFiles.map((file) => (
-                  <details key={file.path} className="py-3">
-                    <summary className="cursor-pointer break-all font-mono text-sm text-[#f1efe8] marker:text-[#c6ff3d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">
-                      {file.path}
-                    </summary>
+                  <ResourceDisclosure
+                    key={file.path}
+                    title={file.path}
+                    defaultOpen
+                    region={false}
+                    className="min-w-0 py-3"
+                    titleClassName="break-all font-mono text-sm text-[#f1efe8]"
+                    panelClassName="min-w-0 pt-3"
+                  >
                     <div className="mt-3">
                       <p className="text-xs text-white/50">
                         {file.path === "integration/app-proxy.toml" ||
@@ -457,11 +464,11 @@ export default function WishlistGuidePage() {
                       >
                         {copyStatus[file.path] || ""}
                       </p>
-                      <pre className="max-h-[32rem] overflow-auto rounded-lg border border-[#343830] bg-[#11140e] p-4 text-xs leading-6 text-[#f1efe8] sm:text-sm">
-                        <code>{file.content}</code>
+                      <pre data-lenis-prevent className="max-h-[32rem] w-full min-w-0 max-w-full overscroll-contain overflow-auto rounded-lg border border-[#343830] bg-[#11140e] p-4 text-xs leading-6 text-[#f1efe8] sm:text-sm">
+                        <code className="block w-max min-w-full">{file.content}</code>
                       </pre>
                     </div>
-                  </details>
+                  </ResourceDisclosure>
                 ))}
               </div>
               {filteredFiles.length === 0 && (
@@ -672,14 +679,11 @@ export default function WishlistGuidePage() {
                     "Remove the added render calls and asset includes from the duplicate theme. Restore the original theme if needed. Review app data retention before uninstalling the app.",
                   ],
                 ].map(([question, answer]) => (
-                  <details key={question} className="py-4">
-                    <summary className="cursor-pointer font-medium text-[#f1efe8] marker:text-[#c6ff3d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c6ff3d]">
-                      {question}
-                    </summary>
-                    <p className="mt-3 text-sm leading-6 text-white/65">
+                  <ResourceDisclosure key={question} title={question} className="py-4" titleClassName="font-medium text-[#f1efe8]" panelClassName="pt-3">
+                    <p className="text-sm leading-6 text-white/65">
                       {answer}
                     </p>
-                  </details>
+                  </ResourceDisclosure>
                 ))}
               </div>
             </section>
